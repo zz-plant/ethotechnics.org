@@ -17,7 +17,7 @@ const questions = [
   {
     title: "Make a correction reach the rule.",
     detail:
-      "An appeal can fix one person's case while the system repeats the error. Correction needs a route to whoever can change the rule, including when its cause sits outside the organization.",
+      "An appeal can fix one person’s case while the system repeats the error. Correction needs a route to whoever can change the rule, including when its cause sits outside the organization.",
     href: "/research/theory/exception-learning",
     link: "How institutions learn from exceptions",
   },
@@ -154,7 +154,7 @@ const doors = [
               </>
             </div>
             <a href={question.href}>
-              {question.link}
+              <span>{question.link}</span>
               <Icon
                 name="lucide:arrow-up-right"
                 aria-hidden="true"
@@ -179,11 +179,12 @@ const doors = [
   <section id="record" class="home-evidence" aria-labelledby="record-heading">
     <div class="home-evidence__opening">
       <h2 id="record-heading">
-        Rulings changed individual debts.<br />The rule kept running.
+        <span>Rulings changed individual debts.</span>
+        <span>The rule kept running.</span>
       </h2>
       <div class="home-evidence__account">
         <p>
-          From 2016 to 2019, Robodebt's automated rule raised about 470,000
+          From 2016 to 2019, Robodebt’s automated rule raised about 470,000
           Australian welfare debts that were not lawfully made. A tribunal found
           individual debts unlawful dozens of times. The rule kept running.
         </p>
@@ -222,7 +223,7 @@ const doors = [
       <p>
         The casebook examines {cases.length} public failures: what each system was
         allowed to do, who could challenge it, and who could stop it. Courts, inquiries,
-        and regulators established the facts. The framework's scores are the author's
+        and regulators established the facts. The framework’s scores are the author’s
         interpretation.
       </p>
       <a href="/casebook"
@@ -239,7 +240,8 @@ const doors = [
   <section class="home-library" aria-labelledby="home-library-heading">
     <header class="home-section-intro">
       <h2 id="home-library-heading">
-        An argument you can inspect.<br />Requirements you can test.
+        <span>An argument you can inspect.</span>
+        <span>Requirements you can test.</span>
       </h2>
       <p>
         The essays explain the claim. The draft standards state obligations. The
