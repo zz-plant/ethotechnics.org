@@ -164,20 +164,12 @@
   --text-xl: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
   --text-2xl: clamp(1.55rem, 1.25rem + 1.05vw, 2.05rem);
   --text-3xl: clamp(2.1rem, 1.55rem + 2vw, 3.1rem);
-  /* Display size: the home hero and the 404 only. */
+  /* Display size: the 404 only. */
   --text-hero: clamp(2.1rem, 3.2vw + 1rem, 3.9rem);
   /* The homepage's editorial display and section hierarchy. */
-  --text-home-display: clamp(3.25rem, 1.3rem + 6vw, 6rem);
-  --text-home-section: clamp(2.2rem, 1.35rem + 2.5vw, 3.65rem);
-  --text-home-reading: clamp(1.85rem, 1.35rem + 1.4vw, 2.65rem);
-  /* Home-page transit display. The station signs run larger than the
-     editorial scale; the names stay generic so another surface can use them. */
-  --text-2xs: 0.6875rem;
-  --text-display-sm: clamp(2.75rem, 15vw, 4.25rem);
-  --text-display: clamp(3.25rem, 8.4vw, 7.5rem);
-  --text-display-hero: clamp(3rem, 7vw, 6rem);
-  --text-heading-lg: clamp(2.25rem, 4.4vw, 4.25rem);
-  --text-heading-md: clamp(2rem, 10vw, 3rem);
+  --text-home-display: clamp(2.5rem, 1rem + 5vw, 5rem);
+  --text-home-section: clamp(1.85rem, 1.3rem + 1.9vw, 2.75rem);
+  --text-home-reading: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
 
   /* Role aliases. Kept so existing rules read by purpose; each is a step
      above, never a new size. Headings: nothing set a font-size on h1-h6
@@ -190,6 +182,10 @@
   --text-h2: var(--text-2xl);
   --text-h3: var(--text-xl);
   --text-h4: var(--text-lg);
+
+  /* The longest line of running text. In the body serif 68ch sets about
+     72 characters. */
+  --measure: 68ch;
 
   /* Letter-spacing for uppercase labels: one tight, one wide. */
   --tracking-label: 0.05em;
@@ -422,7 +418,6 @@
    16px gutter and the smaller section gap. */
 @media (max-width: 30rem), (max-height: 400px) {
   body {
-    font-size: clamp(0.9rem, 0.6vw + 0.82rem, 1rem);
     line-height: 1.55;
   }
 }

@@ -35,7 +35,7 @@ The self-test is a self-reported check with answers kept in the browser and a sh
 
 ## Chosen direction
 
-The editorial research front page: Instrument Serif thesis, rust italic continuation, a marginal
+The editorial research front page: a regular-weight serif thesis, rust italic continuation, a marginal
 comparison of reported results and omitted human work, a forest green evidence passage, and ruled
 reading lists. Preserve the existing shared navigation and current project branding. No approved
 image composition or new raster asset is part of this code-led surface.
@@ -48,8 +48,8 @@ The companion comparison uses recognizable human work without invented measureme
 THESIS: Apparent institutional success can conceal work absorbed by people; connect that cost to
 who can change the rule and what keeps them able to act.
 
-OWN-WORLD: Shared warm paper, ink, sapphire links, and rust marks. Self-hosted Instrument Serif
-regular and italic for homepage display; platform serif prose and platform sans controls. A square
+OWN-WORLD: Shared warm paper, ink, sapphire links, and rust marks. The platform serif at
+regular weight and italic for homepage display, with no webfont; platform serif prose and platform sans controls. A square
 forest green evidence section uses cream text. Fine rules and asymmetric columns organize reading.
 Existing rounded navigation and tool controls retain their shared styles. Concern rows pair a
 heading and explanation with a research link; they carry no redundant subject label. Arrows are
@@ -74,8 +74,8 @@ revamp. No separate concept lock, approved comp, or quality-card approval is cla
 Concern rows use two columns on desktop and tablet, then stack at
 540px; reading descriptions also sit beneath titles at that width. The desktop self-test invitation becomes static below 900px. Evidence retains its forest
 ground in both light and dark themes. The route stylesheet deliberately remains unlayered to
-outrank legacy homepage styles. Local self-test rules control wrapping radios, selected colors,
-and visible keyboard focus.
+outrank the layered base and component styles. It holds every self-test rule: layout, wrapping
+radios, selected colors, and visible keyboard focus.
 
 FINISH: Documentation reflects source, not a claimed visual approval. Completion verification covers
 repository checks, production build, desktop and 320px phone views in both themes, anchors, keyboard

@@ -1,21 +1,5 @@
-@font-face {
-  font-family: "Instrument Serif";
-  src: url("/fonts/InstrumentSerif-Regular.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Instrument Serif";
-  src: url("/fonts/InstrumentSerif-Italic.ttf") format("truetype");
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-}
-
-/* Route overrides are unlayered to outrank the legacy unlayered home.css. */
+/* Unlayered, so these route rules outrank the layered base and component styles. */
 .home-revamp {
-  --home-display: "Instrument Serif", var(--serif);
   --home-proof-bg: #163e35;
   --home-proof-text: #f5f1e7;
   --home-proof-muted: #d0dcd4;
@@ -31,11 +15,10 @@
   scroll-margin-top: 6rem;
 }
 .home-revamp h2 {
-  font-family: var(--home-display);
   font-size: var(--text-home-section);
   font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+  line-height: 1.12;
+  letter-spacing: -0.018em;
   text-wrap: balance;
 }
 .home-revamp h2 > span {
@@ -64,10 +47,9 @@
 }
 .home-revamp .home-opening__title {
   max-width: 15ch;
-  font-family: var(--home-display);
   font-size: var(--text-home-display);
   font-weight: 400;
-  line-height: 0.99;
+  line-height: 1.03;
   letter-spacing: -0.025em;
   text-wrap: balance;
 }
@@ -205,7 +187,7 @@
   flex-shrink: 0;
 }
 .home-contribution__lineage {
-  max-width: 75ch;
+  max-width: var(--measure);
   padding-block-start: var(--space-5);
   color: var(--muted);
   font-size: var(--text-sm);
@@ -267,7 +249,7 @@
   font-size: var(--text-sm);
 }
 .home-evidence__sources p {
-  max-width: 70ch;
+  max-width: var(--measure);
 }
 .home-evidence__sources a {
   flex-shrink: 0;
@@ -290,10 +272,10 @@
   text-underline-offset: 0.15em;
 }
 .home-reading h3 {
-  font-family: var(--home-display);
   font-size: var(--text-home-reading);
   font-weight: 400;
-  line-height: 1.1;
+  line-height: 1.15;
+  letter-spacing: -0.012em;
 }
 .home-reading__name > span {
   display: block;
@@ -342,13 +324,14 @@
   font-size: var(--text-sm);
   color: var(--muted);
 }
+.home-check .self-test {
+  display: grid;
+  gap: var(--space-7);
+}
 .home-check .self-test__header {
   display: grid;
   gap: var(--space-3);
   margin-block-end: var(--space-5);
-}
-.home-check .self-test__header > .eyebrow {
-  display: none;
 }
 .home-check .self-test__header h3 {
   font-family: var(--serif);
@@ -362,6 +345,9 @@
   line-height: 1.55;
   margin-block-start: 0;
 }
+.home-check .self-test__form {
+  display: grid;
+}
 .home-check .self-test__questions {
   display: grid;
   list-style: none;
@@ -370,10 +356,11 @@
   gap: 0;
 }
 .home-check .self-test__item {
-  border: 0;
+  display: grid;
+  gap: var(--space-3);
+  padding-block: var(--space-5);
+  padding-left: var(--space-7);
   border-top: 1px solid var(--border);
-  border-radius: 0;
-  background: transparent;
 }
 .home-check .self-test__fieldset {
   border: 0;
@@ -382,6 +369,8 @@
   padding: var(--space-5) 0;
 }
 .home-check .self-test__legend {
+  display: grid;
+  gap: var(--space-2);
   float: left;
   width: 100%;
   padding: 0;
@@ -391,7 +380,6 @@
   clear: both;
 }
 .home-check .self-test__variable {
-  text-transform: none;
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
@@ -399,7 +387,6 @@
   font-family: var(--sans);
   font-size: var(--text-xs);
   font-weight: 600;
-  letter-spacing: normal;
 }
 .home-check .self-test__question {
   display: block;
@@ -415,6 +402,7 @@
 }
 .home-check .self-test__choice {
   position: relative;
+  display: inline-flex;
   cursor: pointer;
 }
 .home-check .self-test__choice input {
@@ -422,7 +410,7 @@
   inset: 0;
   margin: 0;
   opacity: 0;
-  cursor: pointer;
+  pointer-events: none;
 }
 .home-check .self-test__choice span {
   min-width: 3.4rem;
@@ -453,8 +441,10 @@
   color: var(--btn-primary-text);
 }
 .home-check .self-test__result {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
   border-top: 2px solid var(--text);
-  padding-block-start: var(--space-5);
   margin-block-start: var(--space-5);
 }
 .home-check .self-test__score {
@@ -463,11 +453,23 @@
 }
 .home-check .self-test__verdict {
   margin-block-start: var(--space-3);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 1.5;
 }
 .home-check .self-test__drift {
-  padding-inline-start: var(--space-5);
+  display: grid;
+  gap: var(--space-2);
+  list-style: none;
   margin-block: var(--space-4);
+  margin-inline: 0;
+  padding: 0;
+  padding-inline-start: var(--space-5);
   font-size: var(--text-sm);
+  line-height: 1.5;
+}
+.home-check .self-test__drift li {
+  padding-top: var(--space-2);
 }
 .home-reader-routes {
   display: grid;

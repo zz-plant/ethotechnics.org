@@ -75,6 +75,43 @@
     text-wrap: pretty;
   }
 
+  /* Running text stops at the measure. Paragraphs in a section, panel or
+     essay used to fill the 1180px container: about 135 characters a line.
+     A list item counts as running text when it has no class, sits outside
+     a nav, and holds only phrasing content; an item that lays out a card,
+     a chart row or a link row keeps its width. :where() keeps specificity
+     at zero, so any component rule that sets a width wins. */
+  :where(main p),
+  :where(
+    main
+      :is(ul, ol):not(nav *)
+      > li:not([class]):not(
+        :has(
+          > :not(
+            a,
+            abbr,
+            b,
+            br,
+            cite,
+            code,
+            em,
+            i,
+            kbd,
+            mark,
+            q,
+            small,
+            span,
+            strong,
+            sub,
+            sup,
+            time
+          )
+        )
+      )
+  ) {
+    max-inline-size: var(--measure);
+  }
+
   input,
   select,
   textarea {
