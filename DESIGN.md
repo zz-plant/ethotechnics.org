@@ -28,22 +28,23 @@ colors:
   dark-button-hover: "#3d72a7"
 typography:
   display:
-    fontFamily: 'Instrument Serif, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Charter, Georgia, "Times New Roman", serif'
-    fontSize: "clamp(3.25rem, 1.3rem + 6vw, 6rem)"
+    fontFamily: '"Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Charter, Georgia, "Times New Roman", serif'
+    fontSize: "clamp(2.5rem, 1rem + 5vw, 5rem)"
     fontWeight: 400
-    lineHeight: 0.99
+    lineHeight: 1.03
     letterSpacing: "-0.025em"
   headline:
-    fontFamily: 'Instrument Serif, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Charter, Georgia, "Times New Roman", serif'
-    fontSize: "clamp(2.2rem, 1.35rem + 2.5vw, 3.65rem)"
+    fontFamily: '"Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Charter, Georgia, "Times New Roman", serif'
+    fontSize: "clamp(1.85rem, 1.3rem + 1.9vw, 2.75rem)"
     fontWeight: 400
-    lineHeight: 1.08
-    letterSpacing: "-0.02em"
+    lineHeight: 1.12
+    letterSpacing: "-0.018em"
   reading-title:
-    fontFamily: 'Instrument Serif, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Charter, Georgia, "Times New Roman", serif'
-    fontSize: "clamp(1.85rem, 1.35rem + 1.4vw, 2.65rem)"
+    fontFamily: '"Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Charter, Georgia, "Times New Roman", serif'
+    fontSize: "clamp(1.5rem, 1.25rem + 0.9vw, 2rem)"
     fontWeight: 400
-    lineHeight: 1.1
+    lineHeight: 1.15
+    letterSpacing: "-0.012em"
   body:
     fontFamily: '"Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Charter, Georgia, "Times New Roman", serif'
     fontSize: "clamp(1rem, 0.3vw + 0.95rem, 1.1rem)"
@@ -129,21 +130,20 @@ components:
 ## Overview
 
 **Creative North Star: "The Editorial Research Front Page."** Warm paper, readable serif text,
-quiet sans controls, and ruled lists carry the shared system. The homepage adds a large Instrument
-Serif thesis, a rust italic continuation, and a forest green evidence section. Its hierarchy comes
-from type, asymmetric columns, and changes in material.
+quiet sans controls, and ruled lists carry the shared system. The homepage adds a large thesis in
+the same serif at regular weight, a rust italic continuation, and a forest green evidence section.
+Its hierarchy comes from type, asymmetric columns, and changes in material.
 
 Shared tokens live in `src/styles/theme.css`; base reading styles live in `src/styles/base.css`.
-The homepage's display font and evidence colors are scoped to `src/styles/components/home-revamp.css`
+The homepage's display sizes and evidence colors are scoped to `src/styles/components/home-revamp.css`
 and its `home-revamp` main element. Other pages retain the incumbent editorial styles. The former
-transit homepage is superseded; its Public Sans signs, station colors, and rail are not the current
-homepage system. Existing shared navigation and project branding remain authoritative.
-The route stylesheet intentionally stays unlayered so its local self-test rules outrank legacy
-unlayered homepage CSS; moving it into a cascade layer would hide selected-choice styling.
+transit homepage, its stylesheet, and its Public Sans files are removed. Existing shared navigation
+and project branding remain authoritative. The route stylesheet stays unlayered so its rules,
+the self-test's included, outrank the layered base and component styles.
 
 **Key Characteristics:**
 
-- Sentence-case serif headings and a distinct, lighter display face on the homepage.
+- Sentence-case serif headings: bold on reading pages, regular weight at display size on the homepage.
 - Warm paper and rust marks, with sapphire links and shared controls.
 - Flat sections, fine rules, and reading rows rather than repeated boxed panels.
 - Clear hierarchy between argument, evidence, source links, and limits.
@@ -177,13 +177,14 @@ keep it local instead of replacing the shared page or navigation palette.
 
 ## Typography
 
-**Display Font:** Instrument Serif, self-hosted regular and italic TTFs with `font-display: swap`.
+**Display Font:** The body serif stack at weight 400. The site loads no webfont.
 **Body Font:** The shared platform serif stack, beginning with Iowan Old Style.
 **Control Font:** The shared platform sans stack; no new sans webfont is required by this homepage.
 **Data Font:** The platform mono stack remains available for identifiers and code elsewhere.
 
-Instrument Serif is expressive and light at display sizes. The platform serif carries prose and
-smaller argument headings; sans distinguishes controls and metadata.
+One serif family carries display, headings, and prose; size, weight, and italic separate the roles.
+Sans distinguishes controls and metadata. Instrument Serif was removed at the owner's request on
+2026-12-01.
 
 ### Hierarchy
 
@@ -194,12 +195,15 @@ smaller argument headings; sans distinguishes controls and metadata.
 - **Title:** Argument headings and the self-test heading use the platform serif title role. The
   evidence mechanism heading uses the same size at weight 400 and line-height 1.4.
 - **Body:** Shared reading uses the body role. The homepage lead uses the shared xl size at 1.55,
-  falling to lg on narrow phones. Supporting prose is generally limited to 55–65ch.
+  falling to lg on narrow phones. Supporting prose is generally limited to 55–65ch. On every page,
+  paragraphs and plain list items inside `main` stop at `--measure` (68ch, about 72 characters);
+  a component that needs a wider line sets its own width. Body text is never below 1rem; phones
+  keep the base size and tighten line height to 1.55.
 - **Control / Label:** Actions and controls use the control role; small metadata and self-test
   variable names use the label role. Homepage labels remain sentence case.
 
 **The Display Boundary Rule.** Use the homepage's three display sizes through the existing theme
-variables; retain platform serif prose and the shared sans controls.
+variables; retain platform serif prose and the shared sans controls. Do not add a display webfont.
 
 ## Layout
 
@@ -276,7 +280,7 @@ redundant subject label precedes the heading. Homepage arrows use SVG icons rath
 
 ### Reading rows
 
-A whole-row anchor pairs a display-serif title and small type label with a muted description and
+A whole-row anchor pairs a regular-weight serif title and small type label with a muted description and
 inline SVG arrow. A hairline separates rows. Hover shifts the link to sapphire and underlines the
 title; keyboard focus outlines the row. It becomes title/arrow followed by description on phones.
 
@@ -300,7 +304,7 @@ tracks keyboard focus on the associated label. The result begins beneath a stron
 
 - **Do** retain warm paper, serif reading, shared sans controls, and the existing navigation.
 - **Do** use the shared fluid spacing and type tokens rather than raw one-off sizes.
-- **Do** keep the homepage's forest palette and display face scoped to its reading surface.
+- **Do** keep the homepage's forest palette and display sizes scoped to its reading surface.
 - **Do** preserve visible keyboard focus, semantic headings, reduced-motion behavior, and source links.
 - **Do** distinguish evidence, interpretation, draft requirements, and self-reported results.
 
@@ -311,6 +315,3 @@ tracks keyboard focus on the associated label. The result begins beneath a stron
 - **Don't** replace ruled reading sequences with nested cards or a repeated tile grid.
 - **Don't** set prose in mono, add gradient text, or introduce hard offset shadows.
 - **Don't** turn the homepage's square sections into a ban on shared rounded controls or chrome.
-
-Not canonized: stale transit CSS and comments about an unhosted font system remain in the source;
-they are outside this documentation refresh and do not define the active homepage.

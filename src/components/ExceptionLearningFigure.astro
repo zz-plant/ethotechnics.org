@@ -132,13 +132,13 @@ const panels = [
               />
               <path
                 d={`M ${reviewX} ${ruleY} L ${x0 + panelWidth} ${ruleY}`}
-                class="rule-count__rule rule-count__rule--revised rule-count__draw"
+                class="rule-count__rule rule-count__rule--revised"
                 pathLength={100}
               />
               <text
                 x={reviewX + 8}
                 y={ruleY - 16}
-                class="demo-figure__svg-mono rule-count__late"
+                class="demo-figure__svg-mono"
               >
                 revised, month {reviewMonth}
               </text>
@@ -165,7 +165,7 @@ const panels = [
 
           <g class="rule-count__marks">
             {panel.marks.map((month, i) => (
-              <g class="rule-count__mark" style={`--mark-index: ${i}`}>
+              <g class="rule-count__mark">
                 <line
                   x1={xAt(month)}
                   x2={xAt(month)}
@@ -205,7 +205,7 @@ const panels = [
           {panel.counted && (
             <path
               d={`M ${reviewX} ${markY - 11} L ${reviewX} ${ruleY + 8}`}
-              class="rule-count__to-rule rule-count__draw"
+              class="rule-count__to-rule"
               marker-end="url(#rule-count-arrow)"
               pathLength={100}
             />
