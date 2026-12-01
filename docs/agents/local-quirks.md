@@ -10,9 +10,15 @@ Failures that look like a regression from your change and are not. Check here be
   regenerate the bundle to make that message go away.
 - `package.json` pins Bun. An older Bun fails the frozen install and leaves `node_modules` stale.
   `mise.toml` carries the same pin; without mise, check `bun --version` against `packageManager`.
-- `bunfig.toml` sets `frozenLockfile = true`, so `bun add` and `bun remove` print a note and
-  change nothing, and `--no-frozen-lockfile` does not help. To change a dependency: set it to
-  `false`, run the command, restore it, then confirm with `bun install --frozen-lockfile`.
+- `bunfig.toml` does not set `frozenLockfile`; CI, the hooks and the docs pass
+  `--frozen-lockfile` instead. Do not add it back: set there, it also froze `bun update`, and
+  every Dependabot version update failed with "lockfile had changes, but lockfile is frozen"
+  (2026-10 to 2026-11-10). To change a dependency, run `bun add` or `bun remove`, then confirm
+  with `bun install --frozen-lockfile`.
+- `packages/conformance/action/cli.mjs` bundles zod, so a zod update, including one in a
+  Dependabot pull request, fails `conformance:action:check` until someone runs
+  `bun run conformance:action` on that branch and commits the bundle. This is the one case
+  where regenerating it is the fix.
 - `bun add` for a package already resolved transitively updates `package.json` and can leave
   the root `dependencies` block of `bun.lock` untouched. Add the line by hand and confirm with
   the frozen install.
