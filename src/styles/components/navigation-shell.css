@@ -670,14 +670,16 @@
   }
 
   /* Smooth accordion expansion where intrinsic-size interpolation is supported.
-     clip-path: inset(-6px) avoids clipping focus rings on links inside. */
+     The clip-path's negative inset keeps focus rings on the links inside, and
+     its sides reach past the links' negative inline margin, so their current
+     rule shows. */
   @supports (interpolate-size: allow-keywords) {
     @media (prefers-reduced-motion: no-preference) {
       .nav-drawer__section-panel {
         interpolate-size: allow-keywords;
         display: block;
         block-size: auto;
-        clip-path: inset(-6px);
+        clip-path: inset(-6px calc(-6px - var(--space-3)));
         transition-property: block-size, opacity, content-visibility;
         transition-duration: var(--motion-base);
         transition-timing-function: var(--ease-out-editorial);
@@ -751,6 +753,12 @@
 
   .nav-drawer__link[aria-current="page"] .nav-drawer__link-title {
     color: var(--accent-strong);
+  }
+
+  /* A page the menu does not list marks the link it sits under: the rule
+     without the tint, which stays for the page itself. */
+  .nav-drawer__link[aria-current="true"] {
+    border-inline-start-color: var(--mark);
   }
 
   .nav-drawer__link-title {
@@ -848,7 +856,7 @@
       border-inline-start: 1px solid CanvasText;
     }
 
-    .nav-drawer__link[aria-current="page"] {
+    .nav-drawer__link[aria-current] {
       border-inline-start: 3px solid Highlight;
     }
   }

@@ -46,7 +46,7 @@ const { currentPath, currentHash = "" }: Props = Astro.props;
             >
               <div class="nav__popover-surface">
                 <div class="nav__popover-header">
-                  {section.href ? (
+                  {section.href && !section.hubLabel ? (
                     <a
                       class="nav__popover-hub"
                       href={section.href}
@@ -57,7 +57,7 @@ const { currentPath, currentHash = "" }: Props = Astro.props;
                         currentHash,
                       )}
                     >
-                      <span>{section.hubLabel ?? section.heading}</span>
+                      <span>{section.heading}</span>
                       <Icon
                         name="lucide:arrow-right"
                         class="nav__popover-hub-icon"
@@ -71,6 +71,34 @@ const { currentPath, currentHash = "" }: Props = Astro.props;
                 </div>
 
                 <ul class="nav__popover-list">
+                  {
+                    // An index named for another thing (Knowledge's /research)
+                    // is the list's first row, as in the drawer, so the panel
+                    // keeps its section's name.
+                    section.href && section.hubLabel && (
+                      <li>
+                        <a
+                          class="nav__popover-link nav__popover-link--hub"
+                          href={section.href}
+                          aria-current={getNavAriaCurrent(
+                            section.href,
+                            navHrefs,
+                            currentPath,
+                            currentHash,
+                          )}
+                        >
+                          <span class="nav__popover-link-title">
+                            <span>{section.hubLabel}</span>
+                            <Icon
+                              name="lucide:arrow-right"
+                              class="nav__popover-hub-icon"
+                              aria-hidden="true"
+                            />
+                          </span>
+                        </a>
+                      </li>
+                    )
+                  }
                   {section.links.map((link) => (
                     <li>
                       <a
