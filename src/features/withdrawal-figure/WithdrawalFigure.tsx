@@ -193,7 +193,7 @@ export function WithdrawalFigure() {
             <p className="withdraw__switch-text">
               {thrown
                 ? "Pressed. What happened at each level:"
-                : "Press it. The technical level answers in 200 ms. The other two take longer to find out."}
+                : "When you press it, the technical level answers in 200 ms and the other two levels take longer to find out."}
             </p>
           </div>
           {thrown && (

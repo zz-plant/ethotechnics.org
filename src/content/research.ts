@@ -343,7 +343,7 @@ export const researchContent: ResearchContent = {
           "Proposed, not run: one offline chest-radiograph task. Eligible readers complete both an AI-assisted and an unaided practice block in random order, with time, case count, and feedback matched across blocks. Baseline and week-eight reads are blinded and unaided, on expert-adjudicated cases. A separate arm tests responses to correct and deliberately wrong suggestions. A sandbox drill records who can execute a pause and who can request a rule change.",
         sample:
           "Eligible readers at one site; the minimum feasible sample and material effect are prespecified in the protocol before data collection.",
-        findings: "No data collected. No results.",
+        findings: "None. No data have been collected.",
         limitations:
           "One offline task at one site. The design estimates the effect of practice order after both groups have used AI. The drill describes the site's procedures.",
       },

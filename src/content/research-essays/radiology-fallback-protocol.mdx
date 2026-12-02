@@ -36,7 +36,7 @@ import { derivePublicationMetadata } from "../../utils/publication";
   id="question"
   eyebrow="Open question"
   title="What can people still do after years of automation?"
-  description="A draft protocol, not a study. No data have been collected."
+  description="This page is a draft protocol, and no data have been collected."
 >
   <p>
     A system can improve routine performance and still leave the people who use
@@ -162,7 +162,7 @@ import { derivePublicationMetadata } from "../../utils/publication";
   id="change"
   eyebrow="Inference"
   title="What would change the claim"
-  description="Three results, three different conclusions."
+  description="Each of three possible results would point to a different conclusion."
 >
   <ul>
     <li>
@@ -191,7 +191,6 @@ import { derivePublicationMetadata } from "../../utils/publication";
   id="status"
   eyebrow="Status"
   title="Draft protocol, study pending"
-  description="No data collected. No results. Standards and evaluations are a separate layer."
   variant="alt"
 >
   <p>
@@ -206,12 +205,7 @@ import { derivePublicationMetadata } from "../../utils/publication";
   </p>
 </SectionBlock>
 
-<SectionBlock
-  id="citation"
-  eyebrow="Reference"
-  title="Citation and metadata"
-  description="Citing the draft protocol."
->
+<SectionBlock id="citation" eyebrow="Reference" title="Citation and metadata">
   <CitationBlock
     title={frontmatter.citationTitle}
     permalink={frontmatter.permalink}
