@@ -1315,7 +1315,7 @@
             }
           ],
           "example": {
-            "title": "One caseworker, one paused claim",
+            "title": "A caseworker pauses one claim",
             "description": "A caseworker pauses a single claim the system is about to mispay, using a tier-1 control that needs no approval. The queue keeps moving; the claim routes to a human; the register records the pause and the recovery, and nobody outside the office is paged."
           },
           "antiPatterns": [
@@ -1486,7 +1486,7 @@
             }
           ],
           "example": {
-            "title": "Zero incidents, three hundred rescues",
+            "title": "A year of zero incidents and 300 rescues by nurses",
             "description": "A medication reconciliation defect produces no incidents for a year because nurses catch every mismatch before dispensing. The register shows 300 rescues against the same unfixed interface, 4,000 hours of checking nobody rostered, and an interface the institution decided not to change. The incident count reads zero. The register reads a system held together by people."
           },
           "antiPatterns": [

@@ -136,7 +136,7 @@ export const roles: Role[] = [
   {
     id: "policy",
     label: "Policy and compliance",
-    who: "You write the rules the system has to satisfy, or prove to a regulator that it does.",
+    who: "You write the rules or show a regulator the system meets them.",
     tagline:
       "Make the standards enforceable by a regulator or a contract, down to the clauses a vendor has to sign.",
     orientation: [
@@ -195,7 +195,7 @@ export const roles: Role[] = [
   {
     id: "audit",
     label: "Audit and assurance",
-    who: "You verify someone else's claims from the evidence their system emits.",
+    who: "You verify an operator's claims from its system's evidence.",
     tagline:
       "Check a system from its decision and halt logs, not from what its operator says.",
     orientation: [
@@ -238,7 +238,7 @@ export const roles: Role[] = [
   {
     id: "operations",
     label: "Operations",
-    who: "You run the appeals, the incident response, or the queues where the system's errors land.",
+    who: "You run the appeals and incident queues where errors land.",
     tagline:
       "Keep the queues where errors land answerable: count the work they make, give each stalled case a deadline, and treat a backlog as a reason to change the system.",
     orientation: [
@@ -287,7 +287,7 @@ export const roles: Role[] = [
   {
     id: "design",
     label: "Design",
-    who: "You shape the interface where a person meets the decision.",
+    who: "You shape the interface where people meet the decision.",
     tagline:
       "Turn standards into consent and escalation flows, written in words a person can act on.",
     orientation: [
@@ -397,7 +397,7 @@ export const roles: Role[] = [
   {
     id: "executive",
     label: "Executive",
-    who: "You decide whether to deploy, and you carry the liability when it goes wrong.",
+    who: "You decide whether to deploy, and you carry the liability.",
     tagline:
       "See what failures a deployment will cost the organization before you commit to it.",
     orientation: [
