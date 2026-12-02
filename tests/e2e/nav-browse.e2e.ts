@@ -54,7 +54,8 @@ test.describe("Desktop section navigation", () => {
     );
     const popover = page.locator("#nav-panel-method");
 
-    await trigger.click();
+    await trigger.focus();
+    await page.keyboard.press("Enter");
     await expect(popover).toBeVisible();
 
     await page.keyboard.press("Escape");
