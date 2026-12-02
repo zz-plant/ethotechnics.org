@@ -12,6 +12,12 @@
     }
   }
 
+  @media (min-width: 1280px) {
+    .nav__primary {
+      margin-inline-start: var(--space-4);
+    }
+  }
+
   .nav__sections {
     display: flex;
     align-items: center;
