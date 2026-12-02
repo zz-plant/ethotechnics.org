@@ -386,11 +386,6 @@ export const roles: Role[] = [
       ],
       keyLinks: [
         {
-          label: "Research agenda",
-          href: "/research",
-          note: "Current agendas, focus areas, and publications.",
-        },
-        {
           label: "Participate",
           href: "/participate",
           note: "Send findings, cases, and corrections.",

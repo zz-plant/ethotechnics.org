@@ -98,6 +98,8 @@ describe("middleware", () => {
       ["/agent-toolkit/quick-answers", "/archive/retired-tools"],
       ["/agent-toolkit/teaching-flows", "/archive/retired-tools"],
       ["/institute/how-studio-fits", "/commissioned-work"],
+      ["/security", "/security/vulnerability-disclosure"],
+      ["/archive", "/archive/retired-tools"],
       ...["v1.0.0", "v1.1.0"].map((version) => [
         `/agent-toolkit/ethotechnics-agent-prompt-pack-${version}.md`,
         `/archive/retired-tools/ethotechnics-agent-prompt-pack-${version}.md`,

@@ -76,6 +76,14 @@ describe("navSections", () => {
     expect(sectionLinks("Knowledge")).toContain("/research/theory");
   });
 
+  // Both indexes hold pages no other menu entry reaches: the explainers and
+  // the research notes beside the theory essays.
+  it("reaches the explainers and research indexes from knowledge", () => {
+    const knowledge = navSections.find((entry) => entry.id === "knowledge");
+    expect(knowledge?.links.map((link) => link.href)).toContain("/explainers");
+    expect(knowledge?.href).toBe("/research");
+  });
+
   it("uses unique hrefs across all sections and hub links", () => {
     const hrefs = navSections.flatMap((section) => [
       ...(section.href ? [section.href] : []),

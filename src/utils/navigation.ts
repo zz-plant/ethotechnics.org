@@ -63,6 +63,39 @@ const getAriaCurrent = (
   return undefined;
 };
 
+/**
+ * aria-current for one link in the header menu. The page's own link gets
+ * "page". A page the menu does not list, such as a mechanism or a glossary
+ * entry, marks its nearest listed ancestor "true", so a screen reader hears
+ * the section the header underlines. `navHrefs` is every href in the menu;
+ * only the longest match is marked, so /diagnostics stays unmarked on a tool
+ * page that has its own link.
+ */
+const getNavAriaCurrent = (
+  href: string,
+  navHrefs: readonly string[],
+  currentPath: string,
+  currentHash = "",
+) => {
+  const own = getAriaCurrent(href, currentPath, currentHash);
+  if (own) return own;
+
+  const nearest = navHrefs
+    .filter((candidate) => isCurrentLink(candidate, currentPath, true))
+    .reduce<string | undefined>(
+      (best, candidate) =>
+        best === undefined ||
+        normalizePath(candidate).length > normalizePath(best).length
+          ? candidate
+          : best,
+      undefined,
+    );
+
+  return nearest !== undefined && normalizePath(nearest) === normalizePath(href)
+    ? "true"
+    : undefined;
+};
+
 const isSectionCurrent = (
   section: { href?: string; links: Array<{ href: string }> },
   currentPath: string,
@@ -89,6 +122,7 @@ const toViewTransitionName = (href: string, scope: "desktop" | "mobile") => {
 
 export {
   getAriaCurrent,
+  getNavAriaCurrent,
   isCurrentLink,
   isHashLink,
   isSameDocumentHashLink,

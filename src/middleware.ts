@@ -264,6 +264,10 @@ const REDIRECT_MAP: Record<string, string> = {
     "/mechanisms/patterns/escalation-deadlines",
   "/library/patterns/escalation-slas":
     "/mechanisms/patterns/escalation-deadlines",
+  // Two folders with one page each and no index of their own. Their parent
+  // paths land on that page rather than 404.
+  "/security": "/security/vulnerability-disclosure",
+  "/archive": "/archive/retired-tools",
   // The agent-access declaration is published at /auth.md, the location the
   // auth.md protocol names; agents also probe the well-known path.
   "/.well-known/auth.md": "/auth.md",
