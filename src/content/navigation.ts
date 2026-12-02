@@ -9,7 +9,11 @@ export interface NavSection {
   heading: string;
   /** The section's index page, linked from its panel header and drawer. */
   href?: string;
-  /** The index link's text, when the index is not named for the section. */
+  /**
+   * The index link's text, when the index is not named for the section. The
+   * desktop panel then lists the index as its first row and keeps the
+   * section's name as its heading.
+   */
   hubLabel?: string;
   description: string;
   links: NavLink[];
@@ -22,8 +26,8 @@ export interface NavSection {
  * 1. What must be true (Method),
  * 2. How it is built and scored (Mechanisms and evals),
  * 3. What a reader can run on their own material (Diagnostics),
- * 4. What the rest rests on (Knowledge: terms, explainers, cases, notes, and
- *    the research and theory).
+ * 4. What the rest rests on (Knowledge: the research, then terms, explainers,
+ *    cases, notes, and theory).
  *
  * Neighbors that sound alike each say what they are for: the laws give the
  * reasons and the standards hold the tests; evidence packs list what to show
@@ -158,12 +162,13 @@ export const navSections: NavSection[] = [
     id: "knowledge",
     heading: "Knowledge",
     // /research is the index the theory essays, the research notes, and the
-    // casebook's findings share. It sits where /diagnostics does in its panel,
-    // so the five slots stay pages a reader asks for by name.
+    // casebook's findings share. It opens the panel's list, as /diagnostics
+    // opens its drawer list, so the five slots stay pages a reader asks for
+    // by name.
     href: "/research",
     hubLabel: "Research",
     description:
-      "Terms, explainers, scored public failures, dated field notes, and the research and theory behind the laws.",
+      "Terms, explainers, scored public failures, dated field notes, and the theory behind the laws.",
     links: [
       {
         href: "/glossary",
@@ -174,7 +179,7 @@ export const navSections: NavSection[] = [
         href: "/explainers",
         label: "Explainers",
         description:
-          "The ideas the standards rest on, one page each, with a made-up case",
+          "One idea per page, with a made-up case and what to look for in a real system",
       },
       {
         href: "/casebook",

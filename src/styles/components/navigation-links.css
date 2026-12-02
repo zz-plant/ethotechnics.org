@@ -236,8 +236,18 @@
     transition: transform var(--motion-fast) ease;
   }
 
-  .nav__popover-hub:hover .nav__popover-hub-icon {
+  .nav__popover-hub:hover .nav__popover-hub-icon,
+  .nav__popover-link--hub:hover .nav__popover-hub-icon {
     transform: translateX(2px);
+  }
+
+  /* The section's index, when it is the page or holds it: the same rust
+     underline the active section trigger carries. */
+  .nav__popover-hub[aria-current] {
+    text-decoration: underline;
+    text-decoration-color: var(--mark);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
   }
 
   .nav__popover-desc {
@@ -294,6 +304,19 @@
     color: var(--accent-strong);
   }
 
+  /* A page the menu does not list marks the link it sits under: the rule
+     without the tint, which stays for the page itself. */
+  .nav__popover-link[aria-current="true"] {
+    border-inline-start-color: var(--mark);
+  }
+
+  .nav__popover-link--hub .nav__popover-link-title {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--accent-strong);
+  }
+
   .nav__popover-link-title {
     font-family: var(--sans);
     font-size: var(--text-sm);
@@ -332,7 +355,7 @@
       border: 1px solid CanvasText;
     }
 
-    .nav__popover-link[aria-current="page"] {
+    .nav__popover-link[aria-current] {
       border-inline-start: 3px solid Highlight;
     }
   }
