@@ -7,7 +7,8 @@ import SectionBlock from "../../../components/SectionBlock.astro";
 import UseCaseFit from "../../../components/UseCaseFit.astro";
 import { createImplementationPublication } from "../../../content/implementation-examples";
 
-const pageTitle = "Retail personalization: implementation comparison";
+const subject = "Retail personalization";
+const pageTitle = `${subject}: implementation comparison`;
 const pageDescription =
   "Recommendation systems governed two ways: review gates, or a halt per targeting rule, plus reasons and an answered challenge on a targeted price or offer.";
 const permalink = "/use-cases/examples/retail-personalization";
@@ -28,8 +29,8 @@ const publication = createImplementationPublication(
   publishedTime="2026-01-25T00:00:00.000Z"
 >
   <PageIntro
-    eyebrow="Implementation example"
-    title={pageTitle}
+    eyebrow="Implementation comparison"
+    title={subject}
     description={pageDescription}
     anchorLinks={anchorLinks}
   />

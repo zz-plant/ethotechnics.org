@@ -1,6 +1,6 @@
 // AUTO-GENERATED FILE. DO NOT EDIT.
 // Source of truth lives in the JSON file referenced below.
-// source-sha256: 27541b230c8044d9b3e38889e1673a580e67652d19f0e4ed2732b17fe6f4f5e1
+// source-sha256: c84da05ff26b0ac1c934b111b706bc729b0465893c974997e75785138dabce15
 import sourceData from "../library.json" with { type: "json" };
 
 export const libraryContentData = sourceData[0];

@@ -7,8 +7,8 @@ import SectionBlock from "../../../components/SectionBlock.astro";
 import UseCaseFit from "../../../components/UseCaseFit.astro";
 import { createImplementationPublication } from "../../../content/implementation-examples";
 
-const pageTitle =
-  "An AI agent acting for one person: implementation comparison";
+const subject = "An AI agent acting for one person";
+const pageTitle = `${subject}: implementation comparison`;
 const pageDescription =
   "An assistant that sends email and pays bills for one person, governed by a confirm button or by an expiring grant and records the person checks it against.";
 const permalink = "/use-cases/examples/personal-agent";
@@ -43,8 +43,8 @@ const publication = {
   publishedTime="2026-10-13T00:00:00.000Z"
 >
   <PageIntro
-    eyebrow="Implementation example"
-    title={pageTitle}
+    eyebrow="Implementation comparison"
+    title={subject}
     description={pageDescription}
     anchorLinks={anchorLinks}
   />
