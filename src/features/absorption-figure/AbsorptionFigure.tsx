@@ -312,7 +312,7 @@ export function AbsorptionFigure() {
               className={`demo-verdict ${revealed ? "demo-verdict--good" : "demo-verdict--bad"}`}
             >
               {revealed
-                ? `The reported rate jumped ${jump.toFixed(1)} points at month ${EVENT_MONTH} and the true rate did not move. Nothing declined. The concealment ended.`
+                ? `The reported rate jumped ${jump.toFixed(1)} points at month ${EVENT_MONTH} while the true rate did not move. The jump marks the month the concealment ended.`
                 : `The dashboard flags a regression at month ${EVENT_MONTH}: the reported rate jumped ${jump.toFixed(1)} points. Overlay the true rate before deciding what happened.`}
             </p>
           )}
