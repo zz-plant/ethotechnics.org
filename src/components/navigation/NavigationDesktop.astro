@@ -1,7 +1,7 @@
 ---
 import { Icon } from "astro-icon/components";
-import { navSections } from "../../content/navigation";
-import { getAriaCurrent, isSectionCurrent } from "../../utils/navigation";
+import { navHrefs, navSections } from "../../content/navigation";
+import { getNavAriaCurrent, isSectionCurrent } from "../../utils/navigation";
 
 interface Props {
   currentPath: string;
@@ -50,13 +50,14 @@ const { currentPath, currentHash = "" }: Props = Astro.props;
                     <a
                       class="nav__popover-hub"
                       href={section.href}
-                      aria-current={getAriaCurrent(
+                      aria-current={getNavAriaCurrent(
                         section.href,
+                        navHrefs,
                         currentPath,
                         currentHash,
                       )}
                     >
-                      <span>{section.heading}</span>
+                      <span>{section.hubLabel ?? section.heading}</span>
                       <Icon
                         name="lucide:arrow-right"
                         class="nav__popover-hub-icon"
@@ -75,8 +76,9 @@ const { currentPath, currentHash = "" }: Props = Astro.props;
                       <a
                         class="nav__popover-link"
                         href={link.href}
-                        aria-current={getAriaCurrent(
+                        aria-current={getNavAriaCurrent(
                           link.href,
+                          navHrefs,
                           currentPath,
                           currentHash,
                         )}

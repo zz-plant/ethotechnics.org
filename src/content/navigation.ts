@@ -9,6 +9,8 @@ export interface NavSection {
   heading: string;
   /** The section's index page, linked from its panel header and drawer. */
   href?: string;
+  /** The index link's text, when the index is not named for the section. */
+  hubLabel?: string;
   description: string;
   links: NavLink[];
 }
@@ -20,7 +22,8 @@ export interface NavSection {
  * 1. What must be true (Method),
  * 2. How it is built and scored (Mechanisms and evals),
  * 3. What a reader can run on their own material (Diagnostics),
- * 4. What the rest rests on (Knowledge: terms, cases, notes, and theory).
+ * 4. What the rest rests on (Knowledge: terms, explainers, cases, notes, and
+ *    the research and theory).
  *
  * Neighbors that sound alike each say what they are for: the laws give the
  * reasons and the standards hold the tests; evidence packs list what to show
@@ -154,13 +157,24 @@ export const navSections: NavSection[] = [
   {
     id: "knowledge",
     heading: "Knowledge",
+    // /research is the index the theory essays, the research notes, and the
+    // casebook's findings share. It sits where /diagnostics does in its panel,
+    // so the five slots stay pages a reader asks for by name.
+    href: "/research",
+    hubLabel: "Research",
     description:
-      "Terms, scored public failures, dated field notes, and the theory behind the laws.",
+      "Terms, explainers, scored public failures, dated field notes, and the research and theory behind the laws.",
     links: [
       {
         href: "/glossary",
         label: "Glossary",
         description: "Defined terms, each at a stable URL you can cite",
+      },
+      {
+        href: "/explainers",
+        label: "Explainers",
+        description:
+          "The ideas the standards rest on, one page each, with a made-up case",
       },
       {
         href: "/casebook",
@@ -183,3 +197,9 @@ export const navSections: NavSection[] = [
     ],
   },
 ];
+
+/** Every href the header menu links, index links included. */
+export const navHrefs: readonly string[] = navSections.flatMap((section) => [
+  ...(section.href ? [section.href] : []),
+  ...section.links.map((link) => link.href),
+]);

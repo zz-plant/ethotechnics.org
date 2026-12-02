@@ -58,6 +58,11 @@ interface Props {
   bodyClass?: string;
   enableGlossaryHighlights?: boolean;
   breadcrumbItems?: Array<{ name: string; url: string }>;
+  /**
+   * Set false for a page with no place in the hierarchy. The 404 page does:
+   * its trail would name the mistyped address as if it were a section.
+   */
+  breadcrumbs?: boolean;
   jsonAlternates?: Array<{ href: string; title?: string }>;
   /**
    * What the page adds to its JSON-LD: the items a hub lists, the term a
@@ -93,6 +98,7 @@ const {
   bodyClass,
   enableGlossaryHighlights = true,
   breadcrumbItems,
+  breadcrumbs = true,
   jsonAlternates,
   schema,
   canonical: canonicalProp,
@@ -176,12 +182,14 @@ const ogVideoMeta = ogVideo
     ]
   : [];
 
-const normalizedBreadcrumbItems = normalizeBreadcrumbItems({
-  siteBase,
-  currentPath,
-  title: pageName,
-  breadcrumbItems,
-});
+const normalizedBreadcrumbItems = breadcrumbs
+  ? normalizeBreadcrumbItems({
+      siteBase,
+      currentPath,
+      title: pageName,
+      breadcrumbItems,
+    })
+  : [];
 
 const structuredData = buildSchemaGraph({
   siteName,

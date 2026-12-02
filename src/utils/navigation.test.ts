@@ -2,6 +2,7 @@ import { describe, expect, it } from "bun:test";
 
 import {
   getAriaCurrent,
+  getNavAriaCurrent,
   isCurrentLink,
   isHashLink,
   isSameDocumentHashLink,
@@ -84,6 +85,50 @@ describe("getAriaCurrent", () => {
     expect(
       getAriaCurrent("/", "/standards/std-01-temporal-rights", "", true),
     ).toBeUndefined();
+  });
+});
+
+describe("getNavAriaCurrent", () => {
+  const navHrefs = [
+    "/mechanisms",
+    "/diagnostics",
+    "/diagnostics/delegation-audit",
+    "/research",
+    "/research/theory",
+  ];
+
+  it("marks the page's own link as the page", () => {
+    expect(
+      getNavAriaCurrent(
+        "/diagnostics/delegation-audit",
+        navHrefs,
+        "/diagnostics/delegation-audit",
+      ),
+    ).toBe("page");
+    expect(
+      getNavAriaCurrent(
+        "/diagnostics",
+        navHrefs,
+        "/diagnostics/delegation-audit",
+      ),
+    ).toBeUndefined();
+  });
+
+  it("marks only the nearest listed ancestor of an unlisted page", () => {
+    const path = "/mechanisms/patterns/expansion-review";
+    expect(getNavAriaCurrent("/mechanisms", navHrefs, path)).toBe("true");
+    expect(getNavAriaCurrent("/diagnostics", navHrefs, path)).toBeUndefined();
+
+    const essay = "/research/theory/ethotechnical-design";
+    expect(getNavAriaCurrent("/research/theory", navHrefs, essay)).toBe("true");
+    expect(getNavAriaCurrent("/research", navHrefs, essay)).toBeUndefined();
+  });
+
+  it("marks nothing on a page outside every section", () => {
+    for (const href of navHrefs) {
+      expect(getNavAriaCurrent(href, navHrefs, "/about")).toBeUndefined();
+      expect(getNavAriaCurrent(href, navHrefs, "/")).toBeUndefined();
+    }
   });
 });
 
