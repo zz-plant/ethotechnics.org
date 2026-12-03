@@ -35,6 +35,13 @@ const publication = derivePublicationMetadata({
 // citations refer to it, so search results and citations carry both.
 const fullTitle = data.concept ? `${data.concept}: ${data.title}` : data.title;
 
+// Built here so each link fits on one template line: a line break inside or
+// after the <a> renders as a space before the comma ("Law IV , Law VII").
+const lawLinks = data.lawRefs.map((law) => ({
+  href: `/standards/laws#law-${law.toLowerCase()}`,
+  label: `Law ${law}`,
+}));
+
 const breadcrumbItems = [
   { name: "Home", url: "/" },
   { name: "Research", url: "/research" },
@@ -72,17 +79,13 @@ const breadcrumbItems = [
       <p class="eyebrow">Central question</p>
       <p><strong>{data.question}</strong></p>
       {
-        data.lawRefs.length > 0 && (
+        lawLinks.length > 0 && (
           <p class="small muted">
             Argues for{" "}
-            {data.lawRefs.map((law, idx) => (
-              <>
-                <a href={`/standards/laws#law-${law.toLowerCase()}`}>
-                  Law {law}
-                </a>
-                {idx < data.lawRefs.length - 1 ? ", " : ""}
-              </>
-            ))}
+            {lawLinks.map((link, idx) => [
+              idx > 0 ? ", " : "",
+              <a href={link.href}>{link.label}</a>,
+            ])}
           </p>
         )
       }

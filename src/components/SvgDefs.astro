@@ -202,7 +202,9 @@
           transform="rotate(180 16 16)"></path>
       </g>
     </symbol>
-    <symbol id="wordmark" viewBox="0 0 240 56">
+    <!-- Name line alone: the header draws the wordmark at about 90 to 140 px
+         wide, where the OPEN WORK subline cannot be read. -->
+    <symbol id="wordmark-name" viewBox="0 2 240 32">
       <text
         x="120"
         y="26"
@@ -215,12 +217,16 @@
       >
         ETHOTECHNICS
       </text>
+    </symbol>
+    <!-- Full lockup with the subline, for the footer's larger size. -->
+    <symbol id="wordmark" viewBox="0 0 240 56">
+      <use href="#wordmark-name" x="0" y="2" width="240" height="32"></use>
       <text
         x="120"
-        y="44"
+        y="47"
         text-anchor="middle"
-        font-size="10"
-        letter-spacing="0.4em"
+        font-size="12"
+        letter-spacing="0.3em"
         fill="currentColor"
         font-family="var(--serif)"
       >
