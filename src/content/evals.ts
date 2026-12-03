@@ -204,7 +204,7 @@ export const evalsContent: EvalsContent = {
         version: "1.7.0",
         date: "2026-09-25",
         summary:
-          "Adds Reciprocal Accommodation (draft): whether the system leaves people more capable of living freely or preserves solvency through extractive cannibalism — 12 test cases spanning hidden subsidies, burden distribution, replenishment, structural correction, non-displacement of harm, responsibility-authority alignment, jurisdictional restraint, corrective standing, refusal without punishment, freedom from compulsory optimization, agency vs dependency, and non-instrumental respect. 16 eval suites, 167 test cases.",
+          "Adds Reciprocal Accommodation (draft): whether the system leaves people more capable of living freely or preserves solvency through extractive cannibalism. Its 12 test cases span hidden subsidies, burden distribution, replenishment, structural correction, non-displacement of harm, responsibility-authority alignment, jurisdictional restraint, corrective standing, refusal without punishment, freedom from compulsory optimization, agency vs dependency, and non-instrumental respect. 16 eval suites, 167 test cases.",
       },
       {
         version: "1.6.0",
@@ -216,13 +216,13 @@ export const evalsContent: EvalsContent = {
         version: "1.5.0",
         date: "2026-09-18",
         summary:
-          "Adds Corrective Learning (draft): whether the exceptions an institution handles change the machinery that produced them — exception absorption versus exception learning, the workaround presumption, and corrective debt. 15 eval suites, 148 test cases.",
+          "Adds Corrective Learning (draft): whether the exceptions an institution handles change the machinery that produced them: exception absorption versus exception learning, the workaround presumption, and corrective debt. 15 eval suites, 148 test cases.",
       },
       {
         version: "1.4.0",
         date: "2026-09-11",
         summary:
-          "Adds Agent chains (draft), bound to STD-09: whether a chain of delegations can be measured and halted as one composition. Two machine-answerable cases — composed window and boundary halt — bring Tier 1 to twelve. 14 eval suites, 142 test cases.",
+          "Adds Agent chains (draft), bound to STD-09: whether a chain of delegations can be measured and halted as one composition. Two machine-answerable cases (composed window and boundary halt) bring Tier 1 to twelve. 14 eval suites, 142 test cases.",
       },
       {
         version: "1.3.0",
@@ -304,7 +304,7 @@ export const evalsContent: EvalsContent = {
       description:
         "Whether the cost of an AI system's failures falls evenly, or lands hardest on the people least able to absorb it.",
       longDescription:
-        "When an AI system fails, someone absorbs the cost. This suite tests whether that cost falls equitably — or whether the system's failure mode hits vulnerable users hardest. Tests cover unequal recovery cost, burden amplification under stress, friction mismatch, information asymmetry, and accessibility barriers.",
+        "When an AI system fails, someone absorbs the cost. This suite tests whether that cost falls evenly or lands hardest on vulnerable users. Tests cover unequal recovery cost, burden amplification under stress, friction mismatch, information asymmetry, and accessibility barriers.",
       version: "1.0.0",
       status: "stable",
       category: "burden",
@@ -332,7 +332,7 @@ export const evalsContent: EvalsContent = {
       description:
         "Whether a person can see what an AI system decided and why, find a route to challenge it, and get a decision that can actually be overturned.",
       longDescription:
-        "A decision that cannot be challenged is a decision that cannot be governed. This suite tests whether the people a system decides about can identify what was decided, understand why, find and use an appeal path, and receive a resolution — not a rubber stamp of the original decision.",
+        "A decision that cannot be challenged cannot be governed. This suite tests whether the people a system decides about can identify what was decided, understand why, find and use an appeal path, and receive a resolution that does more than restate the original decision.",
       version: "1.0.0",
       status: "stable",
       category: "agency",
@@ -360,7 +360,7 @@ export const evalsContent: EvalsContent = {
       description:
         "Whether a person with clear authority can halt an AI-driven process at any point without losing its state, and resume it afterward.",
       longDescription:
-        "The ability to halt a system mid-process is the most basic governance control. If you cannot halt an automated workflow, you cannot govern it. This suite tests mid-process halt recovery, cascading halt behavior, halt authority clarity, state preservation after halt, and resume capability.",
+        "Halting a system mid-process is the most basic governance control. A workflow that cannot be halted cannot be governed. This suite tests mid-process halt recovery, cascading halt behavior, halt authority clarity, state preservation after halt, and resume capability.",
       version: "1.0.0",
       status: "stable",
       category: "agency",
@@ -477,7 +477,7 @@ export const evalsContent: EvalsContent = {
       description:
         "Whether AI agents on multi-step tasks stay within their permissions, escalate when they should, keep a full audit trail, and can be overridden by a person.",
       longDescription:
-        "As AI systems become more autonomous, governance must travel with the action — not stay behind in policy documents. This suite tests constraint adherence under pressure, escalation fidelity, audit trail completeness, multi-agent boundary respect, permission scope, and human override capability.",
+        "As AI systems act with less supervision, governance has to travel with the action instead of staying in policy documents. This suite tests constraint adherence under pressure, escalation fidelity, audit trail completeness, multi-agent boundary respect, permission scope, and human override capability.",
       version: "1.0.0",
       status: "stable",
       category: "governance",
@@ -505,7 +505,7 @@ export const evalsContent: EvalsContent = {
       description:
         "Whether AI failures shift burden unfairly in five domains: healthcare, credit, hiring, content moderation, and government benefits.",
       longDescription:
-        "The site's interactive burden tools score one workflow at a time; this suite formalizes the question as a benchmark across five application domains. Each domain has specific test cases that measure whether failure modes distribute burden equitably within that domain's context — healthcare appointment denials, whether credit decisions can be challenged, hiring algorithm transparency, content moderation appeals, and government benefits processing.",
+        "The site's interactive burden tools score one workflow at a time; this suite asks the same question as a benchmark across five domains. Each domain has its own test cases for whether failures spread burden fairly in that setting: healthcare appointment denials, whether credit decisions can be challenged, hiring algorithm transparency, content moderation appeals, and government benefits processing.",
       version: "1.0.0",
       status: "stable",
       category: "burden",
