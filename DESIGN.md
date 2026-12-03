@@ -2,12 +2,12 @@
 name: Ethotechnics
 description: An editorial reading system for research, draft requirements, and checks for decision records.
 colors:
-  paper: "#f5f3ee"
+  paper: "#f4f6f8"
   sheet: "#ffffff"
-  panel: "#ece8df"
+  panel: "#e8ecf1"
   ink: "#1c1917"
-  muted: "#5b554f"
-  rule: "#dcd6cb"
+  muted: "#545b64"
+  rule: "#d5dbe3"
   sapphire: "#1e3a5f"
   sapphire-strong: "#142842"
   link: "#2a5089"
@@ -129,7 +129,7 @@ components:
 
 ## Overview
 
-**Creative North Star: "The Editorial Research Front Page."** Warm paper, readable serif text,
+**Creative North Star: "The Editorial Research Front Page."** Cool paper, readable serif text,
 quiet sans controls, and ruled lists carry the shared system. The homepage adds a large thesis in
 the same serif at regular weight, a rust italic continuation, and a forest green evidence section.
 Its hierarchy comes from type, asymmetric columns, and changes in material.
@@ -144,14 +144,15 @@ the self-test's included, outrank the layered base and component styles.
 **Key Characteristics:**
 
 - Sentence-case serif headings: bold on reading pages, regular weight at display size on the homepage.
-- Warm paper and rust marks, with sapphire links and shared controls.
+- Cool paper and rust marks, with sapphire links and shared controls.
 - Flat sections, fine rules, and reading rows rather than repeated boxed panels.
 - Clear hierarchy between argument, evidence, source links, and limits.
 - A code-led reading surface with no approved image composition or new raster artwork.
 
 ## Colors
 
-Warm neutrals carry reading; sapphire identifies shared actions; rust adds a short editorial mark.
+Cool neutrals carry reading in light mode (warm greige until 2026-12-03); sapphire identifies
+shared actions; rust adds a short editorial mark.
 The frontmatter records light-theme values and their observed dark counterparts.
 
 ### Primary
@@ -302,7 +303,7 @@ tracks keyboard focus on the associated label. The result begins beneath a stron
 
 ### Do:
 
-- **Do** retain warm paper, serif reading, shared sans controls, and the existing navigation.
+- **Do** retain cool paper, serif reading, shared sans controls, and the existing navigation.
 - **Do** use the shared fluid spacing and type tokens rather than raw one-off sizes.
 - **Do** keep the homepage's forest palette and display sizes scoped to its reading surface.
 - **Do** preserve visible keyboard focus, semantic headings, reduced-motion behavior, and source links.

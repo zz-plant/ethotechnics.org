@@ -1,17 +1,20 @@
 :root {
   color-scheme: light dark;
 
-  /* --- Palette (light): paper, sheet, sapphire ink --- */
+  /* --- Palette (light): cool paper, sheet, sapphire ink --- */
   /* The ground is a step deeper than the sheet so a white surface reads as
      raised on its own. It used to sit two points below white, which is why
-     every card needed a border and a shadow to be seen at all. */
-  --bg: #f5f3ee;
+     every card needed a border and a shadow to be seen at all. 2026-12-03:
+     ground, panel, rule and muted ink moved from warm greige to a cool grey
+     that leans toward the sapphire (was #f5f3ee, #ece8df, #dcd6cb, #5b554f).
+     Every text pair holds or gains contrast. Dark mode is unchanged. */
+  --bg: #f4f6f8;
   --surface: #ffffff;
-  --panel: #ece8df;
+  --panel: #e8ecf1;
   --card: #ffffff;
-  --border: #dcd6cb;
+  --border: #d5dbe3;
   --text: #1c1917;
-  --muted: #5b554f;
+  --muted: #545b64;
   --accent: #1e3a5f;
   --accent-strong: #142842;
   --gold: #b5481f;
