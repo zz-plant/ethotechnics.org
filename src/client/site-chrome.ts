@@ -6,9 +6,9 @@
       if (meta.getAttribute("media")?.includes("dark")) {
         meta.setAttribute("content", "#171412");
       } else if (meta.getAttribute("media")?.includes("light")) {
-        meta.setAttribute("content", "#f5f3ee");
+        meta.setAttribute("content", "#f4f6f8");
       } else {
-        meta.setAttribute("content", isDark ? "#171412" : "#f5f3ee");
+        meta.setAttribute("content", isDark ? "#171412" : "#f4f6f8");
       }
     });
   };
