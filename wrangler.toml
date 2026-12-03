@@ -3,6 +3,13 @@ name = "et3"
 compatibility_date = "2026-09-10"
 compatibility_flags = ["nodejs_compat"]
 
+# The Worker answers at ethotechnics.org only. Its workers.dev address
+# (et3.<account>.workers.dev) served a second full copy of the site, so it is
+# off (2026-12-03). Preview versions from `deploy:preview` keep their own
+# workers.dev links, which robots.txt already keeps out of search.
+workers_dev = false
+preview_urls = true
+
 [assets]
 directory = "./dist/client"
 binding = "ASSETS"
