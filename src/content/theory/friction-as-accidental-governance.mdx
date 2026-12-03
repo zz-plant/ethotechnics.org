@@ -79,6 +79,8 @@ export const properties = [
   },
 ];
 
+A loan file sits in a tray overnight. In the morning a colleague picks it up cold and notices that two figures have been transposed. Nobody designed the tray as a check.
+
 Most institutions have never had a theory of how they catch their own mistakes. They did not need one, because the catching happened as a byproduct of how work moved. Agentic systems remove that byproduct, and anyone building them has to replace it on purpose.
 
 Harry Surden made the parallel argument for privacy in “Structural Rights in Privacy” (2007): some interests are protected only by what is costly or impossible to do, and they lose the protection when technology removes the cost. This essay makes it for institutional correction.
@@ -95,7 +97,7 @@ Hesitation was part of this. A person who is about to sign something consequenti
 
 ## What the friction provided
 
-The accidental control system provided at least these properties. Review: a second party examined the decision before it took effect. Latency: time elapsed between decision and consequence, during which the world could change and the decision could be revisited. Diversity: the reviewing party had a different vantage from the deciding party. Stoppability: any party in the chain could halt it by inaction. And renewal: because each step required a person to actively continue, authority to proceed was re-granted at every handoff rather than granted once.
+The accidental control system provided at least five properties, and they deserve names. Review was a second party examining the decision before it took effect. Latency was the time between decision and consequence, during which the world could change and the decision could be revisited. Diversity meant the reviewer saw from a different vantage than the decider. Stoppability meant any party in the chain could halt it by inaction. Renewal followed from the fact that each step required a person to actively continue, so authority to proceed was re-granted at every handoff rather than granted once.
 
 Renewal is the least noticed and the most important. In a chain of handoffs, no one holds standing authority to complete the process. Each person holds authority to do their step, and the process completes only if every step is actively taken. Authority to act was, in effect, leased in small increments and renewed continuously. If any person in the chain lost confidence, the lease lapsed.
 
@@ -105,7 +107,7 @@ Institutions did not think of this as authority renewal. They thought of it as b
 
 An agentic system is, almost by definition, a machine for removing handoffs. It gathers the facts, drafts the decision, checks it against the rules, and executes it, in one pass, without a queue. That is the value. It is also the removal of every property listed above.
 
-Review disappears because there is no second party; the agent is the whole chain. Latency disappears because there is no queue. Diversity disappears because the same system performs every step. Stoppability by inaction disappears because nothing in the chain requires a person to act; the default is completion. And renewal disappears most completely of all, because the agent holds standing authority to complete the process. It does not need anyone to pass the decision along. It was granted the authority once, at deployment, and it exercises that authority on every decision thereafter.
+Review goes because there is no second party: the agent is the whole chain. Latency goes with the queue. Diversity goes because the same system performs every step. Stoppability by inaction goes because nothing in the chain requires a person to act, and the default is completion. Renewal disappears most completely of all, because the agent holds standing authority to complete the process. It does not need anyone to pass the decision along. It was granted the authority once, at deployment, and it exercises that authority on every decision thereafter.
 
 The institution that deploys such a system has not chosen to remove its governance. It has chosen to remove its friction, and discovered, usually after the fact, that its governance was made of friction.
 
@@ -121,7 +123,7 @@ The institution that deploys such a system has not chosen to remove its governan
 
 The common response is to reinsert a person. A human reviews the agent's output. A human approves before execution. This looks like restoring the old control, and it is not.
 
-In the old chain, the reviewing human was doing their own job. They had context of their own, a different set of errors they were primed to notice, and a real incentive to send bad work back because it would otherwise become their problem. The reinserted human reviews the output of a system that has already done all the work. They have no independent vantage, because the agent gathered the facts. They have no time, because the agent produces decisions faster than any person can read them. And they have the wrong incentive, because approving is fast and cheap and rejecting means explaining why.
+In the old chain, the reviewing human was doing their own job. They had context of their own, a different set of errors they were primed to notice, and a real incentive to send bad work back because it would otherwise become their problem. The reinserted human reviews the output of a system that has already done all the work. They have no independent vantage, because the agent gathered the facts. They have no time, because the agent produces decisions faster than any person can read them: picture three hundred drafted decisions waiting in one reviewer's queue before the end of a shift. And they have the wrong incentive, because approving is fast and cheap and rejecting means explaining why.
 
 The reinserted human provides the appearance of review without the function. They are in the loop only in the sense that the loop passes through them. Whether they can alter the system's trajectory, with what information, in what time, and at what cost to themselves, is a question the old chain never had to ask, because the answer was obviously yes. It has to be asked now, of every oversight arrangement, and the answer is often no.
 
@@ -145,10 +147,6 @@ And the growth of the system's authority, which in the old chain happened only w
 
 The method takes no side on bureaucracy. The properties friction supplied are real, agentic systems remove them, and the removal has to be paid for with design.
 
-[Law II](/standards/laws#law-ii): authority decays unless renewed, because renewal was what the handoffs did.
+That is why [Law II](/standards/laws#law-ii) has authority decay unless renewed: renewal was what the handoffs did. [Law IX](/standards/laws#law-ix) counts human oversight as a control only if the human can [alter system state](/mechanisms/patterns/intervention-specification), and the reinserted human usually cannot. [Law VIII](/standards/laws#law-viii) calls observability without state transition theater. In the old chain every observation could also stop the decision, while in the new system observations are often only logs.
 
-[Law IX](/standards/laws#law-ix): human oversight is a control only if the human can [alter system state](/mechanisms/patterns/intervention-specification). The reinserted human usually cannot.
-
-[Law VIII](/standards/laws#law-viii): observability without state transition is theater. In the old chain every observation could also stop the decision. In the new system, observations are often only logs.
-
-[Law XI](/standards/laws#law-xi): successful automation increases its own governance burden. Every removed handoff was a place where the institution might have noticed something, and it now has to decide where it will notice things instead.
+Under [Law XI](/standards/laws#law-xi), successful automation increases its own governance burden. Every removed handoff was a place where the institution might have noticed something, and it now has to decide where it will notice things instead.
