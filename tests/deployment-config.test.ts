@@ -33,6 +33,19 @@ describe("deployment configuration", () => {
     expect(wranglerConfig.name).toBe("et3");
   });
 
+  it("serves the site only at its own domain, not a workers.dev copy", async () => {
+    const wranglerText = await Bun.file("wrangler.toml").text();
+    const wranglerConfig = Bun.TOML.parse(wranglerText) as {
+      workers_dev?: boolean;
+      preview_urls?: boolean;
+    };
+
+    // A full copy at et3.<account>.workers.dev competed with ethotechnics.org
+    // in search. Preview versions still get links for review.
+    expect(wranglerConfig.workers_dev).toBe(false);
+    expect(wranglerConfig.preview_urls).toBe(true);
+  });
+
   it("deploys the generated Astro Cloudflare Worker config", async () => {
     const packageJson = (await Bun.file("package.json").json()) as {
       scripts?: Record<string, string>;
