@@ -292,6 +292,29 @@
     padding-top: clamp(var(--space-5), 3vw, var(--space-6));
   }
 
+  /*
+   * The line shared by Kanav Jain's sites. Each segment holds together; the
+   * line breaks after a dot, so a phone stacks segments instead of
+   * scrolling.
+   */
+  .footer__sites p {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+  }
+
+  .footer__sites-item {
+    white-space: nowrap;
+  }
+
+  .footer__sites-link {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--muted) 45%, transparent);
+    text-underline-offset: 0.25em;
+  }
+
   .footer__subscribe .newsletter-signup__form {
     display: grid;
     gap: var(--space-2);

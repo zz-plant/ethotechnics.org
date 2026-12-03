@@ -1,5 +1,8 @@
 type FooterLink = { label: string; href: string; external?: boolean };
 
+/** One segment of the sites line. No href marks the site the reader is on. */
+type SiteLineItem = { lead?: string; label: string; href?: string };
+
 type SiteFooterContent = {
   identity: {
     heading: string;
@@ -14,6 +17,7 @@ type SiteFooterContent = {
     license: { label: string; href: string; external: boolean };
   };
   navigation: Array<{ heading: string; links: FooterLink[] }>;
+  sites: { ariaLabel: string; items: SiteLineItem[] };
 };
 
 export const siteFooter: SiteFooterContent = {
@@ -72,4 +76,30 @@ export const siteFooter: SiteFooterContent = {
       ],
     },
   ],
+  // One line shared by Kanav Jain's five sites, in the same order on each.
+  // This site's own segment carries no link. The links are not marked
+  // external, so the other sites keep this one as a referrer.
+  sites: {
+    ariaLabel: "Kanav Jain's sites",
+    items: [
+      { label: "Kanav Jain", href: "https://kanav.net" },
+      {
+        lead: "Essays at ",
+        label: "The Crumple Zone",
+        href: "https://thecrumple.zone",
+      },
+      { lead: "Framework at ", label: "Ethotechnics" },
+      {
+        lead: "Decision record at ",
+        label: "NextConsensus",
+        href: "https://nextconsensus.com",
+      },
+      {
+        lead: "Physician tools at ",
+        label: "Andwise",
+        href: "https://joinandwise.com",
+      },
+      { lead: "About at ", label: "kanav.net", href: "https://kanav.net" },
+    ],
+  },
 };
