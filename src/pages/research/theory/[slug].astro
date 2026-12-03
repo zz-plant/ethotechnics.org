@@ -23,12 +23,15 @@ const toDateTime = (value: string) =>
 const publishedTime = toDateTime(data.published);
 const modifiedTime = toDateTime(data.updated ?? data.published);
 
+// The citation below credits the essay to its author; the article's JSON-LD
+// names the same person, not the organization.
+const authorName = "Kanav Jain";
 const publication = derivePublicationMetadata({
   permalink: data.permalink,
   published: publishedTime,
   updated: modifiedTime,
   version: "1.0.0",
-  authorName: "Kanav Jain",
+  authorName,
 });
 
 // The title is the essay's claim; the concept it names is how other pages and
@@ -57,6 +60,7 @@ const breadcrumbItems = [
   modifiedTime={modifiedTime}
   mainClass="page container standard-document"
   breadcrumbItems={breadcrumbItems}
+  schema={{ byline: authorName }}
 >
   {
     /*

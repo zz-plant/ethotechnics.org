@@ -45,6 +45,15 @@ describe("SEO regression source checks", () => {
     expect(robotsRoute).toContain("Disallow: /readouts/");
   });
 
+  it("credits theory essays to the author their citation names", async () => {
+    // Without a byline the article's JSON-LD fell back to the organization
+    // while the citation on the same page named Kanav Jain.
+    const essay = await read("src/pages/research/theory/[slug].astro");
+
+    expect(essay).toContain("schema={{ byline: authorName }}");
+    expect(essay).toContain('const authorName = "Kanav Jain";');
+  });
+
   it("keeps article date metadata support wired through helpers", async () => {
     const layout = await read("src/layouts/BaseLayout.astro");
     const schemaBuilders = await read("src/utils/seo/schema/builders.ts");

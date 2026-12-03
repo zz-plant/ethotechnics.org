@@ -61,12 +61,20 @@ type SchemaGraphInput = {
 };
 
 // The about page credits the framework to Kanav Jain and links kanav.net,
-// whose Person node carries this @id.
+// whose Person node carries this @id. sameAs lists his other sites, the same
+// ones the footer's sites line links (content/site-footer.ts), so a crawler
+// that reads only this site still ties the five to one person.
 const FRAMEWORK_AUTHOR: PersonReference = {
   "@type": "Person",
   "@id": "https://kanav.net/#person",
   name: "Kanav Jain",
   url: "https://kanav.net",
+  sameAs: [
+    "https://kanav.net",
+    "https://thecrumple.zone",
+    "https://nextconsensus.com",
+    "https://joinandwise.com",
+  ],
 };
 
 /** A list of the pages a collection links to, in the order it shows them. */
