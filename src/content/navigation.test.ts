@@ -109,4 +109,16 @@ describe("site footer", () => {
       .filter((link) => headerHrefs.has(link.href));
     expect(repeated).toEqual([]);
   });
+
+  it("prints the shared sites line with this site unlinked", () => {
+    const { items } = siteFooter.sites;
+    expect(
+      items.map((item) => `${item.lead ?? ""}${item.label}`).join(" · "),
+    ).toBe(
+      "Kanav Jain · Essays at The Crumple Zone · Framework at Ethotechnics · Decision record at NextConsensus · Physician tools at Andwise · About at kanav.net",
+    );
+    expect(
+      items.filter((item) => !item.href).map((item) => item.label),
+    ).toEqual(["Ethotechnics"]);
+  });
 });

@@ -474,6 +474,20 @@ const languageAlternates = buildLanguageAlternates(canonical);
           <section class="footer__subscribe" aria-label="Newsletter">
             <NewsletterSignup />
           </section>
+
+          <nav class="footer__sites" aria-label={siteFooter.sites.ariaLabel}>
+            <p>
+              {
+                siteFooter.sites.items.map((item, index, items) => {
+                  const last = index === items.length - 1;
+                  // Kept on one line: a line break here would print as a
+                  // space inside a segment, or a dot that starts a line.
+                  // prettier-ignore
+                  return <><span class="footer__sites-item">{item.lead}{item.href ? <a class="footer__sites-link" href={item.href}>{item.label}</a> : item.label}{!last && <span aria-hidden="true">{"\u00a0·"}</span>}</span>{!last && " "}</>;
+                })
+              }
+            </p>
+          </nav>
         </footer>
       </div>
     </div>
