@@ -33,6 +33,8 @@ export type PersonReference = {
   "@id": string;
   name: string;
   url: string;
+  /** The person's other sites, so a page that cites them names them all. */
+  sameAs?: string[];
 };
 
 export type WebsiteNode = {
