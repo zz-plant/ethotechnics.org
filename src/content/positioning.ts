@@ -88,7 +88,7 @@ export const positioning: Positioning = {
   published: "2026-10-03",
   staleAfter: "2027-10",
   scope:
-    "A dated research note mapping what Ethotechnics supplies to three audiences it does not command: scholars who already hold the values, governance thinkers who prefer a different mechanism, and the counterpositions that would make the framework unnecessary overhead if they are right.",
+    "A dated research note on what Ethotechnics supplies to three audiences outside it: scholars who already hold its values, governance thinkers who prefer a different mechanism, and the counterpositions that, if right, would make the framework unnecessary overhead.",
   disclaimer: [
     "Scholarly positions are stated in summary. Each summary is a reading of published work, and the cited traditions belong to their authors; where a pairing misstates a position, the correction changes the note, not the instrument.",
     "The worked examples are constructed scenarios, most set in a hospital. The records each example reads are ordinary: override logs, screen-flow timings, committee minutes, staffing rosters, edit queues.",
@@ -201,7 +201,7 @@ export const instruments: Instrument[] = [
     has: "The tracking and tracing conditions: a system is meaningfully controlled when its behavior tracks a human's moral decision and its outcomes trace to a human who could have acted differently.",
     instrument: "Effective-control test",
     supplies:
-      "The conditions as a deployment test: formal control, information, competence, and intervention feasibility, all of them required. Any one missing, and the control is not meaningful, however complete the approval chain.",
+      "The conditions as a deployment test: formal control, information, competence, and intervention feasibility, all of them required. If any one is missing, the control is not meaningful, however complete the approval chain.",
     links: [
       {
         label: "Meaningful human control (2018)",
@@ -227,7 +227,7 @@ export const instruments: Instrument[] = [
     has: "The diagnosis that responsibility for an automated failure collapses onto the operator nearest the point of failure, while control sat elsewhere.",
     instrument: "Power-responsibility matrix",
     supplies:
-      "The matrix that makes the mismatch legible before the failure: six safeguards — capability, authority, evidence, dependency, standing, correction — mapped separately for each role, so the single verdict of human error cannot absorb them.",
+      "A matrix that shows the mismatch before the failure. Six safeguards (capability, authority, evidence, dependency, standing, correction) are mapped separately for each role, so a single verdict of human error cannot absorb them.",
     links: [
       {
         label: "Meaningful control, glossary",
@@ -243,7 +243,7 @@ export const instruments: Instrument[] = [
     has: "Adaptive capacity theory: systems stay safe on the spare capacity people spend absorbing surprises, and that capacity is finite and usually invisible until it is gone.",
     instrument: "Reserve accounting",
     supplies:
-      "The capacity as an account: consumed on one side, regenerated on the other. It separates resilience from performance purchased by depletion — a system can meet every target on a reserve it is not refilling.",
+      "The capacity as an account: consumed on one side, regenerated on the other. It separates resilience from performance bought by drawing the reserve down. A system can meet every target on a reserve it is not refilling.",
     links: [
       {
         label: "The consumption of adaptive capacity",
@@ -288,7 +288,7 @@ export const completions: Completion[] = [
     interlocutor: "Adam Thierer",
     mechanism: "Permissionless innovation",
     addition:
-      "Dependency theory. Permission to experiment is not permission to accumulate irreversible dependency. A deployment's dependency profile — switching cost, substitution difficulty, who bears its errors — is a separate variable from the permission that authorized it, and it changes while the permission does not.",
+      "Dependency theory. Permission to experiment is not permission to accumulate irreversible dependency. A deployment's dependency profile (switching cost, substitution difficulty, who bears its errors) is a separate variable from the permission that authorized it, and it changes while the permission does not.",
     testable:
       "Whether an authorization measured its dependency and not only its permissions, and whether the dependency measured at launch still matches the dependency today.",
   },
@@ -312,7 +312,7 @@ export const completions: Completion[] = [
     interlocutor: "Daniel Castro",
     mechanism: "Benefit-cost analysis",
     addition:
-      "Optionality accounting. The cost side of the ledger prices compliance but not depletion: the options a deployment forecloses — reversibility, substitution, later correction — are paid later, by other people, and so are never entered. Optionality accounting puts them on the ledger at authorization.",
+      "Optionality accounting. The cost side of the ledger prices compliance but not depletion: the options a deployment forecloses (reversibility, substitution, later correction) are paid for later, by other people, and so are never entered. Optionality accounting puts them on the ledger at authorization.",
     testable:
       "A cost line for foreclosed options in each regulatory impact analysis: what unwinding the system costs, who bears it, and whether that price was stated before deployment.",
   },
@@ -330,7 +330,7 @@ export const completions: Completion[] = [
     addition:
       "Delegation-layer governance. The boundary that matters is not model versus application but delegation structure: what the system decides, at what consequence, for whom, with what exposure, and what correction exists. A pipeline of innocuous components can be delegated into a decision no one can reverse.",
     testable:
-      "For any regulated application: a delegation record covering the pipeline and not just the interface — who authorized it, at what consequence, with what exposure, and what correction exists.",
+      "For any regulated application: a delegation record that covers the pipeline, not only the interface: who authorized it, at what consequence, with what exposure, and what correction exists.",
   },
   {
     interlocutor: "Dean Ball",
@@ -338,7 +338,7 @@ export const completions: Completion[] = [
     addition:
       "A failure criterion for adaptation. Adaptation is a prediction, and a prediction needs its failure condition named in advance. Adaptive capacity is a variable: an institution can adapt toward dependence on the very system it is supposed to discipline.",
     testable:
-      "A published threshold at which adaptation is judged to have failed — oversight capacity falling below a floor while dependence rises — and who is obliged to act when it fires.",
+      "A published threshold at which adaptation is judged to have failed (oversight capacity falling below a floor while dependence rises), and who must act when it is crossed.",
   },
   {
     interlocutor: "Cary Coglianese",
@@ -346,7 +346,7 @@ export const completions: Completion[] = [
     addition:
       "The political economy of the leash. A leash works only if the handler keeps expertise, independence, and the ability to pull. All three decay under prolonged reliable automation: the handler stops practicing judgment, the leash's funding becomes a line item in the system's budget, and pulling becomes the act that breaks a workflow everyone depends on.",
     testable:
-      "The handler's three records: a dated exercise of independent judgment, a budget line the system's operator does not control, and the last pull — when it was made and what it changed.",
+      "The handler's three records: a dated exercise of independent judgment, a budget line the system's operator does not control, and the last pull: when it was made and what it changed.",
   },
 ];
 
@@ -357,7 +357,7 @@ export const adversaries: Adversary[] = [
     challenge:
       "Users can see a bad system's failures and take their business elsewhere. Competition prices failure and forces correction without new bureaucracy, and exit is the consumer protection that needs no administrator.",
     demonstration:
-      "Identifiable conditions under which exit stays formal while becoming unusable: switching costs the user does not control, data and history the user cannot take, and settings — employer systems, public benefits, a region's only hospital — where exit means exiting more than the product. Exit does not fail everywhere. Its quality is a variable, and nobody measures it.",
+      "Identifiable conditions under which exit stays formal while becoming unusable: switching costs the user does not control, data and history the user cannot take, and settings (employer systems, public benefits, a region's only hospital) where exit means exiting more than the product. Exit does not fail everywhere. Its quality is a variable, and nobody measures it.",
     question:
       "For a system with measurable lock-in, how many of the people it decides about completed an exit in a year, what did exit cost them, and did any rule change because they left?",
   },
@@ -375,11 +375,11 @@ export const adversaries: Adversary[] = [
     position: "Sectoral regulators and adaptive institutions",
     representatives: "Ball, Coglianese",
     challenge:
-      "Existing institutions adapt. Management-based regulation — let the operator plan, verify, and document — outperforms fixed guardrails, because the operator knows the system and the sectoral regulator knows the sector.",
+      "Existing institutions adapt. Management-based regulation, in which the operator plans, verifies, and documents, outperforms fixed guardrails, because the operator knows the system and the sectoral regulator knows the sector.",
     demonstration:
       "A way to detect when the adapting institution loses its independence from what it adapts to: the regulator's expertise hired out of the industry it oversees, its evidence supplied by the operator, and its management plan authored by the party it would have to fault.",
     question:
-      "Which regulator publishes a measure of its own capacity to halt a system it oversees — expertise, independent evidence, the last halt exercised — and what was that capacity at year five of its most depended-upon system?",
+      "Which regulator publishes a measure of its own capacity to halt a system it oversees (expertise, independent evidence, the last halt exercised), and what was that capacity at year five of its most depended-upon system?",
   },
   {
     position: "Democratic authorization",
@@ -401,7 +401,7 @@ export const adversaries: Adversary[] = [
     demonstration:
       "That publication without decision consequences is a stable state: documents produced for the file, metrics that improve while the underlying work moves onto unpaid labor, and audiences that read the disclosure without holding the standing to act on it.",
     question:
-      "Since 2020, which published AI-governance artifact — a model card, an impact assessment, an audit — changed a decision right at an institution, and who held the standing that made the change?",
+      "Since 2020, which published AI-governance artifact (a model card, an impact assessment, an audit) changed a decision right at an institution, and who held the standing that made the change?",
   },
 ];
 

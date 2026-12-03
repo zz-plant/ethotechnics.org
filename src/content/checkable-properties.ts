@@ -343,7 +343,7 @@ export const checkableProperties: CheckableProperty[] = [
     id: "declared-conformance-is-earned",
     title: "A claimed level is a claim, and it can be wrong",
     claim:
-      "What a system declares about its own records — the level it claims, the kinds it says it emits — matches what the records show.",
+      "What a system declares about its own records (the level it claims, the kinds it says it emits) matches what the records show.",
     laws: ["law-xii"],
     variables: ["evidence"],
     probes: [
@@ -383,7 +383,7 @@ export const checkableProperties: CheckableProperty[] = [
     laws: ["law-vii"],
     variables: ["standing"],
     probes: [],
-    gap: "Neither instrument checks this. The record checker can see that records name a standing to object, and does — but naming a party is not granting them a route, and the checker has no way to tell whether the route exists or whether anyone outside the operator has ever used it. A live probe would have to attempt a challenge as an outside party, which means an adapter that is not the operator's. That is the hardest and most load-bearing gap in this catalog.",
+    gap: "Neither instrument checks this. The record checker can see that records name a standing to object, and does. But naming a party does not grant them a route, and the checker has no way to tell whether the route exists or whether anyone outside the operator has ever used it. A live probe would have to attempt a challenge as an outside party, which means an adapter that is not the operator's. That is the hardest and most load-bearing gap in this catalog.",
   },
   {
     id: "correction-capacity-is-assessed",
@@ -393,7 +393,7 @@ export const checkableProperties: CheckableProperty[] = [
     laws: ["law-iv"],
     variables: ["correction"],
     probes: [],
-    gap: "The authority grant schema requires `correction_capacity` with all seven components and an `assessed_at`. Nothing validates the assessment against reality: a grant asserting all seven and a grant that has them are the same document. Individual components are probed elsewhere in this catalog — stopping, override, reversal notice, challenge — so the missing piece is binding those results back to the grant that claimed them.",
+    gap: "The authority grant schema requires `correction_capacity` with all seven components and an `assessed_at`. Nothing validates the assessment against reality: a grant asserting all seven and a grant that has them are the same document. Individual components are probed elsewhere in this catalog (stopping, override, reversal notice, challenge), so the missing piece is binding those results back to the grant that claimed them.",
   },
   {
     id: "dependence-stays-within-budget",
@@ -413,7 +413,7 @@ export const checkableProperties: CheckableProperty[] = [
     laws: ["law-xi"],
     variables: ["correction", "dependency"],
     probes: [],
-    gap: "This is a ratio between two quantities neither instrument observes: decisions made and corrections the organization can process. It is measurable — both numbers exist inside any operator — but not from a record stream or an adapter, which is a reason to be honest about it rather than to drop it.",
+    gap: "This is a ratio between two quantities neither instrument observes: decisions made and corrections the organization can process. It is measurable, since both numbers exist inside any operator, but not from a record stream or an adapter, which is a reason to be honest about it rather than to drop it.",
   },
   {
     id: "evaluation-sits-at-the-outermost-layer",

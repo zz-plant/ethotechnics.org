@@ -116,7 +116,7 @@ export const roles: Role[] = [
       ],
     },
     adoptionChecklist: [
-      "Set explicit action boundaries for high-risk automations.",
+      "Write down what each high-risk automation may and may not do.",
       "Require approvals before sensitive sends, deploys, or data writes.",
       "Test rollback paths and confirm they work under real load.",
       "Log all override actions with named owners and timestamps.",
@@ -181,7 +181,7 @@ export const roles: Role[] = [
     },
     adoptionChecklist: [
       "Give every right to challenge a named owner and a response deadline.",
-      "Define restitution pathways for harms that cannot be fully undone.",
+      "Set out how people are compensated for harms that cannot be fully undone.",
       "Set incident disclosure expectations for high-impact failures.",
       "Name who must sign off before a halted system restarts.",
     ],

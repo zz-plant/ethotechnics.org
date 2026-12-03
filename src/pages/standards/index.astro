@@ -247,8 +247,8 @@ const pageSchema = buildStandardsSchema({
       <div class="stack-md">
         <p>
           Engineers do not need to rewrite their agent runtime or replace
-          frameworks like Temporal, LangChain, or custom job runners.
-          Ethotechnics sits at the invocation and audit boundary.
+          frameworks like Temporal, LangChain, or custom job runners. The check
+          runs where an action is invoked and where it is logged.
         </p>
         <div class="stack-sm">
           <p class="muted">
@@ -318,7 +318,7 @@ const pageSchema = buildStandardsSchema({
     <CardGrid className="grid--three">
       <CardItem
         title="Draft policy language"
-        description="Minimum viable contestability sets eight commitments for challenging an automated decision. Each states its requirements in a sentence apiece and names the evidence that shows they are met."
+        description="Minimum viable contestability sets eight commitments for challenging an automated decision. Each lists its requirements, one sentence each, and the evidence that shows they are met."
       >
         <a
           slot="footer"
@@ -441,8 +441,8 @@ const pageSchema = buildStandardsSchema({
     description="For risk owners and legal counsel: these are proposed technical correspondences, not a determination of legal compliance."
   >
     <p class="muted">
-      The crosswalks live on one page. Each framework — the EU AI Act, NIST AI
-      RMF, ISO/IEC 42001, ISO/IEC 27001, SOC 2, IEC 61508 — is mapped to the
+      The crosswalks live on one page. Each framework (the EU AI Act, NIST AI
+      RMF, ISO/IEC 42001, ISO/IEC 27001, SOC 2, IEC 61508) is mapped to the
       Ethotechnics controls, the clauses a contract can cite, and the evidence
       an auditor should ask for.
     </p>
@@ -492,39 +492,41 @@ const pageSchema = buildStandardsSchema({
     </p>
     <ul class="card__list">
       <li>
-        <strong>NIST AI RMF</strong> — A voluntary risk management framework (Govern,
-        Map, Measure, Manage). Strong on risk identification and documentation. MANAGE
-        2.4 asks for mechanisms and assigned responsibilities to deactivate a system;
-        nothing sets a recovery time target. It asks organizations to characterize
-        impacts on people up front (MAP 5). It does not ask them to measure or publish
-        the time a running system costs those people.
+        <strong>NIST AI RMF</strong>: a voluntary risk management framework
+        (Govern, Map, Measure, Manage). Strong on risk identification and
+        documentation. MANAGE 2.4 asks for mechanisms and assigned
+        responsibilities to deactivate a system; nothing sets a recovery time
+        target. It asks organizations to characterize impacts on people up front
+        (MAP 5). It does not ask them to measure or publish the time a running
+        system costs those people.
       </li>
       <li>
-        <strong>EU AI Act</strong> — A risk-tiered regulation requiring human oversight,
-        conformity assessment, and post-market monitoring. Providers show compliance
-        through technical documentation. Article 14 requires a way to halt a high-risk
-        system; nothing requires anyone to rehearse the halt or meet a restoration
-        deadline.
+        <strong>EU AI Act</strong>: a risk-tiered regulation requiring human
+        oversight, conformity assessment, and post-market monitoring. Providers
+        show compliance through technical documentation. Article 14 requires a
+        way to halt a high-risk system; nothing requires anyone to rehearse the
+        halt or meet a restoration deadline.
       </li>
       <li>
-        <strong>ISO/IEC 42001</strong> — A management system standard for AI. An accredited
-        body certifies the organization's AI management system, but certification
-        can coexist with slow or missing rollback authority. Top management reviews
-        the management system at planned intervals (clause 9.3). Nothing makes one
-        system's authority to act expire.
+        <strong>ISO/IEC 42001</strong>: a management system standard for AI. An
+        accredited body certifies the organization's AI management system, but
+        certification can coexist with slow or missing rollback authority. Top
+        management reviews the management system at planned intervals (clause
+        9.3). Nothing makes one system's authority to act expire.
       </li>
       <li>
-        <strong>OECD AI Principles</strong> — Values-based principles adopted by governments
-        as a recommendation. Non-binding by design: they ask AI actors to be accountable
-        but set no duty anyone can enforce.
+        <strong>OECD AI Principles</strong>: values-based principles adopted by
+        governments as a recommendation. Non-binding by design: they ask AI
+        actors to be accountable but set no duty anyone can enforce.
       </li>
       <li>
-        <strong>GDPR, Article 22</strong> — Limits solely automated decisions with
-        legal or similarly significant effects. Where one is necessary for a contract
-        or rests on the person's explicit consent, the controller must offer at least
-        human intervention, a chance to state a view, and a way to contest the decision.
-        The right attaches to that one decision. Nothing in Article 22 makes a run
-        of upheld challenges a reason to revise the rule.
+        <strong>GDPR, Article 22</strong>: limits solely automated decisions
+        with legal or similarly significant effects. Where one is necessary for
+        a contract or rests on the person's explicit consent, the controller
+        must offer at least human intervention, a chance to state a view, and a
+        way to contest the decision. The right attaches to that one decision.
+        Nothing in Article 22 makes a run of upheld challenges a reason to
+        revise the rule.
       </li>
     </ul>
     <p>
