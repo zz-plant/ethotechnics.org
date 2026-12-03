@@ -3,13 +3,20 @@ export interface Props {
   title?: string;
   ariaHidden?: boolean;
   class?: string;
+  /** Draw the OPEN WORK subline. Leave it off where the mark renders too
+   *  small for the subline to be read, as in the header. */
+  subline?: boolean;
 }
 
 const {
   title = "Ethotechnics",
   ariaHidden = false,
   class: className,
+  subline = true,
 }: Props = Astro.props;
+
+const symbol = subline ? "#wordmark" : "#wordmark-name";
+const viewBox = subline ? "0 0 240 56" : "0 2 240 32";
 ---
 
 <svg
@@ -17,10 +24,10 @@ const {
   role="img"
   aria-label={title}
   aria-hidden={ariaHidden}
-  viewBox="0 0 240 56"
+  viewBox={viewBox}
   fill="none"
   xmlns="http://www.w3.org/2000/svg"
 >
   <title>{title}</title>
-  <use href="#wordmark"></use>
+  <use href={symbol}></use>
 </svg>

@@ -31,7 +31,7 @@ const isStart = normalizedPath === "/start";
       aria-current={isHome ? "page" : undefined}
     >
       <Logo class="nav__brand-logo" ariaHidden={true} />
-      <Wordmark class="nav__wordmark" ariaHidden={true} />
+      <Wordmark class="nav__wordmark" ariaHidden={true} subline={false} />
     </a>
 
     <NavigationDesktop currentPath={currentPath} currentHash={currentHash} />
