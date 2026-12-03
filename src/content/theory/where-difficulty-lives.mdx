@@ -4,7 +4,7 @@ description: "No system removes all difficulty. Design decides where it lives: i
 permalink: "/research/theory/where-difficulty-lives"
 eyebrow: "Theory"
 published: "2026-10-06"
-updated: "2026-10-17"
+updated: "2026-12-03"
 question: "Which layer of a system should absorb a given disturbance, and why does it so often reach a person instead?"
 lawRefs: ["III", "IV", "VII", "XII"]
 summary: "A burden that looks like a fact of life is often a placement. Coordination, memory, verification and error detection are functions someone has to perform. The design question is which layer performs them, and whether a human life is the right substrate."
@@ -12,9 +12,11 @@ summary: "A burden that looks like a fact of life is often a placement. Coordina
 
 import WhereDifficultyLivesDiagram from "../../components/WhereDifficultyLivesDiagram.astro";
 
+On a Friday afternoon, a clinic's scheduling system shows a referral as sent. A nurse notices that the specialist's office never received it, calls them, sends the form again, and books the appointment before going home. On Monday the clinic's dashboard records the referral as completed on time.
+
 Would this institution still look successful if the people around it stopped saving it from itself?
 
-A hospital keeps delivering care, an office keeps processing claims, a team keeps meeting its targets, and the outcome is read as the institution's competence. Often part of it is the work of people who catch errors, chase referrals, re-enter data, absorb delays and remember what the system forgot. The institution records the outcome and the work behind it goes unrecorded. The site's terms for this are [compensated performance](/glossary/compensated-performance) and the [falsified denominator](/glossary/compensated-performance). Once the work is seen, the burden can be treated as a placement, and a placement can be changed.
+A hospital keeps delivering care, an office keeps processing claims, a team keeps meeting its targets, and the outcome is read as the institution's competence. Often part of it is the work of people who catch errors, chase referrals, re-enter data, absorb delays and remember what the system forgot. The institution records the outcome, and the work behind it goes unrecorded. The site's terms for this are [compensated performance](/glossary/compensated-performance) and the [falsified denominator](/glossary/compensated-performance). Once the work is seen, the burden can be treated as a placement, and a placement can be changed.
 
 ## From adaptation to allocation
 
@@ -36,7 +38,9 @@ Someone has to remember, coordinate, absorb uncertainty, detect errors, recover 
 
 Much of what people do to get through an institution is computation done by hand. They integrate fragmented information, keep track of state across interactions, spot anomalies, reconcile rules that conflict, anticipate failures, handle exceptions, route problems to the right desk, settle ambiguous cases and remember what the institution forgets.
 
-The work goes by other names: navigation, advocacy, professionalism, resilience, life admin. Functionally it is processing, misplaced computation being done inside human lives instead of by the institution whose structure generates it. The problem is not only that people are tired. The architecture may be assigning tasks to the wrong subsystem.
+A parent whose child sees three specialists keeps a spreadsheet of which clinic holds which test result, which one still needs the insurance letter, and which appointment depends on another. That spreadsheet is a database the institutions never built.
+
+The work goes by other names: navigation, advocacy, professionalism, resilience, life admin. Functionally it is processing, misplaced computation being done inside human lives instead of by the institution whose structure generates it. Tiredness is only part of the problem. The architecture may be assigning tasks to the wrong subsystem.
 
 ## What looks natural, and what is designed
 
@@ -61,11 +65,11 @@ Several things usually treated as properties of people are partly properties of 
 
 Removing all friction is not the goal. Some friction protects people, some redundancy is necessary, and some judgment cannot be automated away.
 
-**Productive difficulty** belongs to the activity itself: learning mathematics, raising a child, making a hard clinical judgment, making something new. Learning research has a name for one form of it, desirable difficulty, in which effort is part of how the skill is built.
+**Productive difficulty** belongs to the activity itself: learning mathematics, raising a child, making a hard clinical judgment, making something new. Learning research has a name for one form of it, desirable difficulty, in which effort is part of how the skill is built. Some adaptation is productive in a second sense: it is mutual. Learning, cooperation, compromise, care and collective life all ask people to adjust to one another, and that adjustment is part of living with others, with no defect behind it.
 
-**Compensatory difficulty** exists because the surrounding arrangement is badly built: entering the same data five times, spending hours finding out who has authority, correcting predictable errors, waiting at arbitrary gates, supplying coordination nobody else provides.
+**Compensatory difficulty** exists because the surrounding arrangement is badly built: entering the same data five times, spending hours finding out who has authority, correcting predictable errors, waiting at arbitrary gates, supplying coordination nobody else provides. Compensatory adaptation is the effort a person spends mainly because an arrangement failed to accommodate something it could have foreseen.
 
-Productive difficulty is worth keeping. Compensatory difficulty is a [workaround](/glossary/exception-learning) the institution has made routine, and it is the target.
+Productive difficulty is worth keeping. Compensatory difficulty is a [workaround](/glossary/exception-learning) the institution has made routine, and it is the target. Institutions have an interest in drawing the line in their own favor, by presenting the limits of a budget as the limits of the world. The essay on [adaptive capacity](/research/theory/the-consumption-of-adaptive-capacity#genuine-versus-manufactured-necessity) gives the test for when an institution may demand the effort anyway: whether the necessity behind it is genuine or manufactured.
 
 ## The responsibility line is a design decision
 
@@ -80,6 +84,8 @@ Move the line toward the institution's side and the person compensates more. Mov
 ## Where the control loop breaks
 
 Who observes the failure? Who lives with its consequence? Who has the information to diagnose it? Who has the authority to intervene? Who pays for the correction? When those are different people, the institution has a feedback problem, the condition [insulation](/research/theory/insulation) describes.
+
+In the clinic from the opening, the nurse saw the lost referral and paid for it with an extra hour. The authority to change the workflow that lost it sat with managers who saw only the dashboard.
 
 The usual response to a bad outcome is to compensate the person harmed. The redesign response traces the mechanism that generated the outcome, reconnects the consequence to the authority that can change it, rebuilds the feedback, and prevents the next instance. It is more constructive and more demanding, because it names something to change.
 
@@ -137,9 +143,6 @@ An arrangement creates value by producing goods and capabilities and by reducing
 
 ## What the laws take from this
 
-- [Law III](/standards/laws#law-iii): evidence and authority must stay coupled. A control loop in which the person who sees the failure cannot act on it has decoupled them.
-- [Law IV](/standards/laws#law-iv): every consequential delegation creates a correction obligation. Moving a function upstream is how an institution meets that obligation instead of passing it to the people it serves.
-- [Law VII](/standards/laws#law-vii): error-bearing parties need standing proportional to exposure. The people performing compensating work are the first to know where the responsibility line sits, and the last to be asked.
-- [Law XII](/standards/laws#law-xii): no system may erase the conditions of its own contestability. A system that runs on unrecorded compensation can erase the evidence a challenge would need.
+A control loop in which the person who sees the failure cannot act on it has decoupled evidence from authority, which [Law III](/standards/laws#law-iii) requires to stay coupled. Moving a function upstream is how an institution meets the correction obligation that [Law IV](/standards/laws#law-iv) attaches to every consequential delegation, instead of passing it to the people it serves. The people performing compensating work are the first to know where the responsibility line sits and the last to be asked, and [Law VII](/standards/laws#law-vii) gives error-bearing parties standing proportional to their exposure. A system that runs on unrecorded compensation can also erase the evidence a challenge would need, and [Law XII](/standards/laws#law-xii) holds that no system may erase the conditions of its own contestability.
 
 Many institutions have solved their own complexity problem by exporting it into people's lives. Redesign means pulling that complexity back inside the parts of the system with the capacity and the authority to manage it, and keeping human adaptability for the uncertainty no design can remove.
