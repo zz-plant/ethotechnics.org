@@ -190,10 +190,10 @@ export function EvalRunner() {
     URL.revokeObjectURL(url);
   }, [summary, selectedSuiteSlug]);
 
-  if (!hydrated) {
-    return <div className="panel panel--glass eval-runner" data-eval-runner />;
-  }
-
+  // The server renders the suite picker, the default state, so the page has
+  // its full height before hydration. An empty panel here let the footer into
+  // the first screen and then shoved it down on hydration (CLS 0.30 on mobile).
+  // Saved state is restored after hydration; `hydrated` only gates saving.
   if (!selectedSuiteSlug) {
     const visibleSuites =
       layerFilter === "all"
