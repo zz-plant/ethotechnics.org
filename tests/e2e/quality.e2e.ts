@@ -6,7 +6,8 @@ type ConsoleMessage = {
 };
 
 const CORE_ROUTES = ["/", "/standards", "/library", "/start"];
-const PERFORMANCE_ROUTES = ["/", "/start", "/library"];
+// /evals/runner guards a hydration-only island: it shifted the footer by 0.30.
+const PERFORMANCE_ROUTES = ["/", "/start", "/library", "/evals/runner"];
 
 const collectConsoleMessages = (page: Page) => {
   const messages: ConsoleMessage[] = [];
