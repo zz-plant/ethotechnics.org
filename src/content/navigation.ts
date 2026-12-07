@@ -102,6 +102,12 @@ export const navSections: NavSection[] = [
           "Test cases to run against a deployed system, scored by machine or a reviewer's rubric",
       },
       {
+        href: "/evals/benchmarks",
+        label: "Institutional benchmarks",
+        description:
+          "Six runnable Inspect AI benchmarks for silent errors, reversal friction, and hidden work",
+      },
+      {
         href: "/measurement-tiers",
         label: "Measurement tiers",
         description:

@@ -109,6 +109,12 @@ export const API_ENDPOINTS = [
     group: "core",
   },
   {
+    path: "institutional-benchmarks.json",
+    description:
+      "Six runnable Inspect AI institutional benchmarks, gap map, evaluation card, and scripted control baselines.",
+    group: "core",
+  },
+  {
     path: "rag-corpus.jsonl",
     description:
       "JSONL corpus for retrieval pipelines. Every document carries a layer field: theory, method, or instrument. Add a limit query param for previews.",

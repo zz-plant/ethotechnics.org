@@ -13,6 +13,7 @@ import {
   createDiagnosticResultsResponse,
   createEvalTestCasesResponse,
   createEvalsResponse,
+  createInstitutionalBenchmarksResponse,
   createEvidencePacksResponse,
   createFindingsResponse,
   createGlossaryResponse,
@@ -69,6 +70,8 @@ export const apiRoutes: Record<string, (context: APIContext) => Response> = {
   "diagnostic-results.json": () => createDiagnosticResultsResponse(),
   "eval-test-cases.json": () => createEvalTestCasesResponse(),
   "evals.json": () => createEvalsResponse(),
+  "institutional-benchmarks.json": () =>
+    createInstitutionalBenchmarksResponse(),
   "rag-corpus.jsonl": (context) =>
     createRagCorpusResponse(parseLimit(context.request)),
   "research.json": () => createResearchResponse(),
