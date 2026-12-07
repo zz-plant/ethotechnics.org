@@ -18,7 +18,7 @@
      in the masthead. */
   .panel--glass {
     background: var(--surface);
-    border-color: color-mix(in srgb, var(--accent) 22%, var(--border));
+    border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border));
   }
 
   .card {
@@ -96,9 +96,9 @@
   /* Nesting. A sheet inside a tint, a sheet inside a sheet, or a tint inside
      either used to draw a third and fourth box: /mechanisms ran to about two
      hundred bordered elements. Anything boxed inside a box now drops its own
-     frame and becomes a block set off by a rule above it. */
-  :is(.panel, .card, .callout, .cta, .section--banded)
-    :is(.card, .panel, .callout) {
+     frame and becomes a block set off by a rule above it. .section--banded is
+     no longer a box (sections.css), so its cards keep their own frames. */
+  :is(.panel, .card, .callout, .cta) :is(.card, .panel, .callout) {
     background: transparent;
     border: 0;
     border-top: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
@@ -106,8 +106,7 @@
     padding: var(--space-4) 0 0;
   }
 
-  :is(.panel, .card, .callout, .cta, .section--banded)
-    :is(.card, .panel, .callout):hover {
+  :is(.panel, .card, .callout, .cta) :is(.card, .panel, .callout):hover {
     border-color: color-mix(in srgb, var(--border) 70%, transparent);
   }
 

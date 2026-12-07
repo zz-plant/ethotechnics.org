@@ -47,6 +47,17 @@ const toolStandards = (role.featuredStandards ?? []).filter((slug) =>
 const toolReading = (role.guide?.keyLinks ?? []).filter((link) =>
   notInSteps(link.href),
 );
+const toolColumnCount = [
+  toolDiagnostics.length,
+  toolStandards.length,
+  toolReading.length,
+].filter(Boolean).length;
+const toolGridClass =
+  toolColumnCount >= 3
+    ? "grid grid--three"
+    : toolColumnCount === 2
+      ? "grid grid--two"
+      : "grid";
 
 const anchorLinks = [
   role.orientation?.length
@@ -138,7 +149,7 @@ const breadcrumbItems = [
         title="What to run, satisfy, and read"
         description="The diagnostics that show risk in this role's work, the standards that apply to it, and the reading behind them."
       >
-        <div class="grid grid--three">
+        <div class={toolGridClass}>
           {toolDiagnostics.length ? (
             <div class="card stack-sm">
               <p class="eyebrow">Diagnostics</p>

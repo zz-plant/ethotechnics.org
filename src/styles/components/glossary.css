@@ -555,8 +555,8 @@
 
     .glossary-entry__sidebar {
       position: sticky;
-      top: var(--space-5);
-      max-height: calc(100vh - (var(--space-5) * 2));
+      top: calc(var(--nav-bottom, 4.5rem) + var(--space-4));
+      max-height: calc(100vh - var(--nav-bottom, 4.5rem) - var(--space-6));
       overflow-y: auto;
       padding-right: var(--space-1);
     }

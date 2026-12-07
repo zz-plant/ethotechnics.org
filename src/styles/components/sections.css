@@ -141,6 +141,24 @@
     margin-top: var(--space-block);
   }
 
+  /* Sibling rhythm inside a section body. The first block sits --space-block
+     below the header; subsequent blocks (a panel after a grid, a note under
+     a card grid, stacked panels or tables) keep --space-5 between them
+     instead of touching flush. Consecutive paragraphs keep their own prose
+     spacing, and :where() keeps specificity at zero so component margins win. */
+  :where(
+    .section:not(.section--aside)
+      > .section__header
+      ~ :not(p, script, style, template, datalist)
+      + :not(script, style, template, datalist),
+    .section:not(.section--aside)
+      > .section__header
+      ~ :not(script, style, template, datalist)
+      + :not(p, script, style, template, datalist)
+  ) {
+    margin-top: var(--space-5);
+  }
+
   .section__actions {
     display: flex;
     flex-wrap: wrap;
@@ -530,6 +548,12 @@
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   }
 
+  @media (min-width: 720px) {
+    .grid--two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
   .grid--three {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   }
@@ -572,10 +596,25 @@
     place-items: center;
   }
 
+  /* When a step item is also a card, inset the counter badge to match the
+     card's padding instead of pinning it against the card's border. */
+  .step-list > li.card {
+    padding-left: calc(var(--space-container) + var(--space-7));
+  }
+
+  .step-list > li.card::before {
+    left: var(--space-container);
+    top: var(--space-container);
+  }
+
   /* Layout lives on .actions in utilities.css; this only sets the rhythm
      around an action row inside a section. */
   .actions {
     margin: clamp(var(--space-5), 3vw, var(--space-6)) 0 var(--space-2);
+  }
+
+  .page-see-also {
+    margin-top: var(--space-6);
   }
 
   .copy-popover {

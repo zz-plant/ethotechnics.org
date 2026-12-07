@@ -100,7 +100,7 @@ const breadcrumbItems = [
     <Content components={{ table: ProseTable }} />
   </article>
 
-  <p class="muted">
+  <p class="muted theory-essay__back">
     <a href="/research/theory">All theory essays &rarr;</a>
   </p>
 
@@ -110,3 +110,13 @@ const breadcrumbItems = [
     publication={publication}
   />
 </BaseLayout>
+
+<style>
+  .theory-essay {
+    margin-block: calc(var(--space-section) / 2) var(--space-7);
+  }
+
+  .theory-essay__back {
+    margin-bottom: var(--space-5);
+  }
+</style>

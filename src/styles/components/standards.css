@@ -262,7 +262,7 @@
   @media (min-width: 900px) {
     .standard-sidebar__panel {
       position: sticky;
-      top: 6rem;
+      top: calc(var(--nav-bottom, 4.5rem) + var(--space-4));
     }
   }
 

@@ -112,7 +112,7 @@
 
     .site-search__controls {
       position: sticky;
-      top: 1rem;
+      top: calc(var(--nav-bottom, 4.5rem) + var(--space-4));
     }
   }
 
