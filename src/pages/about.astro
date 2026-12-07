@@ -438,9 +438,14 @@ for (const entry of cases) {
      header than the rest. */
   .about-hero {
     margin-top: var(--space-2);
+    margin-bottom: var(--space-6);
     padding-top: var(--space-3);
     padding-bottom: var(--space-5);
     border-bottom: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+  }
+
+  section.card + section.card {
+    margin-top: var(--space-6);
   }
 
   .about-hero__layout {

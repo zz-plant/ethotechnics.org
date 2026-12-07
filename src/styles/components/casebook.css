@@ -299,6 +299,19 @@
     .case-finding__question {
       grid-column: 1;
     }
+
+    .case-pager {
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+    }
+
+    .case-pager a:last-child {
+      text-align: left;
+    }
+
+    .case-pager > span:empty {
+      display: none;
+    }
   }
 
   /* A case as dated events: on each case page, and Robodebt's on the home
