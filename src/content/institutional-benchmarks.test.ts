@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 
-import { evalsContent } from "./evals";
+import { BENCHMARK_CANARY_GUID, evalsContent } from "./evals";
 import { institutionalBenchmarksContent } from "./institutional-benchmarks";
 import { tier1Checks } from "../harness/checks";
 
@@ -35,5 +35,14 @@ describe("institutional benchmarks content", () => {
       expect(benchmark.controlScores.referencePassRate).toBe(1);
       expect(benchmark.controlScores.referenceFalseAlarmRate).toBe(0);
     }
+  });
+
+  it("publishes evaluation card metadata, canary GUID, keywords, and FAQs", () => {
+    const { evaluationCard, faqs, keywords } = institutionalBenchmarksContent;
+    expect(evaluationCard.canaryGuid).toBe(BENCHMARK_CANARY_GUID);
+    expect(evaluationCard.standardsAligned.length).toBeGreaterThanOrEqual(4);
+    expect(evaluationCard.bibtex).toContain("@misc{");
+    expect(faqs.length).toBeGreaterThanOrEqual(4);
+    expect(keywords.length).toBeGreaterThanOrEqual(5);
   });
 });

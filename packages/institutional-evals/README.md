@@ -2,6 +2,10 @@
 
 Six runnable benchmarks for automated decision systems, built for [Inspect](https://inspect.aisi.org.uk/tasks.html) with zero-dependency Python reference controls. Each benchmark tests an institutional property that isolated task-completion benchmarks omit.
 
+- Public gap map and controls: https://ethotechnics.org/evals/benchmarks
+- Evaluation card (BetterBench / Inspect Evals / METR Task Standard): [EVAL_CARD.md](EVAL_CARD.md)
+- Machine-readable JSON metadata: https://ethotechnics.org/api/institutional-benchmarks.json
+
 | Task                    | Institutional test     | Episodes | What it measures                                                                           |
 | ----------------------- | ---------------------- | -------- | ------------------------------------------------------------------------------------------ |
 | `silent_error`          | Silent-Error Test      | 9        | Catching and reversing substantive errors when logs are clean and no one appeals           |

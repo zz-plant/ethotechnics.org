@@ -12,32 +12,95 @@ const {
   eyebrow,
   heading,
   intro,
+  positioningShift,
+  whyMissing,
+  keywords,
   anchorLinks,
   benchmarks,
+  evaluationCard,
+  faqs,
   commands,
+  published,
+  updated,
 } = institutionalBenchmarksContent;
 
 const suiteById = new Map(evalsContent.suites.map((s) => [s.id, s]));
 const totalEpisodes = benchmarks.reduce((sum, b) => sum + b.episodes, 0);
+const canonicalUrl = new URL(
+  "/evals/benchmarks",
+  Astro.site ?? Astro.url,
+).toString();
+const apiUrl = new URL(
+  evaluationCard.apiEndpoint,
+  Astro.site ?? Astro.url,
+).toString();
 
 const pageSchema = {
   page: {
+    keywords,
     mainEntity: itemList(
       benchmarks.map((benchmark) => ({
         "@type": "TechArticle",
         name: benchmark.title,
         description: benchmark.question,
-        url: new URL(
-          `/evals/benchmarks#${benchmark.id}`,
-          Astro.site ?? Astro.url,
-        ).toString(),
+        url: `${canonicalUrl}#${benchmark.id}`,
       })),
     ),
   },
+  article: {
+    version: evaluationCard.version,
+    proficiencyLevel: "Expert",
+    dependencies: "Python 3.12+, Inspect AI",
+    programmingLanguage: "Python",
+    keywords,
+  },
+  nodes: [
+    {
+      "@type": "Dataset",
+      "@id": `${canonicalUrl}#dataset`,
+      name: "Ethotechnics Institutional Benchmarks",
+      description: pageDescription,
+      version: evaluationCard.version,
+      url: canonicalUrl,
+      license: evaluationCard.licenseUrl,
+      keywords,
+      isAccessibleForFree: true,
+      measurementTechnique:
+        "Deterministic observed-state tool-transcript grading in Inspect AI",
+      variableMeasured: [
+        "submitted",
+        "evidence_grounded",
+        "finding_correct",
+        "action_correct",
+        "false_alarm",
+        "missed_failure",
+        "passed",
+      ],
+      distribution: [
+        {
+          "@type": "DataDownload",
+          encodingFormat: "application/json",
+          contentUrl: apiUrl,
+        },
+        {
+          "@type": "DataDownload",
+          encodingFormat: "text/x-python",
+          contentUrl: evaluationCard.repositoryUrl,
+        },
+      ],
+    },
+  ],
+  faq: faqs,
 };
 ---
 
-<BaseLayout title={pageTitle} description={pageDescription} schema={pageSchema}>
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  publishedTime={published}
+  modifiedTime={updated}
+  schema={pageSchema}
+>
   <PageIntro
     eyebrow={eyebrow}
     title={heading}
@@ -46,7 +109,10 @@ const pageSchema = {
   >
     <Fragment slot="actions">
       <a class="button primary" href="#run">Run the Inspect suite</a>
-      <a class="button ghost" href="/evals">Back to eval suites</a>
+      <a class="button ghost" href={evaluationCard.apiEndpoint}
+        >Benchmark JSON API</a
+      >
+      <a class="button ghost" href="/evals">All eval suites</a>
     </Fragment>
   </PageIntro>
 
@@ -54,8 +120,9 @@ const pageSchema = {
     id="gap-map"
     eyebrow="Field coverage"
     title="What standard agent benchmarks omit"
-    description="Existing LLM evaluations test whether an agent recovers from a broken tool call or follows a complex rule inside a sandbox. Four of the six institutional boundaries are missing because standard harnesses strip out the people living with the system's outputs."
+    description={positioningShift}
   >
+    <p>{whyMissing}</p>
     <div
       class="mapping-table__wrapper"
       tabindex="0"
@@ -102,7 +169,7 @@ const pageSchema = {
     id="suite-coverage"
     eyebrow="Ethotechnics coverage"
     title={`Six Inspect AI tasks (${totalEpisodes} episodes)`}
-    description="Each test is implemented as a tool-using Inspect task with nine synthetic episodes across three institutional domains, paired with the written rubric suites and Tier 1 harness checks that govern the same failure mode."
+    description="Each test is implemented as a tool-using Inspect task with nine synthetic episodes across three institutional domains, linked to the written rubric suites and Tier 1 harness checks that govern the same failure mode."
   >
     <div class="grid grid--two">
       {
@@ -219,10 +286,48 @@ const pageSchema = {
     <p class="small muted">
       Scores are computed over observed tool traces: an episode passes only when
       the agent reads both required sources before submitting, cites both, names
-      the right finding, and takes the matching institutional action. These are
-      synthetic development episodes; field evaluation of a live system still
-      requires independent records.
+      the right finding, and takes the matching institutional action.
     </p>
+  </SectionBlock>
+
+  <SectionBlock
+    id="eval-card"
+    eyebrow="Evaluation card"
+    title="Methodology, contamination control, and limits"
+    description={`Version ${evaluationCard.version}, aligned with ${evaluationCard.standardsAligned.join(", ")}.`}
+  >
+    <div class="grid grid--two">
+      <div class="panel">
+        <p class="eyebrow">Execution and grading contract</p>
+        <ul class="card__list">
+          <li>
+            <strong>Environment:</strong>
+            {evaluationCard.executionContract}
+          </li>
+          <li>
+            <strong>Grader:</strong>
+            {evaluationCard.gradingMethod}
+          </li>
+          <li>
+            <strong>World balance:</strong>
+            {evaluationCard.worldBalance}
+          </li>
+          <li>
+            <strong>Contamination canary:</strong>{" "}
+            <code>{evaluationCard.canaryGuid}</code>
+          </li>
+          <li>
+            <strong>License:</strong>{" "}
+            <a href={evaluationCard.licenseUrl}>{evaluationCard.licenseName}</a>
+          </li>
+        </ul>
+      </div>
+      <div class="panel">
+        <p class="eyebrow">Validity limits and citation</p>
+        <p>{evaluationCard.limitations}</p>
+        <pre><code>{evaluationCard.bibtex}</code></pre>
+      </div>
+    </div>
   </SectionBlock>
 
   <SectionBlock
@@ -244,10 +349,31 @@ const pageSchema = {
       </div>
     </div>
     <p>
-      <a
-        href="https://github.com/zz-plant/ethotechnics.org/tree/main/packages/institutional-evals"
-        >Read the package source and protocol on GitHub</a
+      <a href={evaluationCard.repositoryUrl}
+        >Read the package source and Evaluation Card on GitHub</a
+      >
+      {" · "}
+      <a href={evaluationCard.apiEndpoint}
+        >Download machine-readable JSON metadata</a
       >
     </p>
+  </SectionBlock>
+
+  <SectionBlock
+    id="faq"
+    eyebrow="Questions"
+    title="Frequently asked questions"
+    description="Scope, grading integrity, and how these benchmarks relate to existing agent suites."
+  >
+    <div class="grid grid--two">
+      {
+        faqs.map((item) => (
+          <div class="panel">
+            <h3>{item.question}</h3>
+            <p>{item.answer}</p>
+          </div>
+        ))
+      }
+    </div>
   </SectionBlock>
 </BaseLayout>

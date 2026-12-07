@@ -8,6 +8,7 @@ import {
 } from "../../content/casebook";
 import { evalTestCases } from "../../content/eval-test-cases";
 import { evalsContent } from "../../content/evals";
+import { institutionalBenchmarksContent } from "../../content/institutional-benchmarks";
 import { glossaryContent } from "../../content/glossary";
 import {
   healthcareCasebookContent,
@@ -630,6 +631,20 @@ export const createEvalsResponse = () =>
     })),
     permalink: evalsContent.permalink,
     release: releaseInfo,
+  });
+
+export const createInstitutionalBenchmarksResponse = () =>
+  jsonResponse({
+    canary: institutionalBenchmarksContent.evaluationCard.canaryGuid,
+    version: institutionalBenchmarksContent.evaluationCard.version,
+    permalink: institutionalBenchmarksContent.permalink,
+    release: releaseInfo,
+    evaluationCard: institutionalBenchmarksContent.evaluationCard,
+    benchmarks: institutionalBenchmarksContent.benchmarks.map((benchmark) => ({
+      ...benchmark,
+      href: `${institutionalBenchmarksContent.permalink}#${benchmark.id}`,
+    })),
+    commands: institutionalBenchmarksContent.commands,
   });
 
 export const createEvalTestCasesResponse = () =>
