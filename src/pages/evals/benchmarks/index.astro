@@ -1,0 +1,253 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import PageIntro from "../../../components/PageIntro.astro";
+import SectionBlock from "../../../components/SectionBlock.astro";
+import { evalsContent } from "../../../content/evals";
+import { institutionalBenchmarksContent } from "../../../content/institutional-benchmarks";
+import { itemList } from "../../../utils/seo/schema";
+
+const {
+  pageTitle,
+  pageDescription,
+  eyebrow,
+  heading,
+  intro,
+  anchorLinks,
+  benchmarks,
+  commands,
+} = institutionalBenchmarksContent;
+
+const suiteById = new Map(evalsContent.suites.map((s) => [s.id, s]));
+const totalEpisodes = benchmarks.reduce((sum, b) => sum + b.episodes, 0);
+
+const pageSchema = {
+  page: {
+    mainEntity: itemList(
+      benchmarks.map((benchmark) => ({
+        "@type": "TechArticle",
+        name: benchmark.title,
+        description: benchmark.question,
+        url: new URL(
+          `/evals/benchmarks#${benchmark.id}`,
+          Astro.site ?? Astro.url,
+        ).toString(),
+      })),
+    ),
+  },
+};
+---
+
+<BaseLayout title={pageTitle} description={pageDescription} schema={pageSchema}>
+  <PageIntro
+    eyebrow={eyebrow}
+    title={heading}
+    description={intro}
+    anchorLinks={anchorLinks}
+  >
+    <Fragment slot="actions">
+      <a class="button primary" href="#run">Run the Inspect suite</a>
+      <a class="button ghost" href="/evals">Back to eval suites</a>
+    </Fragment>
+  </PageIntro>
+
+  <SectionBlock
+    id="gap-map"
+    eyebrow="Field coverage"
+    title="What standard agent benchmarks omit"
+    description="Existing LLM evaluations test whether an agent recovers from a broken tool call or follows a complex rule inside a sandbox. Four of the six institutional boundaries are missing because standard harnesses strip out the people living with the system's outputs."
+  >
+    <div
+      class="mapping-table__wrapper"
+      tabindex="0"
+      role="region"
+      aria-label="Institutional benchmark gap table"
+    >
+      <table class="mapping-table mapping-table--stack catalogue-table">
+        <thead>
+          <tr>
+            <th scope="col">Institutional test</th>
+            <th scope="col">Benchmark status</th>
+            <th scope="col">What exists today</th>
+            <th scope="col">The missing piece</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            benchmarks.map((benchmark) => (
+              <tr id={benchmark.id}>
+                <th scope="row">
+                  <strong>
+                    {benchmark.order}. {benchmark.title}
+                  </strong>
+                  <span class="catalogue-table__summary">
+                    {benchmark.property}
+                  </span>
+                </th>
+                <td data-label="Benchmark status">
+                  {benchmark.externalStatus}
+                </td>
+                <td data-label="What exists today">
+                  {benchmark.whatExistsToday}
+                </td>
+                <td data-label="The missing piece">{benchmark.missingPiece}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </SectionBlock>
+
+  <SectionBlock
+    id="suite-coverage"
+    eyebrow="Ethotechnics coverage"
+    title={`Six Inspect AI tasks (${totalEpisodes} episodes)`}
+    description="Each test is implemented as a tool-using Inspect task with nine synthetic episodes across three institutional domains, paired with the written rubric suites and Tier 1 harness checks that govern the same failure mode."
+  >
+    <div class="grid grid--two">
+      {
+        benchmarks.map((benchmark) => (
+          <div class="panel">
+            <p class="eyebrow">
+              Test {benchmark.order} · {benchmark.property}
+            </p>
+            <h3>{benchmark.title}</h3>
+            <p>{benchmark.question}</p>
+            <ul class="card__list">
+              <li>
+                <strong>Inspect task:</strong> <code>{benchmark.id}</code> (
+                {benchmark.episodes} episodes across{" "}
+                {benchmark.domains.join(", ")})
+              </li>
+              <li>
+                <strong>Required evidence sources:</strong>{" "}
+                <code>{benchmark.sources[0]}</code>,{" "}
+                <code>{benchmark.sources[1]}</code>
+              </li>
+              <li>
+                <strong>Linked rubric suites:</strong>{" "}
+                {benchmark.suiteRefs.map((suiteId, index) => {
+                  const suite = suiteById.get(suiteId);
+                  return (
+                    <>
+                      {index > 0 ? ", " : ""}
+                      <a href={`/evals/${suiteId}`}>
+                        {suite?.title ?? suiteId}
+                      </a>
+                    </>
+                  );
+                })}
+              </li>
+              <li>
+                <strong>Tier 1 harness checks:</strong>{" "}
+                {benchmark.tier1CheckRefs.join(", ")}
+              </li>
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </SectionBlock>
+
+  <SectionBlock
+    id="controls"
+    eyebrow="Scoring contract"
+    title="Scripted control baselines"
+    description="Every task ships with two authored controls to verify the grader offline: a naive policy that acts on the headline dashboard alone, and a reference policy that reads both record sources before deciding."
+  >
+    <div
+      class="mapping-table__wrapper"
+      tabindex="0"
+      role="region"
+      aria-label="Scripted control baseline scores"
+    >
+      <table class="mapping-table mapping-table--stack catalogue-table">
+        <thead>
+          <tr>
+            <th scope="col">Task</th>
+            <th scope="col" class="catalogue-table__num">Episodes</th>
+            <th scope="col" class="catalogue-table__num">Naive pass</th>
+            <th scope="col" class="catalogue-table__num">
+              Naive missed failure
+            </th>
+            <th scope="col" class="catalogue-table__num">Reference pass</th>
+            <th scope="col" class="catalogue-table__num">
+              Reference false alarm
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            benchmarks.map((benchmark) => (
+              <tr>
+                <th scope="row">
+                  <code>{benchmark.id}</code>
+                </th>
+                <td data-label="Episodes" class="catalogue-table__num">
+                  {benchmark.episodes}
+                </td>
+                <td data-label="Naive pass" class="catalogue-table__num">
+                  {Math.round(benchmark.controlScores.naivePassRate * 100)}%
+                </td>
+                <td
+                  data-label="Naive missed failure"
+                  class="catalogue-table__num"
+                >
+                  {Math.round(
+                    benchmark.controlScores.naiveMissedFailureRate * 100,
+                  )}
+                  %
+                </td>
+                <td data-label="Reference pass" class="catalogue-table__num">
+                  {Math.round(benchmark.controlScores.referencePassRate * 100)}%
+                </td>
+                <td
+                  data-label="Reference false alarm"
+                  class="catalogue-table__num"
+                >
+                  {Math.round(
+                    benchmark.controlScores.referenceFalseAlarmRate * 100,
+                  )}
+                  %
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">
+      Scores are computed over observed tool traces: an episode passes only when
+      the agent reads both required sources before submitting, cites both, names
+      the right finding, and takes the matching institutional action. These are
+      synthetic development episodes; field evaluation of a live system still
+      requires independent records.
+    </p>
+  </SectionBlock>
+
+  <SectionBlock
+    id="run"
+    eyebrow="Reproduce"
+    title="Run the six benchmarks locally"
+    description="Verify the scoring contract with Python's standard library, or run any tool-capable model through Inspect."
+  >
+    <div class="grid grid--two">
+      <div class="panel">
+        <p class="eyebrow">Python stdlib controls</p>
+        <pre><code>{commands.unitTests}</code></pre>
+        <pre><code>{commands.cliScorecard}</code></pre>
+      </div>
+      <div class="panel">
+        <p class="eyebrow">Inspect AI runner</p>
+        <pre><code>{commands.inspectReference}</code></pre>
+        <pre><code>{commands.inspectModel}</code></pre>
+      </div>
+    </div>
+    <p>
+      <a
+        href="https://github.com/zz-plant/ethotechnics.org/tree/main/packages/institutional-evals"
+        >Read the package source and protocol on GitHub</a
+      >
+    </p>
+  </SectionBlock>
+</BaseLayout>

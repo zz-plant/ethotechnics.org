@@ -43,6 +43,9 @@ const pageSchema = {
     anchorLinks={anchorLinks}
   >
     <Fragment slot="actions">
+      <a class="button ghost" href="/evals/benchmarks"
+        >Six institutional benchmarks</a
+      >
       <a class="button ghost" href="/measurement-tiers#coverage"
         >What the tools can check</a
       >
@@ -226,6 +229,25 @@ const pageSchema = {
        the stack and the register the intro describes; it sits with the
        other research program, the Finite drills, after the suites. */
   }
+  <SectionBlock
+    id="institutional-benchmarks"
+    eyebrow="Agent benchmarks · Inspect AI"
+    title="Six institutional benchmarks for automated decision systems"
+    description="Standard LLM benchmarks test isolated task completion. Six runnable Inspect AI tasks in this repository test the institutional boundaries they omit: silent errors, reversal friction, off-books labor, edge-case accommodation, effort displacement, and rule revision cost."
+  >
+    <p>
+      Each benchmark ships with nine synthetic episodes across three domains, an
+      observed-state grader, and two scripted controls (<code>naive</code> and
+      <code>reference</code>). Run them with Python's standard library or pass
+      any tool-capable model through Inspect.
+    </p>
+    <p>
+      <a class="button primary" href="/evals/benchmarks"
+        >Open the benchmark gap map and tasks</a
+      >
+    </p>
+  </SectionBlock>
+
   <SectionBlock
     id="support-review"
     eyebrow="Agent research · Pilot"

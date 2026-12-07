@@ -1,0 +1,39 @@
+import { describe, expect, it } from "bun:test";
+
+import { evalsContent } from "./evals";
+import { institutionalBenchmarksContent } from "./institutional-benchmarks";
+import { tier1Checks } from "../harness/checks";
+
+describe("institutional benchmarks content", () => {
+  it("defines all six institutional tests with 9 episodes each (54 total)", () => {
+    const { benchmarks } = institutionalBenchmarksContent;
+    expect(benchmarks).toHaveLength(6);
+    expect(benchmarks.map((b) => b.order)).toEqual([1, 2, 3, 4, 5, 6]);
+    const totalEpisodes = benchmarks.reduce((sum, b) => sum + b.episodes, 0);
+    expect(totalEpisodes).toBe(54);
+  });
+
+  it("references only valid Ethotechnics eval suites and Tier 1 checks", () => {
+    const validSuites = new Set(evalsContent.suites.map((s) => s.id));
+    const validChecks = new Set(tier1Checks.map((c) => c.id));
+
+    for (const benchmark of institutionalBenchmarksContent.benchmarks) {
+      expect(benchmark.suiteRefs.length).toBeGreaterThan(0);
+      for (const suiteId of benchmark.suiteRefs) {
+        expect(validSuites.has(suiteId)).toBe(true);
+      }
+      for (const checkId of benchmark.tier1CheckRefs) {
+        expect(validChecks.has(checkId)).toBe(true);
+      }
+    }
+  });
+
+  it("records verified control score invariants across all six benchmarks", () => {
+    for (const benchmark of institutionalBenchmarksContent.benchmarks) {
+      expect(benchmark.controlScores.naivePassRate).toBe(0);
+      expect(benchmark.controlScores.naiveMissedFailureRate).toBe(1);
+      expect(benchmark.controlScores.referencePassRate).toBe(1);
+      expect(benchmark.controlScores.referenceFalseAlarmRate).toBe(0);
+    }
+  });
+});

@@ -38,6 +38,16 @@ from different sources.
   The grader checks the observed tool state. Run the scripted policies with Python, or run
   the task against a model in Inspect.
 
+## 6. Six institutional benchmarks
+
+- [Protocol and commands](../packages/institutional-evals/README.md), rendered at
+  `/evals/benchmarks` (`src/content/institutional-benchmarks.ts`,
+  `src/pages/evals/benchmarks/index.astro`).
+- Six runnable Inspect AI `@task` benchmarks (54 synthetic episodes total) covering silent errors,
+  reversal friction, off-books labor, edge-case accommodation, effort displacement, and rule
+  revision cost. Each ships with `naive` and `reference` scripted controls and observed-state
+  graders.
+
 ## Adding a new eval case
 
 1. Add the case to `src/data/eval-test-cases.json` (keep the `_canary` field intact).

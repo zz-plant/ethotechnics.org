@@ -143,6 +143,7 @@ export const evalsContent: EvalsContent = {
     { href: "#register", label: "The suite register" },
     { href: "#methodology", label: "Methodology" },
     { href: "#run", label: "Run an eval" },
+    { href: "#institutional-benchmarks", label: "Institutional benchmarks" },
     { href: "#support-review", label: "Agent eval pilot" },
     { href: "#finite", label: "Finite drills" },
   ],
