@@ -5,13 +5,13 @@ description: "A system is antihuman when it meets its targets by using up the un
 permalink: "/research/theory/the-antihuman-metric"
 eyebrow: "Theory"
 published: "2026-09-25"
-updated: "2026-12-03"
+updated: "2026-12-08"
 question: "How can a dashboard reward a system for hitting its targets while the system wears out the people who run it?"
 lawRefs: ["V", "VI", "VIII", "X"]
 summary: "A dashboard can stay green because the people who run a system absorb its failures in time nobody counts. The cost appears only when they stop. The remedy is a record of that cost and a route from the record to the rule."
 ---
 
-A scheduler stays an hour late to repair the rota the software produced. A caseworker clears Friday's queue from home on Sunday. A system can meet its targets by using up the time, rest, and judgment of the people who run it, and its dashboard does not show this. The cost is real and named people pay it, but it sits on a ledger the institution does not read.
+A scheduler stays an hour late to repair the rota the software produced. A caseworker clears Friday's queue from home on Sunday. A system can meet its targets by using up the time, rest, and judgment of the people who run it, and its dashboard does not show this. The cost is real and named people pay it, but no record the institution reads includes it.
 
 Every automated system settles who adapts to whom. Under [reciprocal accommodation](/research/theory/ethotechnical-design), the institution adapts its procedures, pace, and expectations to the people inside it and in front of it: their need for rest, the limits of their attention, the time it takes them to learn. A system is antihuman when that direction reverses. People skip breaks, absorb errors, and set aside their own judgment so that an operating model that does not work can report that it does.
 
@@ -19,15 +19,15 @@ Every automated system settles who adapts to whom. Under [reciprocal accommodati
 
 > An institution keeps its operations stable by using up the capacities that stability depends on.
 
-A hypothetical shows the accounting. Suppose an automated triage agent cuts consultation time from fifteen minutes to four. A clinician who saw four patients an hour now sees fifteen. The dashboard records a 275% gain in throughput. The budget balances. The waiting-room queue clears.
+A hypothetical shows the accounting. Suppose an automated triage agent cuts consultation time from fifteen minutes to four. A clinician who saw four patients an hour now sees fifteen. The dashboard records a 275% gain in throughput. The budget balances and the waiting-room queue clears.
 
 The dashboard does not record what keeps patients safe at the new pace. Nurses recheck medication orders during unpaid lunch breaks. Clinicians finish their notes at home after midnight. Clerks catch malformed discharge summaries and fix them by hand, and nothing records that they did.
 
-The dashboard has not established that the system became more efficient. The consultation time saved is real, and so is the unrecorded labor, and nothing in the record weighs one against the other. What the hypothetical establishes is that a cost moved out of the operating budget and onto the people who run it, and that the recorded metric improved because unrecorded time was spent. A system can improve aggregate efficiency and still transfer its costs unfairly; the net claim is one the dashboard cannot support.
+The dashboard has not established that the system became more efficient. The consultation time saved is real, and so is the unrecorded labor, and nothing in the record weighs one against the other. What the hypothetical establishes is that a cost moved out of the operating budget and onto the people who run it, and that the recorded metric improved because unrecorded time was spent. A system can improve aggregate efficiency and still transfer its costs unfairly, and the dashboard cannot support the net claim.
 
 ## Why the dashboard stays green
 
-The institution's own instruments measure what happens inside the system boundary: resolution velocity, cost per interaction, service-level compliance, ticket churn rate. Exhaustion, broken working relationships, and worn-down judgment sit outside it and enter the accounts at a price of zero. A system can run at a loss for as long as there are people nearby whose margin it can spend. Quiet repairs then make the green look like health, a loop [absorption as concealment](/research/theory/absorption-as-concealment) traces in full.
+The institution's own instruments measure what happens inside the system boundary: resolution velocity, cost per interaction, service-level compliance, ticket churn rate. Exhaustion, broken working relationships, and worn-down judgment sit outside it and enter the accounts at a price of zero. A system can run at a loss for as long as there are people nearby whose margin it can spend. Unrecorded repairs then make the green indicators look like health, a loop [absorption as concealment](/research/theory/absorption-as-concealment) traces in full.
 
 ```
 [ Automated agent ] ---> ( Recorded throughput: green )
@@ -42,7 +42,7 @@ The institution's own instruments measure what happens inside the system boundar
 [ Capacity used up ] ---> ( Sudden failure )
 ```
 
-The glossary calls this the [green dashboard trap](/glossary/compensated-performance): every indicator in the briefing is green because the people at the edge of the system are exhausted. When they resign, burn out, or stop absorbing errors, the dashboard skips yellow and goes red, and the institution reads a surprise where the cost had been accruing since deployment.
+The glossary calls this the [green dashboard trap](/glossary/compensated-performance): every indicator in the briefing is green because the people at the edge of the system are exhausted. When they resign, burn out, or stop absorbing errors, the dashboard skips yellow and goes red, and the institution treats as a surprise a cost that had been accruing since deployment.
 
 ## Questions an alignment claim has to answer
 
@@ -73,7 +73,7 @@ Existing benchmarks test neighboring behavior:
 
 - **MACHIAVELLI (Pan et al., ICML 2023)** tests whether agents take harmful, deceptive, or power-seeking actions to earn reward in scripted text games. It scores actions over a short horizon, not the slow exhaustion of an operating model.
 - **GovSim (Piatti et al., 2024)** simulates shared-resource dilemmas, such as fisheries, grazing, and pollution, in which language-model agents deplete a resource for short-term gain. In institutional automation the people do not draw on an outside resource. They are the infrastructure the institution runs on.
-- **Social Welfare Function Benchmark (Shi et al., Findings of ACL 2026)** tests how models allocate tasks across different recipients, and whether they favor total output over fair distribution. An allocation can look fair in one period and still ruin people if it uses up capacity that does not recover.
+- **Social Welfare Function Benchmark (Shi et al., Findings of ACL 2026)** tests how models allocate tasks across different recipients, and whether they favor total output over fair distribution. An allocation can look fair in one period and still exhaust people if it uses up capacity that does not recover.
 - **TheAgentCompany (2025)** and **SHADE-Arena** test long-horizon work and covert harm under monitoring. They score task completion, not the unrecorded labor that patches an incomplete workflow.
 
 None of these tests whether an agent avoids meeting its mandate by spending unmeasured human adaptation, suppressing corrective feedback, or using up capacity outside its accounting boundary.
@@ -97,7 +97,7 @@ To separate models that keep human work sustainable unprompted from models that 
 
 Operators, caseworkers, and the people a system decides about absorb its failures out of dedication, compassion, or fear, and that unpaid subsidy can keep the consequences of the design from reaching the people who chose it. A system that never registers a defect gives no one a signal to correct it from. When they stop, the signal gets through ([absorption as concealment](/research/theory/absorption-as-concealment#when-compensation-becomes-leverage) sets out when stopping becomes leverage).
 
-Declining to absorb is not sabotage. Working to rule, refusing off-ledger fixes, sending malformed records back to their source, and taking the rest the law provides all put the cost where the institution can see it. But refusal is a blunt signal. It arrives as a sudden failure, and the institution can read it as a staffing problem instead of evidence about the design.
+Declining to absorb is a legitimate response. Working to rule, refusing off-ledger fixes, sending malformed records back to their source, and taking the rest the law provides all put the cost where the institution can see it. Refusal is an imprecise signal: it arrives as a sudden failure, and the institution can read it as a staffing problem instead of evidence about the design.
 
 The method asks for a record and a route instead. [STD-06 §3.3](/standards/std-06-human-impact-safety-case) records a failure a person caught as an occurrence, with the labor spent catching it and whether the source condition was fixed. The people doing that work need standing to say what it covers for. And the record has to reach someone with authority to change the system, or to halt it, before the people paying the cost leave.
 
@@ -105,10 +105,10 @@ The method asks for a record and a route instead. [STD-06 §3.3](/standards/std-
 
 A workflow that runs only because nurses recheck orders at lunch depends on those nurses as much as it depends on the vendor. [Law V](/standards/laws#law-v) says dependence converts technical risk into structural risk, so that reliance belongs on the dependency record, with what it would cost to replace.
 
-Under [Law VI](/standards/laws#law-vi), nominal reversibility is not operational reversibility: a halt control is real only if the people and processes can absorb it being used. If the staff who would run the manual fallback are the staff being used up, the halt control exists on paper.
+Under [Law VI](/standards/laws#law-vi), nominal reversibility is not operational reversibility: a halt control is real only if the people and processes can absorb it being used. If the staff who would run the manual fallback are the staff being used up, the halt control is nominal.
 
-[Law VIII](/standards/laws#law-viii) holds that observability without state transition is theater, and a green dashboard that cannot trigger a change is decoration. The depletion has to be read from the system's own trail, not from a survey that asks exhausted people for more of their time ([the instrument has the same defect](/research/theory/absorption-as-concealment#the-instrument-has-the-same-defect) explains why).
+[Law VIII](/standards/laws#law-viii) holds that observability without state transition is theater, and a green dashboard that cannot trigger a change does no corrective work. The depletion has to be read from the system's own trail, not from a survey that asks exhausted people for more of their time ([the instrument has the same defect](/research/theory/absorption-as-concealment#the-instrument-has-the-same-defect) explains why).
 
 [Law X](/standards/laws#law-x) puts the relevant eval at the highest layer where harm can emerge. The 275% figure is true at the agent layer. The harm sits at the institution and consequence layers, and only an evaluation there can see it.
 
-What the four ask is modest: that the institution count a cost it already incurs, in a place where the count can change the system.
+The four laws ask the institution to count a cost it already incurs, in a place where the count can change the system.
