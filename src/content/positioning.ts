@@ -125,7 +125,7 @@ export const instruments: Instrument[] = [
     has: "A theory of the individual right to contest AI decisions, and of what the procedural promise in law needs before a contest can function.",
     instrument: "Corrigibility ladder",
     supplies:
-      "The ladder that specifies the right: voice, hearing, review, state change, repair, structural change, with an efficacy gradient between the rungs. A contest that stops at hearing is a hearing, not correction.",
+      "The ladder that specifies the right: voice, hearing, review, state change, repair, structural change, with an efficacy gradient between the rungs. A contest that ends at a hearing has corrected nothing.",
     links: [
       {
         label: "Corrective standing, glossary",
@@ -265,7 +265,7 @@ export const instruments: Instrument[] = [
     has: "Measurement of the learning, compliance, and psychological costs a process imposes on the people it serves, and the finding that burden is a policy choice.",
     instrument: "Compensated-performance accounting",
     supplies:
-      "The decomposition that turns burden measurement on the institution's own numbers: observed performance (P_obs) is intrinsic performance, what the system does to standard on its own (C_des), plus the compensatory human work that covers the gap (H_comp). A system that meets its targets on unrecorded compensatory work is not performing better. It is moving the cost.",
+      "The decomposition that turns burden measurement on the institution's own numbers: observed performance (P_obs) is intrinsic performance, what the system does to standard on its own (C_des), plus the compensatory human work that covers the gap (H_comp). A system that meets its targets on unrecorded compensatory work has moved the cost onto people without performing any better.",
     links: [
       {
         label: "Compensated performance, glossary",
@@ -288,7 +288,7 @@ export const completions: Completion[] = [
     interlocutor: "Adam Thierer",
     mechanism: "Permissionless innovation",
     addition:
-      "Dependency theory. Permission to experiment is not permission to accumulate irreversible dependency. A deployment's dependency profile (switching cost, substitution difficulty, who bears its errors) is a separate variable from the permission that authorized it, and it changes while the permission does not.",
+      "Dependency theory. Permission to experiment does not cover building up dependency that cannot be undone. A deployment's dependency profile (switching cost, substitution difficulty, who bears its errors) is a separate variable from the permission that authorized it, and it changes while the permission does not.",
     testable:
       "Whether an authorization measured its dependency and not only its permissions, and whether the dependency measured at launch still matches the dependency today.",
   },
@@ -296,7 +296,7 @@ export const completions: Completion[] = [
     interlocutor: "Jennifer Huddleston",
     mechanism: "User sovereignty",
     addition:
-      "An exit specification. Exit is a capacity, not a clause: it takes a substitutable service, portable data and history, a cost the user can pay, and a path that does not also exit the household's insurance, the child's school, or the job. That exit exists and that exit is usable are different claims.",
+      "An exit specification. A clause does not make exit possible: it takes a substitutable service, portable data and history, a cost the user can pay, and a path that does not also exit the household's insurance, the child's school, or the job. That exit exists and that exit is usable are different claims.",
     testable:
       "The operational exit test: can a user leave within a stated time and cost, with data, history, and substitutes intact, and does anyone record how often users complete an exit?",
   },
@@ -328,7 +328,7 @@ export const completions: Completion[] = [
     interlocutor: "Andrew Ng",
     mechanism: "Application-layer regulation",
     addition:
-      "Delegation-layer governance. The boundary that matters is not model versus application but delegation structure: what the system decides, at what consequence, for whom, with what exposure, and what correction exists. A pipeline of innocuous components can be delegated into a decision no one can reverse.",
+      "Delegation-layer governance. The boundary that matters runs through the delegation: what the system decides, at what consequence, for whom, with what exposure, and what correction exists. A pipeline of innocuous components can be delegated into a decision no one can reverse.",
     testable:
       "For any regulated application: a delegation record that covers the pipeline, not only the interface: who authorized it, at what consequence, with what exposure, and what correction exists.",
   },
@@ -480,17 +480,17 @@ export const embeddedPolitics: PoliticalTranslation[] = [
   {
     numeral: "VIII",
     proposition:
-      "Being seen is not being heard. The obligation is not to publish failures but to let them change something.",
+      "Being seen is not being heard. Publishing a failure meets the obligation only when the failure can change something.",
   },
   {
     numeral: "IX",
     proposition:
-      "A supervisor without authority is an alibi. Naming a human in the loop distributes blame, not power.",
+      "A supervisor without authority is an alibi. Naming a human in the loop hands out blame and leaves power where it was.",
   },
   {
     numeral: "X",
     proposition:
-      "Test the assembly that can hurt people, not the component that cannot. The unit of accountability is the system that decides, not the model that suggests.",
+      "Test the assembly that can hurt people. The unit of accountability is the system that decides, whatever model makes the suggestion inside it.",
   },
   {
     numeral: "XI",

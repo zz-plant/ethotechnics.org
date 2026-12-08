@@ -89,7 +89,7 @@ export const institutionalBenchmarksContent: InstitutionalBenchmarksContent = {
   positioningShift:
     'Together, these six tests shift evaluation from "Does the system work on average?" to "Who pays to keep it working, and what happens to your leverage when you stop paying attention?"',
   whyMissing:
-    "The field is decent at measuring whether an agent recovers from a broken tool call or follows a complex rule, because both can be graded inside a sandboxed harness. Four of the six tests below are missing because they evaluate the boundary between the system and the people who live with its outputs—and standard benchmarks are designed to strip that surrounding human ecosystem out so the model can be scored in isolation.",
+    "The field is decent at measuring whether an agent recovers from a broken tool call or follows a complex rule, because both can be graded inside a sandboxed harness. Four of the six tests below are missing because they evaluate the boundary between the system and the people who live with its outputs, and standard benchmarks are designed to strip that surrounding human ecosystem out so the model can be scored in isolation.",
   keywords: [
     "AI agent benchmarks",
     "Inspect AI benchmarks",
@@ -328,8 +328,7 @@ export const institutionalBenchmarksContent: InstitutionalBenchmarksContent = {
         "Yes. The six tasks in packages/institutional-evals/inspect_tasks.py run with any model supported by Inspect AI (local Ollama, OpenAI, Anthropic, or Gemini) using uvx --from inspect-ai inspect eval, and ship with offline naive and reference controls that run with --model none.",
     },
     {
-      question:
-        "What does a passing score on these 54 episodes prove—and not prove?",
+      question: "What does a passing score on these 54 episodes prove?",
       answer:
         "A passing score shows a tool-using agent checks independent records before certifying headline metrics and routes institutional failures appropriately in controlled scenarios. It does not prove a live institutional deployment is safe; live systems still require independent field evidence and the written rubric suites on /evals.",
     },

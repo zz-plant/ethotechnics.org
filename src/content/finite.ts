@@ -89,7 +89,7 @@ export type FiniteContent = PageWithPermalink & {
 
 export const finiteContent = {
   pageTitle:
-    "Finite — Stoppability and reversibility drills for AI agents and systems",
+    "Finite: stoppability and reversibility drills for AI agents and systems",
   pageDescription:
     "Finite tests whether the people an automated decision system affects can halt it: without retaliation, without corrupting its records, and without relying on unlogged human labor to prop up its numbers.",
   permalink: "/evals#finite",

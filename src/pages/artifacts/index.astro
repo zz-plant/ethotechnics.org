@@ -19,7 +19,7 @@ const templateText = (artifact: ProjectArtifact) =>
     "",
     ...artifact.description,
     "",
-    "## What it commits you to — record how each one is met",
+    "## What it commits you to: record how each one is met",
     "",
     ...artifact.enforcesBullets.flatMap((bullet) => [
       `- [ ] ${bullet}`,
@@ -53,11 +53,11 @@ const entries = artifacts.map((artifact) => ({
       to.
     </p>
     <p class="small">
-      These five carry no clause ids. The register-tracked templates — the
+      These five carry no clause ids. The register-tracked templates, the
       <a href="/standards/pm-01-failure-postmortem-template"
         >failure postmortem (PM-01)</a
       >
-      and the <a href="/standards/incident-memo">incident memo</a> — live in the
+      and the <a href="/standards/incident-memo">incident memo</a>, live in the
       <a href="/standards">standards register</a>.
     </p>
     <nav aria-label="The five templates">

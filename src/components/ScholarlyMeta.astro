@@ -157,7 +157,7 @@ const doi = resolveDoi(publication.doi);
         <p class="muted small">Latest change</p>
         <p>
           <strong>{formatVersion(latestChange.version)}</strong> ·{" "}
-          {formatDate(latestChange.date)} — {latestChange.summary}
+          {formatDate(latestChange.date)}: {latestChange.summary}
         </p>
         {earlierChanges.length > 0 && historyHref && (
           <p class="muted small">
@@ -175,7 +175,7 @@ const doi = resolveDoi(publication.doi);
               {earlierChanges.map((entry) => (
                 <li>
                   <strong>{formatVersion(entry.version)}</strong> ·{" "}
-                  {formatDate(entry.date)} — {entry.summary}
+                  {formatDate(entry.date)}: {entry.summary}
                 </li>
               ))}
             </ul>
