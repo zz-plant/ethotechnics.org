@@ -24,6 +24,11 @@ on:
       - src/utils/revisable-delegation-record.ts
       - .github/workflows/conformance-action.yml
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # Cancel a superseded pull request run; let every run on main finish.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
 
@@ -32,7 +37,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Grade a stream that earns its level
         id: example
