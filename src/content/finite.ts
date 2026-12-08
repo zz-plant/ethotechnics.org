@@ -139,7 +139,7 @@ export const finiteContent = {
       {
         title: "Who absorbs the strain",
         question:
-          "When the system strains or encounters edge cases, whose bodies absorb the cost?",
+          "When the system strains or meets edge cases, who absorbs the cost?",
         detail:
           "Quantifies whether the institution absorbs the strain of edge cases and surges, or passes it to frontline workers (as unrecorded overtime) and to the people decided about (as delays, denials, and queue churn).",
       },
