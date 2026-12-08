@@ -27,10 +27,10 @@ const SEVERITY_LABEL: Record<Severity, string> = {
 
 const LEVEL_OPTIONS = [
   { value: "", label: "Not declared" },
-  { value: "0", label: "Level 0 — Emitting" },
-  { value: "1", label: "Level 1 — Append-only" },
-  { value: "2", label: "Level 2 — Dependent" },
-  { value: "3", label: "Level 3 — Contestable" },
+  { value: "0", label: "Level 0: Emitting" },
+  { value: "1", label: "Level 1: Append-only" },
+  { value: "2", label: "Level 2: Dependent" },
+  { value: "3", label: "Level 3: Contestable" },
 ];
 
 function RecordConformance() {

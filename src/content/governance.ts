@@ -82,7 +82,7 @@ export const governanceContent: GovernanceContent = {
       title: "Evidence guidance privileged formal documentation",
       detected: "2026-09-18",
       detail:
-        "The framework's evidence artifacts — evidence packs, model cards, safety cases — described the intended process and gave no standing to the artifacts that record the second process growing around it: workaround logs, override records, grievance files, exception codes, and shadow spreadsheets. An audit built this way grades an institution on its own description.",
+        "The framework's evidence artifacts (evidence packs, model cards, safety cases) described the intended process and gave no standing to the artifacts that record the second process growing around it: workaround logs, override records, grievance files, exception codes, and shadow spreadsheets. An audit built this way grades an institution on its own description.",
       revision:
         "Institutional debris is now defined as an evidence class in the method's Evidence stage, with an explainer, the workaround presumption, and a Corrective Learning eval that reads it.",
     },
@@ -91,7 +91,7 @@ export const governanceContent: GovernanceContent = {
       title: "The casebook scored safeguards but not learning",
       detected: "2026-09-18",
       detail:
-        "The casebook scored five public failures against the six safeguards, which are present-tense properties of a deployment, and left unstated whether each failure trajectory ended in case resolution or in institutional revision. A framework about correction was missing its own historical category, and its central case — Robodebt — is one where the exceptions were all handled and nothing changed.",
+        "The casebook scored five public failures against the six safeguards, which are present-tense properties of a deployment, and left unstated whether each failure trajectory ended in case resolution or in institutional revision. A framework about correction was missing its own historical category, and its central case, Robodebt, is one where the exceptions were all handled and nothing changed.",
       revision:
         "Every case now carries a learning-outcome verdict, and the exception absorption versus exception learning distinction is formalized in the glossary, a theory essay, and the Corrective Learning eval suite.",
     },

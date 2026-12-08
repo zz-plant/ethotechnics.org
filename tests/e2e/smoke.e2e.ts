@@ -6,7 +6,7 @@ import { libraryContent } from "../../src/content/library";
 // Mirrors the hand-authored hero in src/pages/index.astro. A smoke test should
 // pin the headline: if the front door loses its copy, that is a regression.
 const HERO_HEADING =
-  /Who keeps the system working\s*—and can they make it change\?/;
+  /Who keeps the system working,\s*and can they make it change\?/;
 const PRIMARY_NAV_SECTIONS = navSections.map((section) => section.heading);
 const FIRST_NAV_TARGET = navSections[0]?.links[0];
 const BURDEN_TOOL = diagnosticsContent.tools.find(

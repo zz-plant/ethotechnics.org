@@ -391,7 +391,7 @@ export const disputes: Dispute[] = [
     counter:
       "Trials report high clinician satisfaction, reduced subjective administrative burden, and low observed error rates in routine primary care encounters.",
     answer:
-      "Satisfaction is self-reported and would not detect a cost paid after hours; low error rates in routine encounters bound the claim without touching high-ambiguity work. The honest response is measurement rather than rebuttal — instrument the verification cost and let the number decide.",
+      "Satisfaction is self-reported and would not detect a cost paid after hours; low error rates in routine encounters bound the claim without touching high-ambiguity work. The honest response is to measure: instrument the verification cost and let the number decide.",
     instrument: "the claim-anchoring eval",
     instrumentHref: "/evals/explainability",
   },
@@ -402,7 +402,7 @@ export const disputes: Dispute[] = [
     counter:
       "Multi-tiered human redundancy intercepts a large share of prescribing and transcription errors before they reach the patient, so informal checks function as a resilient defense.",
     answer:
-      "Interception is real, and it is the finding the framework starts from: safety that depends on unmeasured vigilance is the human subsidy, and the interceptors are unbilled. The question is not whether interception works but whether it is recorded as evidence about the system or absorbed as evidence about the people.",
+      "Interception is real, and it is the finding the framework starts from: safety that depends on unmeasured vigilance is the human subsidy, and the interceptors are unbilled. The open question is whether it is recorded as evidence about the system or absorbed as evidence about the people.",
     instrument: "the rescue register",
     instrumentHref: "/mechanisms/patterns/rescue-register",
   },
@@ -413,7 +413,7 @@ export const disputes: Dispute[] = [
     counter:
       "Prior authorization and review queues are legitimate cost control: they deter moral hazard and require providers to demonstrate medical necessity before funds are committed.",
     answer:
-      "A queue may ration legitimately, but only as a declared policy with evidence, an owner, and a clock. Choosing not to fund is a decision with reasons and a date. What the framework refuses is rationing that arrives as friction nobody authored — and delay falls hardest on the least persistent, which makes undeclared rationing regressive.",
+      "A queue may ration legitimately, but only as a declared policy with evidence, an owner, and a clock. Choosing not to fund is a decision with reasons and a date. What the framework refuses is rationing that arrives as friction nobody authored. Delay falls hardest on the least persistent, which makes undeclared rationing regressive.",
     instrument: "the expiry default and deliberate non-use",
     instrumentHref: "/research/theory/deliberate-non-use",
   },
@@ -434,9 +434,9 @@ export const disputes: Dispute[] = [
     counterSource:
       "Occupational health psychology (Christina Maslach, Michael Leiter)",
     counter:
-      "Secondary interventions — peer support, mindfulness, institutional recognition — produce measurable reductions in exhaustion, depersonalization, and turnover intent.",
+      "Secondary interventions such as peer support, mindfulness, and institutional recognition produce measurable reductions in exhaustion, depersonalization, and turnover intent.",
     answer:
-      "The distinction is substitution, not existence. Peer support that complements redesign is not theater; a wellness program offered in place of changing the workload is. The test is whether the intervention alters the system that produces the burden or only helps people survive it.",
+      "The distinction is substitution. Peer support that complements redesign is not theater; a wellness program offered in place of changing the workload is. The test is whether the intervention alters the system that produces the burden or only helps people survive it.",
     instrument: "the redress term",
     instrumentHref: "/glossary/redress",
   },
@@ -486,7 +486,7 @@ export const theoryVocabulary: { term: string; text: string }[] = [
   },
   {
     term: "Corrective standing as epistemic admissibility",
-    text: "Corrective standing is not a veto that lets one person stall a system. It is a rule about evidence. An institution that shuts out the evidence from the people who bear its failures loses its claim to be right, and its warrant to keep running the system.",
+    text: "Corrective standing is a rule about evidence, and it gives no one a veto to stall a system. An institution that shuts out evidence from the people who bear its failures loses its claim to be right, and the burden falls on it to show why the system should keep running.",
   },
   {
     term: "Stewardship versus counterfeit buffering",

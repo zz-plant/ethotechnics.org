@@ -401,7 +401,7 @@ export const diagnosticsContent: DiagnosticsContent = {
         ],
         rubric: [
           "Level 0: every record validates, with as_of kept apart from recorded_at.",
-          "Level 1: Level 0, and nothing edited — every record hashed, and chained through prior_hash.",
+          "Level 1: Level 0, and nothing edited. Every record is hashed and chained through prior_hash.",
           "Level 2: Level 1, and beliefs, authorizations, and actions carry invalidated_by, with every discrepancy answered inside its clock.",
           "Level 3: Level 2, and standing declared on every record, with at least one objection accepted and answered.",
         ],
@@ -668,7 +668,7 @@ export const diagnosticsContent: DiagnosticsContent = {
           "Counting the appeals queue as corrective capacity when it resolves cases and changes nothing upstream.",
           "Reading workarounds as resilience, and scaling the system on staff quietly covering for it.",
           "Reading a high score as missing information when the institution already has the numbers. Where it holds sole authority and has priced and declined a fix, better measurement will not change the outcome.",
-          "Using model metrics — accuracy, retraining — as evidence of corrective capacity.",
+          "Using model metrics, such as accuracy or retraining, as evidence of corrective capacity.",
           "Treating human compensation as a free operational buffer: measuring observed throughput without subtracting the manual exception repair that keeps the metrics green.",
           "Staff repairs keep errors out of system reports, so the reports understate the work needed to keep the workflow running.",
           "Praising staff for handling errors while leaving the software or rule defects that cause them unaddressed.",
