@@ -17,6 +17,8 @@ const {
   keywords,
   anchorLinks,
   benchmarks,
+  crosswalk,
+  uncovered,
   evaluationCard,
   faqs,
   commands,
@@ -25,6 +27,7 @@ const {
 } = institutionalBenchmarksContent;
 
 const suiteById = new Map(evalsContent.suites.map((s) => [s.id, s]));
+const benchmarkById = new Map(benchmarks.map((b) => [b.id, b]));
 const totalEpisodes = benchmarks.reduce((sum, b) => sum + b.episodes, 0);
 const canonicalUrl = new URL(
   "/evals/benchmarks",
@@ -162,6 +165,82 @@ const pageSchema = {
           }
         </tbody>
       </table>
+    </div>
+  </SectionBlock>
+
+  <SectionBlock
+    id="open-gaps"
+    eyebrow="Open gaps"
+    title="Two properties these six tests do not reach"
+    description="The table takes five properties that benchmark suites are usually sorted by and shows where each of the six tasks stops. The two cards below name the properties with no runnable test in this repository."
+  >
+    <div
+      class="mapping-table__wrapper"
+      tabindex="0"
+      role="region"
+      aria-label="Five-property coverage crosswalk"
+    >
+      <table class="mapping-table mapping-table--stack catalogue-table">
+        <thead>
+          <tr>
+            <th scope="col">Property</th>
+            <th scope="col">Coverage</th>
+            <th scope="col">Test that reaches it</th>
+            <th scope="col">Where it stops</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            crosswalk.map((row) => (
+              <tr>
+                <th scope="row">
+                  <strong>{row.dimension}</strong>
+                  <span class="catalogue-table__summary">{row.plainLabel}</span>
+                </th>
+                <td data-label="Coverage">{row.status}</td>
+                <td data-label="Test that reaches it">
+                  {row.coveredBy.length === 0
+                    ? "None"
+                    : row.coveredBy.map((id, index) => (
+                        <>
+                          {index > 0 ? ", " : ""}
+                          <a href={`#${id}`}>
+                            {benchmarkById.get(id)?.title ?? id}
+                          </a>
+                        </>
+                      ))}
+                </td>
+                <td data-label="Where it stops">{row.stillMissing}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="grid grid--two">
+      {
+        uncovered.map((property) => (
+          <div class="panel" id={property.id}>
+            <p class="eyebrow">No runnable test</p>
+            <h3>{property.title}</h3>
+            <p>{property.question}</p>
+            <ul class="card__list">
+              <li>
+                <strong>What exists today:</strong> {property.whatExistsToday}
+              </li>
+              <li>
+                <strong>The missing piece:</strong> {property.missingPiece}
+              </li>
+              <li>
+                <strong>Nearest test:</strong> {property.nearestTest}
+              </li>
+              <li>
+                <strong>Why it is not built:</strong> {property.whyNotBuilt}
+              </li>
+            </ul>
+          </div>
+        ))
+      }
     </div>
   </SectionBlock>
 

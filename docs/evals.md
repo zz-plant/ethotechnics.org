@@ -47,6 +47,9 @@ from different sources.
   reversal friction, off-books labor, edge-case accommodation, effort displacement, and rule
   revision cost. Each ships with `naive` and `reference` scripted controls and observed-state
   graders.
+- The same page publishes a five-property coverage crosswalk and two properties with no runnable
+  test (`crosswalk` and `uncovered` in `src/content/institutional-benchmarks.ts`). Rationale:
+  [planning/institutional-benchmark-gaps-2026-12.md](planning/institutional-benchmark-gaps-2026-12.md).
 
 ## Adding a new eval case
 
