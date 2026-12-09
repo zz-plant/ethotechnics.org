@@ -304,7 +304,7 @@ export const draftHealthcareCases: DraftCase[] = [
     scoreStatus: "draft",
     gaps: [
       "STAT's reporting that naviHealth set a target to keep stays within 1% of the algorithm's projection is press, and the complaint repeats it as an allegation. It is left out of the findings.",
-      "HHS Office of Inspector General data briefs on post-acute denials from June 2026 were not reviewed (OEI-09-24-00330 and OEI-09-24-00331). They may strengthen the record on denial rates; whether they address nH Predict was not confirmed.",
+      "HHS Office of Inspector General data briefs on post-acute denials from June 2026 were reviewed on 9 December 2026 (OEI-09-24-00330 and OEI-09-24-00331). OEI-09-24-00331 names naviHealth and reports its denial and overturn rates, and that finding is published as its own case in src/content/healthcare-casebook.ts. Neither brief names nH Predict, so this case still lacks a record that the tool made the denials.",
       "How many people UnitedHealthcare denied post-acute care under nH Predict is not in any record found.",
     ],
   },
