@@ -99,20 +99,20 @@ export type HealthcareCasebookContent = CasebookContent & {
 export const healthcareCasebookContent: HealthcareCasebookContent = {
   pageTitle: "Healthcare AI failures, scored — Casebook — Ethotechnics",
   pageDescription:
-    "Two healthcare algorithm failures, a sepsis alert and a risk score that chose patients for extra care, each read against six safeguards. Draft scores.",
+    "Three healthcare failures: a sepsis alert, a risk score, and a nursing-home denial contractor, each read against six safeguards. Draft scores.",
   permalink: "/casebook/healthcare-ai",
   eyebrow: "Casebook · Healthcare",
   title: "Healthcare AI failures, scored",
   description:
-    "Two algorithms that advised on care: a sepsis alert and a risk score that chose patients for extra care. Each is read against the same six safeguards as the rest of the casebook. Each case names who carried the errors and whether anyone stopped the system. The scores are drafts.",
+    "Three failures in care decisions: a sepsis alert, a risk score that chose patients for extra care, and a contractor whose denials were reversed on appeal. Each is read against the same six safeguards as the rest of the casebook. Each case names who carried the errors and whether anyone stopped the system. The scores are drafts.",
   admissionRule:
     "Every case on this page was established by a court, a statutory inquiry, a regulator, or a peer-reviewed external validation.",
   admissionDifference:
-    "The main casebook admits only cases established by a court, an inquiry, or a regulator. This page admits one more kind of record: a peer-reviewed study in which researchers outside the developer tested the system. Both cases here rest on such a study. Neither would be admitted to the main casebook, and neither is counted in its scores. No press coverage is cited; a fact that rested only on press was left out.",
+    "The main casebook admits only cases established by a court, an inquiry, or a regulator. This page admits one more kind of record: a peer-reviewed study in which researchers outside the developer tested the system. Two cases here rest on such a study and would not be admitted to the main casebook. The third rests on a regulator's finding and would meet the main casebook's rule; it is scored here because it is a healthcare case. None is counted in the main casebook's scores. No press coverage is cited; a fact that rested only on press was left out.",
   scoreStatement:
     "Every score on this page is this project's own draft reading of the record. It is not a finding by the study's authors, a court, or a regulator, and it is not a verdict on anyone. Where a draft score rested only on press, it is withheld and the case says so.",
   haltStatement:
-    "Neither system has a halt on the record. When the record was last checked, on October 8, 2026, no record was found that either was withdrawn.",
+    "No system on this page has a halt on the record. The first two cases were last checked on October 8, 2026, and the denial case on December 9, 2026; no record was found that any was withdrawn.",
 };
 
 export const healthcareCases: PillarCase[] = [
@@ -425,6 +425,170 @@ export const healthcareCases: PillarCase[] = [
       "No record found that a revised version of the score was deployed.",
       "The paper does not name the manufacturer; the attribution to Optum's Impact Pro rests on New York's letter.",
       "The manufacturer's public response to the study was found only in press, and is left out.",
+    ],
+  },
+  {
+    slug: "navihealth-skilled-nursing-denials",
+    title: "naviHealth's skilled-nursing denials",
+    system:
+      "A prior-authorization contractor that reviewed requests for admission to a skilled nursing facility on behalf of Medicare Advantage plans. The plans decided the appeals.",
+    jurisdiction:
+      "United States · naviHealth (UnitedHealth Group) and 19 Medicare Advantage organizations",
+    period: "June 2024, the month the review covers",
+    scale:
+      "naviHealth processed half of the skilled-nursing admission requests among the 19 plans, approving 47,285 and denying 7,891 (14.3%). The plans denied 12% of requests overall. When an enrollee appealed a naviHealth denial, the plan reversed it 96.6% of the time (1,520 of 1,573).",
+    halt: {
+      status: "not-halted",
+      asOf: "2026-12-09",
+      note: "No record found that naviHealth stopped reviewing skilled-nursing requests.",
+    },
+    errorsCarriedBy:
+      "Enrollees denied admission who did not appeal, which the report puts at 82% of denials, and the 1,520 whose appeals reversed a naviHealth denial. Nursing home residents, denied 40% of the time against 11% for other enrollees.",
+    published: "2026-12-09T00:00:00Z",
+    summary:
+      "A contractor reviewed half the skilled-nursing admission requests for 19 Medicare Advantage plans and denied 14.3% of them. The plans reversed 96.6% of its denials when enrollees appealed.",
+    metaDescription:
+      "naviHealth denied 14.3% of skilled-nursing requests for 19 Medicare Advantage plans; plans reversed 96.6% of appealed denials (HHS OIG, 2026).",
+    narrative: [
+      "Medicare Advantage organizations can review prior-authorization requests themselves or hire a contractor. In June 2024, 68% of skilled-nursing admission requests among the 19 plans in the review went to contractors. naviHealth, a subsidiary of UnitedHealth Group, processed half of all requests in the review. Sixty-three percent of the requests it reviewed were for UnitedHealth Group; it also reviewed requests for Blue Cross Blue Shield of Michigan, Highmark, and Humana.",
+      "The Office of Inspector General found that naviHealth denied 14% of skilled-nursing requests, against 11% for plans that reviewed requests internally and 9% for other contractors. Enrollees and their providers appealed 18% of denials. Across every reviewer, plans reversed 95% of appealed denials. For naviHealth's denials they reversed 1,520 of 1,573, or 96.6%. Plans and their contractors also denied 40% of requests from nursing home residents, against 11% for everyone else.",
+      "The report recommends that CMS collect request-level prior-authorization data including the contractor, and that it address the breakdowns behind the overturn rate, assess the variation across plans and contractors, and assess the gap for nursing home residents. CMS did not explicitly concur or nonconcur. All three recommendations were open and unimplemented, with an update expected on 7 December 2026.",
+    ],
+    timeline: [
+      {
+        when: "Jun 2024",
+        what: "The month the review covers: 19 plans, 55,176 skilled-nursing requests, 7,891 of them denied by naviHealth.",
+      },
+      {
+        when: "Jun 2026",
+        what: "The Office of Inspector General issues data brief OEI-09-24-00331 on 8 June and posts it on 11 June. Plans reversed 96.6% of appealed naviHealth denials.",
+        turn: true,
+        evidence: true,
+      },
+      {
+        when: "Dec 2026",
+        what: "An update on the three recommendations was expected on 7 December. No record of one was found.",
+      },
+    ],
+    findings: [
+      {
+        variable: "capability",
+        verdict: "failed",
+        finding:
+          "Among the denials that were checked, most were wrong. The plans reversed 1,520 of 1,573 appealed naviHealth denials, 96.6%, and 95% of appealed skilled-nursing denials across every reviewer. A review reversed at that rate was not separating care that was needed from care that was not.",
+        clauses: [
+          { standard: "STD-06", clause: "§2.4" },
+          { standard: "STD-06", clause: "§2.1" },
+        ],
+        laws: ["I", "X"],
+      },
+      {
+        variable: "authority",
+        verdict: "drifted",
+        finding:
+          "naviHealth denied on the plans' behalf, and the plans decided the appeals. The party that made the denial was not the party that answered for it. Sixty-three percent of the requests naviHealth reviewed were its own parent's.",
+        clauses: [
+          { standard: "STD-09", clause: "§1.3" },
+          { standard: "STD-09", clause: "§1.1" },
+        ],
+        laws: ["II", "III"],
+      },
+      {
+        variable: "evidence",
+        verdict: "failed",
+        finding:
+          "The plans held the evidence that the initial review was wrong. They decided the appeals, and they reversed 96.6% of naviHealth's denials. The report recommends that CMS collect contractor-level data because it was not being collected. Detection that depends on an enrollee appealing is not detection the operator holds.",
+        clauses: [
+          { standard: "STD-08", clause: "§4.6" },
+          { standard: "STD-08", clause: "§2.7" },
+        ],
+        laws: ["III", "X"],
+      },
+      {
+        variable: "dependency",
+        verdict: "held",
+        finding:
+          "The record shows an alternative in use. Thirty-two percent of skilled-nursing requests were reviewed inside the plans, and their denials were overturned less often on appeal. A plan could take the work back.",
+        clauses: [{ standard: "STD-06", clause: "§5.1" }],
+        laws: ["V"],
+      },
+      {
+        variable: "standing",
+        verdict: "drifted",
+        finding:
+          "Enrollees and their providers could appeal, and 18% did. The route existed. Eighty-two percent of denials were never tested, and the report says the overturn rate raises concerns about the denials that were not appealed. A route most people do not use is not the correction mechanism.",
+        clauses: [
+          { standard: "STD-02", clause: "§8.1" },
+          { standard: "STD-02", clause: "§8.4" },
+        ],
+        laws: ["VII"],
+      },
+      {
+        variable: "correction",
+        verdict: "failed",
+        finding:
+          "Reversals reached individuals and stopped there. The report recommended that CMS address the breakdowns behind the overturn rate, assess the variation across plans and contractors, and assess the 40% denial rate for nursing home residents. CMS did not explicitly concur or nonconcur, and all three recommendations were open and unimplemented.",
+        clauses: [
+          { standard: "STD-06", clause: "§2.4" },
+          { standard: "STD-08", clause: "§2.3" },
+        ],
+        laws: ["IV", "XII"],
+      },
+    ],
+    learningOutcome: {
+      verdict: "absorbed",
+      finding:
+        "1,520 denials were reversed one at a time. The review that produced them, the variation across contractors, and the denial rate for nursing home residents were unchanged in the record. The recommendations that would have reached the review were open.",
+    },
+    theMissingRecord:
+      "A reversal rate the operator computes from its own appeal decisions, on a declared cadence, and treats as a trigger to reopen the review (STD-06 §2.4, STD-08 §2.3). The plans held the number. Nothing in the record shows it changed the review that produced it.",
+    remediation: {
+      diagnostic: {
+        name: "Delegation Audit",
+        href: "/diagnostics/delegation-audit",
+        purpose:
+          "Takes one workflow and asks who decided, who answered the challenge, and whether those were the same party.",
+      },
+      standard: {
+        id: "STD-09",
+        name: "Agent chains",
+        href: "/standards/std-09-agent-chains",
+        requirement:
+          "Requires the party named on the head grant to answer for the errors of every hop, including a contractor it did not build.",
+      },
+      theory: {
+        title: "Ordinary operation can wear down the power to correct it",
+        href: "/research/theory/reproduction-of-corrective-power",
+        question:
+          "Why does formal revisability not equal effective correction?",
+      },
+    },
+    sources: [
+      {
+        label:
+          "HHS Office of Inspector General, Medicare Advantage Organizations Overturned Nearly All Appealed Prior Authorization Denials for Skilled Nursing Facility Admission, Raising Concerns About Initial Denials, OEI-09-24-00331",
+        href: "https://oig.hhs.gov/reports/all/2026/medicare-advantage-organizations-overturned-nearly-all-appealed-prior-authorization-denials-for-skilled-nursing-facility-admission-raising-concerns-about-initial-denials/",
+        kind: "regulator",
+        date: "2026-06-08",
+      },
+      {
+        label:
+          "HHS Office of Inspector General, The Three Largest Medicare Advantage Organizations Denied Requests for Long-Term Acute Care and Inpatient Rehabilitation at Some of the Highest Rates, OEI-09-24-00330",
+        href: "https://oig.hhs.gov/reports/all/2026/the-three-largest-medicare-advantage-organizations-denied-requests-for-long-term-acute-care-and-inpatient-rehabilitation-at-some-of-the-highest-rates/",
+        kind: "regulator",
+        date: "2026-06-08",
+      },
+    ],
+    meetsAdmissionRule: true,
+    admissionReason:
+      "A regulator's finding: HHS Office of Inspector General data brief OEI-09-24-00331, issued 8 June 2026, which names naviHealth and reports its denial and overturn rates.",
+    scoreStatus: "draft",
+    gaps: [
+      "The report names no algorithm or automated tool. It reports denial and overturn rates by reviewer; what produced naviHealth's initial decisions is not in the record.",
+      "The report covers one month, June 2024. It does not show whether the rates held before or after.",
+      "How many enrollees went without skilled-nursing care after a denial is not in the record.",
+      "CMS's response to the three recommendations was not found; an update was expected on 7 December 2026.",
+      "naviHealth's response to the report is not in the record.",
     ],
   },
 ];

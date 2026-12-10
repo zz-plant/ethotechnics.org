@@ -76,13 +76,18 @@ describe("healthcare pillar", () => {
 
   it("says no system was halted only while that is what every case records", () => {
     expect(healthcareCasebookContent.haltStatement).toContain(
-      "Neither system has a halt on the record.",
+      "No system on this page has a halt on the record.",
     );
-    expect(healthcareCases.length).toBe(2);
+    expect(healthcareCases.length).toBe(3);
     for (const entry of healthcareCases) {
       expect(entry.halt.status, entry.slug).toBe("not-halted");
       if (entry.halt.status === "not-halted") {
-        expect(entry.halt.asOf, entry.slug).toBe("2026-10-08");
+        expect(entry.halt.asOf, entry.slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+        expect(healthcareCasebookContent.haltStatement, entry.slug).toContain(
+          entry.halt.asOf === "2026-10-08"
+            ? "October 8, 2026"
+            : "December 9, 2026",
+        );
       }
     }
   });
