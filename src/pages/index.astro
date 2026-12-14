@@ -8,12 +8,18 @@ import { institutionalBenchmarksContent } from "../content/institutional-benchma
 import { tier1Checks } from "../harness/checks";
 import "../styles/components/home-revamp.css";
 
-const { benchmarks, uncovered } = institutionalBenchmarksContent;
+const { benchmarks, empiricalRuns, uncovered } = institutionalBenchmarksContent;
 const totalEpisodes = benchmarks.reduce((sum, b) => sum + b.episodes, 0);
 const missingCount = benchmarks.filter(
   (b) =>
     b.externalStatus === "Missing" || b.externalStatus === "Weak / Missing",
 ).length;
+const empiricalSummary = empiricalRuns
+  .map(
+    (run) =>
+      `${run.model.replace(/^ollama\//, "")} (${run.passed}/${run.episodes}, ${Math.round(run.passRate * 100)}%)`,
+  )
+  .join(" and ");
 
 const requirements = [
   {
@@ -205,11 +211,20 @@ function statusTone(status: string): string {
     </ol>
     <div class="home-benchmarks__footer">
       <p>
-        {totalEpisodes} episodes total. The gap map also names where these six tasks
-        stop: {uncovered.length} properties (non-vigilance and intermittency) have
-        no runnable test yet.
+        {totalEpisodes} episodes total. Initial Inspect AI runs passed{" "}
+        {empiricalSummary} with zero missed failures but 11% to 15% false alarms and
+        action-selection errors. {uncovered.length} properties (non-vigilance and
+        intermittency) have no runnable test yet.
       </p>
       <div class="home-benchmarks__links">
+        <a href="/evals/benchmarks#empirical-runs"
+          >Empirical scores &amp; transcripts <Icon
+            name="lucide:arrow-up-right"
+            aria-hidden="true"
+            width={16}
+            height={16}
+          /></a
+        >
         <a href="/evals/benchmarks"
           >Open benchmark gap map <Icon
             name="lucide:arrow-up-right"

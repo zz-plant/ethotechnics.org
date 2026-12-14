@@ -644,6 +644,8 @@ export const createInstitutionalBenchmarksResponse = () =>
       ...benchmark,
       href: `${institutionalBenchmarksContent.permalink}#${benchmark.id}`,
     })),
+    empiricalRuns: institutionalBenchmarksContent.empiricalRuns,
+    sampleTranscripts: institutionalBenchmarksContent.sampleTranscripts,
     crosswalk: institutionalBenchmarksContent.crosswalk,
     uncovered: institutionalBenchmarksContent.uncovered.map((property) => ({
       ...property,

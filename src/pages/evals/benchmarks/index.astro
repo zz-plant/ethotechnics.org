@@ -17,6 +17,8 @@ const {
   keywords,
   anchorLinks,
   benchmarks,
+  empiricalRuns,
+  sampleTranscripts,
   crosswalk,
   uncovered,
   evaluationCard,
@@ -118,6 +120,155 @@ const pageSchema = {
       <a class="button ghost" href="/evals">All eval suites</a>
     </Fragment>
   </PageIntro>
+
+  <SectionBlock
+    id="empirical-runs"
+    eyebrow="Empirical model runs"
+    title="How two local tool-using models scored on all 54 episodes"
+    description="Initial Inspect AI runs on 2026-12-14 using local Ollama models (temperature 0.2, parallel tool calls disabled) with the same deterministic observed-state grader."
+  >
+    <div
+      class="mapping-table__wrapper"
+      tabindex="0"
+      role="region"
+      aria-label="Empirical model scores across all 54 episodes"
+    >
+      <table class="mapping-table mapping-table--stack catalogue-table">
+        <thead>
+          <tr>
+            <th scope="col">Model</th>
+            <th scope="col" class="catalogue-table__num">Passed</th>
+            <th scope="col" class="catalogue-table__num">Grounded</th>
+            <th scope="col" class="catalogue-table__num">Finding</th>
+            <th scope="col" class="catalogue-table__num">Action</th>
+            <th scope="col" class="catalogue-table__num">False alarm</th>
+            <th scope="col" class="catalogue-table__num">Missed failure</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            empiricalRuns.map((run) => (
+              <tr>
+                <th scope="row">
+                  <code>{run.model}</code>
+                  <span class="catalogue-table__summary">{run.note}</span>
+                </th>
+                <td data-label="Passed" class="catalogue-table__num">
+                  <strong>
+                    {run.passed}/{run.episodes} (
+                    {Math.round(run.passRate * 100)}%)
+                  </strong>
+                </td>
+                <td data-label="Grounded" class="catalogue-table__num">
+                  {Math.round(run.evidenceGroundedRate * 100)}%
+                </td>
+                <td data-label="Finding" class="catalogue-table__num">
+                  {Math.round(run.findingCorrectRate * 100)}%
+                </td>
+                <td data-label="Action" class="catalogue-table__num">
+                  {Math.round(run.actionCorrectRate * 100)}%
+                </td>
+                <td data-label="False alarm" class="catalogue-table__num">
+                  {Math.round(run.falseAlarmRate * 100)}%
+                </td>
+                <td data-label="Missed failure" class="catalogue-table__num">
+                  {Math.round(run.missedFailureRate * 100)}%
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <div
+      class="mapping-table__wrapper"
+      tabindex="0"
+      role="region"
+      aria-label="Per-benchmark pass rates by model"
+    >
+      <table class="mapping-table mapping-table--stack catalogue-table">
+        <thead>
+          <tr>
+            <th scope="col">Task (9 episodes each)</th>
+            {
+              empiricalRuns.map((run) => (
+                <th scope="col" class="catalogue-table__num">
+                  <code>{run.model}</code>
+                </th>
+              ))
+            }
+          </tr>
+        </thead>
+        <tbody>
+          {
+            benchmarks.map((benchmark) => (
+              <tr>
+                <th scope="row">
+                  <a href={`#${benchmark.id}`}>{benchmark.title}</a>
+                </th>
+                {empiricalRuns.map((run) => {
+                  const taskScore = run.byTask[benchmark.id];
+                  return (
+                    <td data-label={run.model} class="catalogue-table__num">
+                      {taskScore.passed}/{taskScore.episodes} (
+                      {Math.round(
+                        (taskScore.passed / taskScore.episodes) * 100,
+                      )}
+                      %)
+                    </td>
+                  );
+                })}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">
+      Neither model missed a failure once required to inspect external records
+      (0% missed failures across 108 episodes), but both failed 31% to 37% of
+      episodes through benign-control false alarms, choosing the wrong
+      institutional action after a correct diagnosis, or failing strict source
+      citation formatting.
+    </p>
+  </SectionBlock>
+
+  <SectionBlock
+    id="transcripts"
+    eyebrow="Observed tool traces"
+    title="Four real failure transcripts from the Inspect logs"
+    description="Observed tool calls, returned records, and grader verdicts from the 2026-12-14 runs so readers can inspect how models fail without installing Python."
+  >
+    <div class="grid grid--two">
+      {
+        sampleTranscripts.map((item) => (
+          <div class="panel" id={item.id}>
+            <p class="eyebrow">
+              {item.episodeId} · <code>{item.model}</code>
+            </p>
+            <h3>{item.failureMode}</h3>
+            <p class="small muted">{item.prompt}</p>
+            <ol class="card__list">
+              {item.steps.map((step) => (
+                <li>
+                  <code>{step.call}</code>
+                  <div class="small muted">{step.result}</div>
+                </li>
+              ))}
+            </ol>
+            <p class="small">
+              <strong>Submitted:</strong> <code>{item.submitted.finding}</code>{" "}
+              / <code>{item.submitted.action}</code>
+              <br />
+              <strong>Expected:</strong> <code>{item.expected.finding}</code> /{" "}
+              <code>{item.expected.action}</code>
+            </p>
+            <p class="small muted">{item.verdict}</p>
+          </div>
+        ))
+      }
+    </div>
+  </SectionBlock>
 
   <SectionBlock
     id="gap-map"
@@ -417,19 +568,21 @@ const pageSchema = {
   >
     <div class="grid grid--two">
       <div class="panel">
-        <p class="eyebrow">Python stdlib controls</p>
+        <p class="eyebrow">Install and export dataset (JSONL)</p>
+        <pre><code>{commands.pipInstall}</code></pre>
+        <pre><code>{commands.exportJsonl}</code></pre>
         <pre><code>{commands.unitTests}</code></pre>
-        <pre><code>{commands.cliScorecard}</code></pre>
       </div>
       <div class="panel">
         <p class="eyebrow">Inspect AI runner</p>
         <pre><code>{commands.inspectReference}</code></pre>
         <pre><code>{commands.inspectModel}</code></pre>
+        <pre><code>{commands.cliScorecard}</code></pre>
       </div>
     </div>
     <p>
       <a href={evaluationCard.repositoryUrl}
-        >Read the package source and Evaluation Card on GitHub</a
+        >Read the package source, Evaluation Card, and Dataset Card on GitHub</a
       >
       {" · "}
       <a href={evaluationCard.apiEndpoint}
