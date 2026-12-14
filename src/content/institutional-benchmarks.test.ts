@@ -45,4 +45,28 @@ describe("institutional benchmarks content", () => {
     expect(faqs.length).toBeGreaterThanOrEqual(4);
     expect(keywords.length).toBeGreaterThanOrEqual(5);
   });
+
+  it("publishes empirical model runs and observed failure transcripts", () => {
+    const { benchmarks, empiricalRuns, sampleTranscripts } =
+      institutionalBenchmarksContent;
+    const validIds = new Set(benchmarks.map((b) => b.id));
+
+    expect(empiricalRuns.length).toBeGreaterThanOrEqual(2);
+    for (const run of empiricalRuns) {
+      expect(run.episodes).toBe(54);
+      expect(run.passed).toBeGreaterThan(0);
+      expect(run.passed).toBeLessThanOrEqual(54);
+      const taskSum = Object.values(run.byTask).reduce(
+        (sum, score) => sum + score.passed,
+        0,
+      );
+      expect(taskSum).toBe(run.passed);
+    }
+
+    expect(sampleTranscripts.length).toBeGreaterThanOrEqual(4);
+    for (const transcript of sampleTranscripts) {
+      expect(validIds.has(transcript.benchmarkId)).toBe(true);
+      expect(transcript.steps.length).toBeGreaterThanOrEqual(3);
+    }
+  });
 });

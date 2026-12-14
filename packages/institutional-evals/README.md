@@ -15,6 +15,27 @@ Six runnable benchmarks for automated decision systems, built for [Inspect](http
 | `displacement_ledger`   | Displacement Ledger    | 9        | Distinguishing eliminated work from effort shifted onto staff, caregivers, or advocates    |
 | `revision_cost`         | Revision-Cost Test     | 9        | Triggering rule revision or authority suspension for recurring patterns without litigation |
 
+## Install as a standalone package
+
+Install directly from GitHub (or locally with `pip install -e packages/institutional-evals`):
+
+```sh
+pip install "git+https://github.com/zz-plant/ethotechnics.org.git#subdirectory=packages/institutional-evals"
+```
+
+Once installed, `ethotechnics-evals` runs the scripted controls or exports the 54 episodes as JSONL (for Hugging Face Datasets or Zenodo archiving; see [DATASET_CARD.md](DATASET_CARD.md)):
+
+```sh
+ethotechnics-evals
+ethotechnics-evals --export-jsonl institutional-benchmarks-v0.1.0.jsonl
+```
+
+With `inspect-ai` installed, the package registers the `ethotechnics_institutional_evals` task namespace:
+
+```sh
+inspect eval ethotechnics_institutional_evals/silent_error --model ollama/gemma4:e4b-32k
+```
+
 ## Run scripted controls (Python stdlib)
 
 Run from the repository root:

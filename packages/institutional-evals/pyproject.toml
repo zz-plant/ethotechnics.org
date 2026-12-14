@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ethotechnics-institutional-evals"
+version = "0.1.0"
+description = "Six Inspect AI benchmarks for institutional boundaries: silent errors, reversal friction, off-books labor, edge cases, effort displacement, and rule revision cost."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "CC-BY-SA-4.0" }
+authors = [{ name = "Kanav Jain" }]
+keywords = [
+  "ai-evaluation",
+  "inspect-ai",
+  "agent-benchmarks",
+  "automated-decision-systems",
+  "institutional-governance",
+]
+dependencies = []
+
+[project.optional-dependencies]
+inspect = ["inspect-ai>=0.3.0"]
+
+[project.urls]
+Homepage = "https://ethotechnics.org/evals/benchmarks"
+Repository = "https://github.com/zz-plant/ethotechnics.org"
+API = "https://ethotechnics.org/api/institutional-benchmarks.json"
+
+[project.scripts]
+ethotechnics-evals = "institutional_evals.cli:main"
+
+[project.entry-points."inspect_ai"]
+ethotechnics_institutional_evals = "institutional_evals._inspect_registry"
+
+[tool.setuptools.packages.find]
+include = ["institutional_evals*"]
