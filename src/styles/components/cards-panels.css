@@ -41,10 +41,12 @@
   }
 
   /* Only a card that is itself a link answers the pointer, and it does not
-     move: the rule darkens. A card that merely holds links stays still. */
+     move: the rule darkens and the sheet picks up a faint sapphire tint.
+     A card that merely holds links stays still. */
   a.card:hover,
   a.card:focus-visible {
-    border-color: color-mix(in srgb, var(--accent) 36%, var(--border));
+    border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+    background: color-mix(in srgb, var(--accent) 3%, var(--surface));
   }
 
   .card--emphasis {

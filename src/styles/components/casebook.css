@@ -135,10 +135,26 @@
 
   /* The case page. */
   .case-facts {
-    padding: var(--space-4) var(--space-4);
+    padding: var(--space-5);
     border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
+    border-top: 2px solid var(--accent);
     border-radius: var(--radius-lg);
     background: var(--surface);
+    gap: 0;
+  }
+
+  .case-facts > div {
+    padding-block: var(--space-3);
+    border-top: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+  }
+
+  .case-facts > div:first-child {
+    padding-block-start: 0;
+    border-top: 0;
+  }
+
+  .case-facts > div:last-child {
+    padding-block-end: 0;
   }
 
   .case-narrative {
@@ -208,12 +224,17 @@
     text-decoration: none;
     color: var(--text);
     background: color-mix(in srgb, var(--panel) 60%, transparent);
+    transition:
+      border-color var(--motion-fast) ease,
+      background-color var(--motion-fast) ease,
+      color var(--motion-fast) ease;
   }
 
   .clause-chip:hover,
   .clause-chip:focus-visible {
     border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
     background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+    color: var(--accent-strong);
   }
 
   .clause-chip--law {
@@ -225,6 +246,7 @@
     max-width: 68ch;
     padding: var(--space-4) var(--space-5);
     border-left: 3px solid var(--accent);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
     background: color-mix(in srgb, var(--accent) 6%, var(--surface));
     margin: 0;
   }

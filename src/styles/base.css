@@ -377,6 +377,18 @@
     border-collapse: collapse;
     font-size: var(--text-sm);
     text-align: left;
+    font-variant-numeric: tabular-nums;
+  }
+
+  blockquote {
+    margin: var(--space-5) 0;
+    padding: var(--space-1) 0 var(--space-1) var(--space-4);
+    border-left: 2px solid color-mix(in srgb, var(--mark) 65%, var(--border));
+    color: color-mix(in srgb, var(--text) 90%, var(--muted));
+  }
+
+  blockquote > :last-child {
+    margin-bottom: 0;
   }
 
   th,
@@ -384,6 +396,11 @@
     padding: var(--space-3) var(--space-4);
     border-bottom: 1px solid var(--color-border-subtle);
     vertical-align: top;
+  }
+
+  tbody tr:last-child th,
+  tbody tr:last-child td {
+    border-bottom-color: transparent;
   }
 
   th {

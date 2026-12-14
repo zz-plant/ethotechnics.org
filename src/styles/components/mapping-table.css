@@ -9,6 +9,9 @@
   .mapping-table__wrapper {
     overflow-x: auto;
     overscroll-behavior-x: contain;
+    border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+    border-radius: var(--radius-md);
+    background: var(--surface);
   }
 
   /* A note set under a table sat flush against its bottom border. */
@@ -19,6 +22,7 @@
   .mapping-table {
     width: 100%;
     border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
   }
 
   /* The wide mapping tables (API, spec, disclosure) keep a scroll floor inside
@@ -38,10 +42,16 @@
 
   .mapping-table th,
   .mapping-table td {
-    border: 1px solid var(--border);
-    padding: var(--space-3);
+    border: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+    padding: var(--space-3) var(--space-4);
     text-align: left;
     vertical-align: top;
+  }
+
+  .mapping-table tbody tr:last-child th,
+  .mapping-table tbody tr:last-child td {
+    border-bottom-color: transparent;
   }
 
   .mapping-table th {
@@ -50,11 +60,33 @@
     font-weight: 700;
     letter-spacing: var(--tracking-label);
     text-transform: uppercase;
-    background: var(--panel);
+    color: var(--muted);
+    background: color-mix(in srgb, var(--panel) 65%, var(--surface));
   }
 
-  .mapping-table tbody tr:nth-child(even) td {
-    background: var(--surface);
+  .mapping-table thead th {
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 90%, transparent);
+  }
+
+  .mapping-table tbody th[scope="row"] {
+    background: transparent;
+    color: var(--text);
+  }
+
+  .mapping-table tbody tr {
+    transition: background-color var(--motion-fast) ease;
+  }
+
+  .mapping-table tbody tr:nth-child(even) td,
+  .mapping-table tbody tr:nth-child(even) th[scope="row"] {
+    background: color-mix(in srgb, var(--panel) 26%, var(--surface));
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .mapping-table tbody tr:hover td,
+    .mapping-table tbody tr:hover th[scope="row"] {
+      background: color-mix(in srgb, var(--accent) 5%, var(--surface));
+    }
   }
 
   /* In a comparison the last column is what ethotechnics requires, whether the
@@ -79,6 +111,15 @@
      by the column header it repeats: a comparison you can only read by
      scrolling sideways on a 360px screen is never side by side anyway. */
   @media (max-width: 719.98px) {
+    .mapping-table__wrapper:has(
+      .mapping-table--compare,
+      .mapping-table--stack
+    ) {
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+    }
+
     .mapping-table--compare,
     .mapping-table--compare tbody,
     .mapping-table--compare tr,

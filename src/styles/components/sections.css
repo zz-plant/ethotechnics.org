@@ -421,8 +421,8 @@
     grid-template-columns: 1fr;
     gap: var(--space-1);
     margin-top: var(--space-5);
-    padding-top: var(--space-3);
-    border-top: 1px solid var(--border);
+    padding-top: var(--space-4);
+    border-top: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
     font-family: var(--sans);
     font-size: var(--text-sm);
   }

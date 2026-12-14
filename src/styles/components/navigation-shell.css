@@ -259,7 +259,9 @@
   }
 
   .nav__start-btn--active {
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--mark) 65%, transparent);
+    box-shadow:
+      0 0 0 2px var(--bg),
+      0 0 0 4px var(--mark);
   }
 
   /* --- Unified Search Trigger Sizing Across Viewports --- */
