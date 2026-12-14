@@ -53,10 +53,6 @@
   letter-spacing: -0.025em;
   text-wrap: balance;
 }
-/* Holds "working," together so the comma can never wrap onto a line alone. */
-.home-opening__keep {
-  white-space: nowrap;
-}
 .home-opening__turn {
   display: block;
   color: var(--mark);
@@ -139,10 +135,116 @@
   display: inline-block;
   padding-block: var(--space-1);
 }
+.home-benchmarks,
 .home-contribution,
 .home-library {
   padding-block: var(--space-8);
   border-top: 1px solid var(--text);
+}
+.home-benchmark-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--space-7);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.home-benchmark-card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  padding-block: var(--space-5);
+  border-top: 1px solid var(--border);
+}
+.home-benchmark-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--sans);
+  font-size: var(--text-xs);
+}
+.home-benchmark-card__index {
+  color: var(--muted);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.home-benchmark-card__status {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border);
+  font-weight: 600;
+  color: var(--muted);
+}
+.home-benchmark-card__status--missing {
+  background: var(--status-danger-wash);
+  border-color: var(--status-danger-border);
+  color: var(--status-danger-deep);
+}
+.home-benchmark-card__status--weak {
+  background: color-mix(in srgb, var(--status-warning) 12%, var(--surface));
+  border-color: color-mix(in srgb, var(--status-warning) 45%, var(--border));
+  color: var(--text);
+}
+.home-benchmark-card h3 {
+  font-family: var(--serif);
+  font-size: var(--text-xl);
+  font-weight: 500;
+  line-height: 1.25;
+}
+.home-benchmark-card h3 a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  color: var(--text);
+  text-decoration: none;
+}
+.home-benchmark-card h3 a:hover {
+  color: var(--link);
+  text-decoration: underline;
+}
+.home-benchmark-card h3 a svg {
+  flex-shrink: 0;
+  transform: translateY(2px);
+}
+.home-benchmark-card__question {
+  color: var(--muted);
+  font-size: var(--text-base);
+  line-height: 1.55;
+  max-width: 56ch;
+}
+.home-benchmark-card__domains {
+  font-family: var(--sans);
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+.home-benchmarks__footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-6);
+  align-items: baseline;
+  margin-block-start: var(--space-4);
+  padding-block-start: var(--space-5);
+  border-top: 1px solid var(--border);
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+.home-benchmarks__footer > p {
+  max-width: var(--measure);
+}
+.home-benchmarks__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+}
+.home-benchmarks__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  white-space: nowrap;
 }
 .home-section-intro {
   display: grid;
@@ -241,6 +343,12 @@
 .home-evidence__mechanism p,
 .home-evidence__sources p {
   color: var(--home-proof-muted);
+}
+.home-evidence__mechanism-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin-block-start: var(--space-3);
 }
 .home-evidence__sources {
   display: flex;
@@ -573,6 +681,8 @@
   }
   .home-opening__bottom,
   .home-section-intro,
+  .home-benchmark-grid,
+  .home-benchmarks__footer,
   .home-evidence__opening,
   .home-evidence__mechanism,
   .home-library__limits,
@@ -581,6 +691,9 @@
   .home-answerability {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-5);
+  }
+  .home-benchmark-grid {
+    gap: 0;
   }
   .home-opening__actions {
     max-width: 28rem;
