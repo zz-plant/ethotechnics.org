@@ -312,6 +312,14 @@
     .case-pager > span:empty {
       display: none;
     }
+
+    .case-pager a,
+    .clause-chip,
+    .case-timeline__more {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+    }
   }
 
   /* A case as dated events: on each case page, and Robodebt's on the home

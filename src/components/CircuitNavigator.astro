@@ -735,6 +735,12 @@ const openCircuit = circuits.find((c) => c.id === "open-circuit")!;
     display: none;
   }
 
+  @media (max-width: 640px) {
+    .circuit-navigator__svg {
+      min-width: 680px;
+    }
+  }
+
   /* Panels */
   .circuit-card {
     background: var(--surface);
