@@ -419,6 +419,17 @@ const loops = [
     overflow: visible;
   }
 
+  @media (max-width: 640px) {
+    .chain-diagram__svg {
+      min-width: 640px;
+    }
+
+    .chain-diagram__toggle-btn {
+      min-height: 2.75rem;
+      padding: var(--space-2) var(--space-3);
+    }
+  }
+
   .chain-diagram__node {
     cursor: pointer;
   }

@@ -130,6 +130,12 @@
     vertical-align: top;
   }
 
+  @media (max-width: 719.98px) {
+    .coverage-matrix__table {
+      min-width: 40rem;
+    }
+  }
+
   .coverage-matrix__probe {
     display: grid;
     gap: var(--space-hair);
