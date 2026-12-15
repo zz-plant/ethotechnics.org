@@ -362,7 +362,8 @@
     }
 
     .nav__popover-link[aria-current] {
-      border-inline-start: 3px solid Highlight;
+      border-block: 1px solid Highlight;
+      font-weight: 700;
     }
   }
 }

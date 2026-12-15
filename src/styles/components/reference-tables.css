@@ -157,7 +157,9 @@
   }
 
   .coverage-matrix__table tbody tr[data-coverage="both"] th {
-    border-left: 3px solid var(--accent);
+    background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+    color: var(--accent-strong);
+    font-weight: 700;
   }
 
   .coverage-matrix__badge {
@@ -372,7 +374,7 @@
   .chain-diagram__title,
   .state-diagram__state {
     font-family: var(--sans);
-    font-size: 13px;
+    font-size: var(--text-sm);
     font-weight: 650;
   }
 
@@ -383,7 +385,7 @@
 
   .chain-diagram__index {
     font-family: var(--sans);
-    font-size: 13px;
+    font-size: var(--text-sm);
     font-weight: 700;
     fill: var(--accent-strong);
     letter-spacing: 0.08em;
@@ -392,7 +394,7 @@
   .chain-diagram__label,
   .state-diagram__label {
     font-family: var(--sans);
-    font-size: 11px;
+    font-size: var(--text-xs);
     /* A halo in the page colour keeps a label legible where it crosses an
        edge, which in the state diagram several of them have to. */
     paint-order: stroke;
@@ -406,7 +408,7 @@
      every diagram that used it. */
   .state-diagram__clause {
     font-family: var(--sans);
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 650;
     paint-order: stroke;
     stroke: var(--surface);
@@ -479,13 +481,14 @@
   .laws-essay h3 + blockquote,
   .laws-essay .law-protects + blockquote {
     margin: var(--space-4) 0 var(--space-5);
-    padding: var(--space-4) var(--space-4);
-    border-left: 4px solid var(--accent);
-    border-radius: 0 var(--radius-md) var(--radius-md) 0;
-    background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+    padding: var(--space-4) var(--space-5);
+    border-left: none;
+    border-block: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+    background: color-mix(in srgb, var(--accent) 5%, var(--surface));
     font-size: var(--text-lg);
     font-style: italic;
     line-height: 1.5;
+    hanging-punctuation: first last;
   }
 
   .laws-essay h3 + blockquote p,

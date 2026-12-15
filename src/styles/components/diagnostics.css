@@ -66,20 +66,38 @@
   }
 
   .readout-factors > div[data-status] {
-    padding-left: var(--space-3);
-    border-left: 3px solid var(--border);
+    padding: var(--space-2) var(--space-3) var(--space-3);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--color-border-subtle);
+    background: color-mix(in srgb, var(--panel) 30%, var(--surface));
+    font-variant-numeric: tabular-nums;
   }
 
   .readout-factors > div[data-status="evidenced"] {
-    border-left-color: var(--status-success);
+    border-top-color: var(--status-success);
+    background: color-mix(in srgb, var(--status-success) 5%, var(--surface));
+  }
+
+  .readout-factors > div[data-status="evidenced"] dt {
+    color: var(--status-success);
   }
 
   .readout-factors > div[data-status="not-evidenced"] {
-    border-left-color: var(--status-warning);
+    border-top-color: var(--status-warning);
+    background: color-mix(in srgb, var(--status-warning) 5%, var(--surface));
+  }
+
+  .readout-factors > div[data-status="not-evidenced"] dt {
+    color: var(--status-warning);
   }
 
   .readout-factors > div[data-status="not-feasible"] {
-    border-left-color: var(--status-danger);
+    border-top-color: var(--status-danger);
+    background: color-mix(in srgb, var(--status-danger) 5%, var(--surface));
+  }
+
+  .readout-factors > div[data-status="not-feasible"] dt {
+    color: var(--status-danger);
   }
 
   .readout-variables,
@@ -95,23 +113,40 @@
   .readout-variable {
     padding: var(--space-3) var(--space-4);
     border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
-    border-left-width: 3px;
     border-radius: var(--radius-md);
     background: var(--surface);
     display: grid;
     gap: var(--space-2);
+    font-variant-numeric: tabular-nums;
   }
 
   .readout-variable[data-rating="grounded"] {
-    border-left-color: var(--status-success);
+    border-top-color: var(--status-success);
+    background: color-mix(in srgb, var(--status-success) 4%, var(--surface));
   }
 
   .readout-variable[data-rating="partial"] {
-    border-left-color: var(--status-warning);
+    border-top-color: var(--status-warning);
+    background: color-mix(in srgb, var(--status-warning) 4%, var(--surface));
   }
 
   .readout-variable[data-rating="weak"] {
-    border-left-color: var(--status-danger);
+    border-top-color: var(--status-danger);
+    background: color-mix(in srgb, var(--status-danger) 4%, var(--surface));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .readout-factors > div[data-status],
+    .readout-variable {
+      transition:
+        opacity var(--motion-base) var(--ease-out-editorial),
+        transform var(--motion-base) var(--ease-out-editorial);
+
+      @starting-style {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+    }
   }
 
   .readout-variable__head {

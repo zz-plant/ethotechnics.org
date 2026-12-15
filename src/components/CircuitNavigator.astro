@@ -686,7 +686,7 @@ const openCircuit = circuits.find((c) => c.id === "open-circuit")!;
   }
 
   .circuit-navigator__svg .circuit-node__title {
-    font-size: 13px;
+    font-size: var(--text-sm);
     font-weight: 600;
     fill: var(--text);
   }
@@ -696,12 +696,12 @@ const openCircuit = circuits.find((c) => c.id === "open-circuit")!;
   }
 
   .circuit-navigator__svg .circuit-node__sub {
-    font-size: 11px;
+    font-size: var(--text-xs);
     fill: var(--muted);
   }
 
   .circuit-navigator__svg .circuit-node__note {
-    font-size: 10px;
+    font-size: var(--text-xs);
     font-weight: 600;
     fill: var(--status-danger);
   }
@@ -719,15 +719,15 @@ const openCircuit = circuits.find((c) => c.id === "open-circuit")!;
   }
 
   .circuit-navigator__svg .circuit-badge__text {
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 600;
     fill: #ffffff;
   }
 
   .circuit-navigator__svg .circuit-formula {
-    font-size: 13px;
+    font-size: var(--text-sm);
     font-weight: 600;
-    font-family: ui-monospace, monospace;
+    font-family: var(--mono);
     fill: var(--text);
   }
 

@@ -79,9 +79,9 @@
 }
 
 .badge--warning {
-  background: rgba(251, 191, 36, 0.2);
-  border: 1px solid rgba(251, 191, 36, 0.5);
-  color: #92400e;
+  background: color-mix(in srgb, var(--status-warning) 14%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--status-warning) 45%, var(--border));
+  color: var(--status-warning-deep);
 }
 
 .slider {
@@ -111,7 +111,7 @@
 }
 
 .slider input[type="range"] {
-  accent-color: var(--accent, #93c5fd);
+  accent-color: var(--accent);
 }
 
 .scale-legend {
@@ -125,8 +125,8 @@
   border-radius: var(--radius-pill);
   background: linear-gradient(
     90deg,
-    rgba(16, 185, 129, 0.6),
-    rgba(248, 113, 113, 0.7)
+    color-mix(in srgb, var(--status-success) 65%, transparent),
+    color-mix(in srgb, var(--status-danger) 70%, transparent)
   );
 }
 
@@ -233,18 +233,18 @@
 }
 
 .burden-meter__badge--healthy {
-  background: rgba(16, 185, 129, 0.15);
-  color: #047857;
+  background: color-mix(in srgb, var(--status-success) 14%, var(--surface));
+  color: var(--status-success);
 }
 
 .burden-meter__badge--watch {
-  background: rgba(234, 179, 8, 0.15);
-  color: #b45309;
+  background: color-mix(in srgb, var(--status-warning) 14%, var(--surface));
+  color: var(--status-warning);
 }
 
 .burden-meter__badge--overloaded {
-  background: rgba(248, 113, 113, 0.15);
-  color: #b91c1c;
+  background: color-mix(in srgb, var(--status-danger) 14%, var(--surface));
+  color: var(--status-danger);
 }
 
 .hotspot-list {
@@ -287,8 +287,8 @@
   height: 100%;
   background: linear-gradient(
     90deg,
-    rgba(147, 197, 253, 0.8),
-    rgba(59, 130, 246, 0.8)
+    color-mix(in srgb, var(--accent) 55%, var(--surface)),
+    var(--accent)
   );
 }
 
@@ -316,8 +316,8 @@
 }
 
 .result-card--cta {
-  background: rgba(59, 130, 246, 0.08);
-  border-color: rgba(59, 130, 246, 0.35);
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
   justify-content: space-between;
   gap: var(--space-3);
 }

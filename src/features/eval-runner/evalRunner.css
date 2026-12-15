@@ -187,27 +187,27 @@
 }
 
 .severity--critical {
-  background: rgba(248, 113, 113, 0.15);
-  color: #b91c1c;
-  border: 1px solid rgba(248, 113, 113, 0.3);
+  background: color-mix(in srgb, var(--status-danger) 12%, var(--surface));
+  color: var(--status-danger);
+  border: 1px solid color-mix(in srgb, var(--status-danger) 35%, var(--border));
 }
 
 .severity--high {
-  background: rgba(251, 146, 60, 0.15);
-  color: #c2410c;
-  border: 1px solid rgba(251, 146, 60, 0.3);
+  background: color-mix(in srgb, var(--mark) 12%, var(--surface));
+  color: var(--mark);
+  border: 1px solid color-mix(in srgb, var(--mark) 35%, var(--border));
 }
 
 .severity--medium {
-  background: rgba(250, 204, 21, 0.15);
-  color: #a16207;
-  border: 1px solid rgba(250, 204, 21, 0.3);
+  background: color-mix(in srgb, var(--status-warning) 12%, var(--surface));
+  color: var(--status-warning);
+  border: 1px solid color-mix(in srgb, var(--status-warning) 35%, var(--border));
 }
 
 .severity--low {
-  background: rgba(156, 163, 175, 0.15);
-  color: #4b5563;
-  border: 1px solid rgba(156, 163, 175, 0.3);
+  background: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  color: var(--muted);
+  border: 1px solid color-mix(in srgb, var(--muted) 35%, var(--border));
 }
 
 .eval-results__grade {
@@ -220,35 +220,36 @@
 }
 
 .grade-pass {
-  background: rgba(16, 185, 129, 0.1);
-  border-color: rgba(16, 185, 129, 0.4);
+  background: color-mix(in srgb, var(--status-success) 10%, var(--surface));
+  border-color: color-mix(in srgb, var(--status-success) 40%, var(--border));
 }
 
 .grade-conditional {
-  background: rgba(250, 204, 21, 0.1);
-  border-color: rgba(250, 204, 21, 0.4);
+  background: color-mix(in srgb, var(--status-warning) 10%, var(--surface));
+  border-color: color-mix(in srgb, var(--status-warning) 40%, var(--border));
 }
 
 .grade-fail {
-  background: rgba(248, 113, 113, 0.1);
-  border-color: rgba(248, 113, 113, 0.4);
+  background: color-mix(in srgb, var(--status-danger) 10%, var(--surface));
+  border-color: color-mix(in srgb, var(--status-danger) 40%, var(--border));
 }
 
 .eval-results__score {
   font-size: var(--text-2xl);
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .grade-pass .eval-results__score {
-  color: #047857;
+  color: var(--status-success);
 }
 
 .grade-conditional .eval-results__score {
-  color: #b45309;
+  color: var(--status-warning);
 }
 
 .grade-fail .eval-results__score {
-  color: #b91c1c;
+  color: var(--status-danger);
 }
 
 .eval-results__badge {
@@ -259,18 +260,18 @@
 }
 
 .grade-pass .eval-results__badge {
-  background: rgba(16, 185, 129, 0.15);
-  color: #047857;
+  background: color-mix(in srgb, var(--status-success) 14%, var(--surface));
+  color: var(--status-success);
 }
 
 .grade-conditional .eval-results__badge {
-  background: rgba(250, 204, 21, 0.15);
-  color: #b45309;
+  background: color-mix(in srgb, var(--status-warning) 14%, var(--surface));
+  color: var(--status-warning);
 }
 
 .grade-fail .eval-results__badge {
-  background: rgba(248, 113, 113, 0.15);
-  color: #b91c1c;
+  background: color-mix(in srgb, var(--status-danger) 14%, var(--surface));
+  color: var(--status-danger);
 }
 
 .eval-results {
@@ -317,14 +318,15 @@
 .eval-result-row__score {
   font-weight: 700;
   font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
 }
 
 .eval-result-row__score--pass {
-  color: #047857;
+  color: var(--status-success);
 }
 
 .eval-result-row__score--fail {
-  color: #b91c1c;
+  color: var(--status-danger);
 }
 
 .eval-result-row__evidence {
