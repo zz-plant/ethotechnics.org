@@ -13,10 +13,11 @@
   html {
     scroll-behavior: smooth;
     overflow-x: clip;
-    scrollbar-color: color-mix(in srgb, var(--muted) 45%, var(--border))
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--accent) 35%, var(--border))
       var(--bg);
     accent-color: var(--accent);
-    caret-color: var(--accent);
+    caret-color: var(--mark);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -61,8 +62,8 @@
   }
 
   ::selection {
-    background: color-mix(in srgb, var(--accent) 20%, transparent);
-    color: var(--text);
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+    color: var(--accent-strong);
   }
 
   p {
@@ -190,7 +191,8 @@
     text-decoration: underline;
     text-decoration-color: color-mix(in srgb, var(--link) 45%, transparent);
     text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
+    text-underline-offset: 0.22em;
+    text-decoration-skip-ink: auto;
   }
 
   a:not([class], nav *, footer *, .footer *, svg *):hover,
@@ -377,6 +379,19 @@
     border-collapse: collapse;
     font-size: var(--text-sm);
     text-align: left;
+    font-variant-numeric: tabular-nums;
+  }
+
+  blockquote {
+    margin: var(--space-5) 0;
+    padding: var(--space-3) 0 var(--space-3) var(--space-4);
+    border-left: 1px solid color-mix(in srgb, var(--mark) 75%, var(--border));
+    color: color-mix(in srgb, var(--text) 90%, var(--muted));
+    hanging-punctuation: first last;
+  }
+
+  blockquote > :last-child {
+    margin-bottom: 0;
   }
 
   th,
@@ -422,6 +437,52 @@
     background: var(--surface);
   }
 
+  /* Progressive-enhancement forensic dossier reading hairline (zero JS). */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      @keyframes dossier-scroll-progress {
+        from {
+          transform: scaleX(0);
+        }
+
+        to {
+          transform: scaleX(1);
+        }
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        inset-inline: 0;
+        height: 2px;
+        z-index: calc(var(--z-skip-link) + 1);
+        pointer-events: none;
+        transform-origin: 0 50%;
+        transform: scaleX(0);
+        background: linear-gradient(
+          90deg,
+          var(--accent) 0%,
+          var(--accent) 78%,
+          var(--mark) 100%
+        );
+        animation: dossier-scroll-progress linear both;
+        animation-timeline: scroll(root block);
+      }
+    }
+
+    details[open] > :not(summary) {
+      transition:
+        opacity var(--motion-base) var(--ease-out-editorial),
+        transform var(--motion-base) var(--ease-out-editorial);
+
+      @starting-style {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -435,11 +496,15 @@
 }
 
 @media print {
+  body::before {
+    display: none !important;
+  }
+
   *,
   *::before,
   *::after {
     background: transparent !important;
-    color: #000 !important;
+    color: #1c1917 !important;
     box-shadow: none !important;
     text-shadow: none !important;
   }
@@ -476,7 +541,7 @@
 
   a {
     text-decoration: underline;
-    color: #000 !important;
+    color: #1c1917 !important;
   }
 
   a[href^="http"]:not([href*="ethotechnics.org"]):after {
@@ -492,7 +557,7 @@
 
   pre,
   blockquote {
-    border: 1px solid #ccc;
+    border: 1px solid #d5dbe3;
     page-break-inside: avoid;
   }
 

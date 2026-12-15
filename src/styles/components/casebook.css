@@ -224,8 +224,8 @@
   .case-missing {
     max-width: 68ch;
     padding: var(--space-4) var(--space-5);
-    border-left: 3px solid var(--accent);
-    background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+    border-block: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+    background: color-mix(in srgb, var(--accent) 5%, var(--surface));
     margin: 0;
   }
 

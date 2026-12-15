@@ -276,10 +276,11 @@
     line-height: 1.6;
   }
 
-  /* An emphasised callout is marked by a rule, not by a heavier shadow. */
+  /* An emphasised callout is marked by a hairline ledger frame and proof-tint ground, not a side-tab or heavy shadow. */
   .callout--emphasis {
-    border-color: color-mix(in srgb, var(--accent) 30%, var(--border));
-    border-left: 3px solid var(--accent);
+    border-color: color-mix(in srgb, var(--accent) 28%, var(--border));
+    border-top-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 4%, var(--surface));
   }
 
   .callout__metrics {

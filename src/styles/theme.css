@@ -46,6 +46,9 @@
   --status-danger-deep: #7f1d1d;
   --status-danger-wash: #fef2f2;
   --status-danger-border: #fecaca;
+  /* Emergency stop button stays deep crimson in both themes for white text legibility. */
+  --stop-btn-bg: #b91c1c;
+  --stop-btn-pressed-bg: #7f1d1d;
 
   /* Geometry & Radius */
   /* Three radii: small for chips, marks and focus outlines; medium for
@@ -396,7 +399,7 @@
   }
 
   body {
-    font-size: clamp(1.1rem, 0.45vw + 1rem, 1.35rem);
+    font-size: var(--text-lg);
     line-height: 1.8;
   }
 }
@@ -408,7 +411,7 @@
   }
 
   body {
-    font-size: clamp(1.05rem, 0.35vw + 1rem, 1.2rem);
+    font-size: var(--text-lg);
   }
 }
 

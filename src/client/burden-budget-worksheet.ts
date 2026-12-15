@@ -642,12 +642,20 @@ const printPdf = (worksheet: Worksheet) => {
   const printDocument = printWindow.document;
   printDocument.title = "Burden budget worksheet";
 
+  const rootStyle = getComputedStyle(document.documentElement);
+  const serifStack =
+    rootStyle.getPropertyValue("--serif").trim() ||
+    '"Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Charter, Georgia, serif';
+  const monoStack =
+    rootStyle.getPropertyValue("--mono").trim() ||
+    'ui-monospace, "SF Mono", Menlo, Consolas, monospace';
+
   const style = printDocument.createElement("style");
   style.textContent = `
       /* standalone print document: no theme stylesheet, so no tokens */
-      body { font-family: Arial, sans-serif; margin: 32px; font-size: 12px; }
-      h1 { font-size: 18px; margin-bottom: 12px; }
-      pre { white-space: pre-wrap; }
+      body { font-family: ${serifStack}; margin: 32px; font-size: 12px; color: #1c1917; line-height: 1.55; }
+      h1 { font-size: 18px; margin-bottom: 12px; letter-spacing: -0.015em; border-bottom: 1px solid #1e3a5f; padding-bottom: 6px; }
+      pre { font-family: ${monoStack}; white-space: pre-wrap; font-variant-numeric: tabular-nums; }
     `;
   printDocument.head.appendChild(style);
 
