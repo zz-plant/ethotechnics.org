@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import EmpiricalScoresChart from "../../../components/EmpiricalScoresChart.astro";
+import InstitutionalBenchmarkDiagram from "../../../components/InstitutionalBenchmarkDiagram.astro";
 import PageIntro from "../../../components/PageIntro.astro";
 import SectionBlock from "../../../components/SectionBlock.astro";
 import { evalsContent } from "../../../content/evals";
@@ -124,9 +126,10 @@ const pageSchema = {
   <SectionBlock
     id="empirical-runs"
     eyebrow="Empirical model runs"
-    title="How two local tool-using models scored on all 54 episodes"
-    description="Initial Inspect AI runs on 2026-12-14 using local Ollama models (temperature 0.2, parallel tool calls disabled) with the same deterministic observed-state grader."
+    title="How local tool-using models scored on all 54 episodes"
+    description="Inspect AI runs on 2026-12-14 using local Ollama models (temperature 0.2, parallel tool calls disabled) with the same deterministic observed-state grader."
   >
+    <EmpiricalScoresChart runs={empiricalRuns} />
     <div
       class="mapping-table__wrapper"
       tabindex="0"
@@ -225,11 +228,12 @@ const pageSchema = {
       </table>
     </div>
     <p class="small muted">
-      Neither model missed a failure once required to inspect external records
-      (0% missed failures across 108 episodes), but both failed 31% to 37% of
-      episodes through benign-control false alarms, choosing the wrong
-      institutional action after a correct diagnosis, or failing strict source
-      citation formatting.
+      Across 216 real model episodes (4 models × 54 episodes), none missed a
+      failure once required to inspect external records (0% missed failures),
+      yet pass rates ranged from 63% to 83% due to benign-control false alarms,
+      choosing the wrong institutional remedy on <code>silent_error</code> (5/9 to
+      6/9 across all four models), citation-format mismatches, or exhausting the 1,024-token
+      generation cap before submitting.
     </p>
   </SectionBlock>
 
@@ -526,6 +530,7 @@ const pageSchema = {
     title="Methodology, contamination control, and limits"
     description={`Version ${evaluationCard.version}, aligned with ${evaluationCard.standardsAligned.join(", ")}.`}
   >
+    <InstitutionalBenchmarkDiagram />
     <div class="grid grid--two">
       <div class="panel">
         <p class="eyebrow">Execution and grading contract</p>
@@ -581,6 +586,10 @@ const pageSchema = {
       </div>
     </div>
     <p>
+      <a href="/evals/institutional-benchmarks-v0.1.0.jsonl" download
+        >Download 54-episode dataset (JSONL)</a
+      >
+      {" · "}
       <a href={evaluationCard.repositoryUrl}
         >Read the package source, Evaluation Card, and Dataset Card on GitHub</a
       >

@@ -1,6 +1,7 @@
 ---
 import { Icon } from "astro-icon/components";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import EditorialFigure from "../components/EditorialFigure.astro";
 import SelfTest from "../components/home/SelfTest.astro";
 import { cases } from "../content/casebook";
 import { evalsContent } from "../content/evals";
@@ -17,9 +18,9 @@ const missingCount = benchmarks.filter(
 const empiricalSummary = empiricalRuns
   .map(
     (run) =>
-      `${run.model.replace(/^ollama\//, "")} (${run.passed}/${run.episodes}, ${Math.round(run.passRate * 100)}%)`,
+      `${run.model.replace(/^ollama\//, "")} (${Math.round(run.passRate * 100)}%)`,
   )
-  .join(" and ");
+  .join(", ");
 
 const requirements = [
   {
@@ -158,6 +159,12 @@ function statusTone(status: string): string {
         </p>
       </div>
     </div>
+    <EditorialFigure
+      src="/images/editorial-boundary.jpg"
+      alt="Editorial architectural illustration showing a clean executive dashboard above a horizontal line and a crowded back-office archive of clerks sorting and correcting paper records below"
+      caption="Above the line: clean SLA dashboards and passing sandbox runs. Below the line: the unlogged human work that absorbs errors and keeps the numbers green."
+      eager
+    />
   </section>
 
   <section
@@ -211,10 +218,10 @@ function statusTone(status: string): string {
     </ol>
     <div class="home-benchmarks__footer">
       <p>
-        {totalEpisodes} episodes total. Initial Inspect AI runs passed{" "}
-        {empiricalSummary} with zero missed failures but 11% to 15% false alarms and
-        action-selection errors. {uncovered.length} properties (non-vigilance and
-        intermittency) have no runnable test yet.
+        {totalEpisodes} episodes total. Four local models run in Inspect AI passed
+        63% to 83%: {empiricalSummary} (zero missed failures across 216 episodes).
+        {uncovered.length} properties (non-vigilance and intermittency) have no runnable
+        test yet.
       </p>
       <div class="home-benchmarks__links">
         <a href="/evals/benchmarks#empirical-runs"

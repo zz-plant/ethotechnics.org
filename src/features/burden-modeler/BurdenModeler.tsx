@@ -66,9 +66,48 @@ const buildSnapshot = (
   results,
 });
 
+const buildMarkdownMemo = (
+  scenario: string,
+  results: ReturnType<typeof calculateBurdenModel>,
+) => {
+  const date = new Date().toISOString().slice(0, 10);
+  const name = scenario.trim() || "Scenario";
+  const categoryLines = results.categoryScores
+    .map(
+      (cat) => `- **${cat.label}:** ${cat.value}% (${deltaLabel(cat.delta)})`,
+    )
+    .join("\n");
+  const hotspotLines = results.hotspots
+    .map((hotspot, index) => {
+      const mitigations = hotspot.mitigations
+        .map((item) => `  - ${item}`)
+        .join("\n");
+      return `${index + 1}. **${hotspot.label}** — rating ${hotspot.rating}/${MAX_DRIVER_SCORE} (${descriptorForRating(hotspot.rating)} load; -${hotspot.reliefEstimate} index pts if eliminated)\n${mitigations}`;
+    })
+    .join("\n");
+
+  return [
+    `# Workload burden readout: ${name}`,
+    "",
+    `- **Date:** ${date}`,
+    `- **Burden index:** ${results.burdenIndex}/100 (${burdenLevelCopy[results.burdenLevel].label})`,
+    `- **Assessment:** ${burdenLevelCopy[results.burdenLevel].description}`,
+    "",
+    "## Category breakdown",
+    categoryLines,
+    "",
+    "## Top hotspots and mitigations",
+    hotspotLines,
+    "",
+    "---",
+    "Generated locally with Ethotechnics Workload Modeler (https://ethotechnics.org/diagnostics/burden-modeler). Scores reflect team ratings, not an external audit.",
+  ].join("\n");
+};
+
 export function BurdenModeler() {
   const [scenario, setScenario] = useState("Baseline");
   const [ratings, setRatings] = useState<BurdenRatings>(buildDefaultRatings());
+  const [copiedMemo, setCopiedMemo] = useState(false);
 
   const results = useMemo(() => calculateBurdenModel(ratings), [ratings]);
   const averageRating = useMemo(() => {
@@ -116,6 +155,30 @@ export function BurdenModeler() {
     const anchor = document.createElement("a");
     anchor.href = url;
     anchor.download = `burden-snapshot-${fileSafeScenario}-${timestamp}.json`;
+    anchor.click();
+    URL.revokeObjectURL(url);
+  };
+  const copyMarkdownMemo = async () => {
+    const memo = buildMarkdownMemo(scenario, results);
+    try {
+      await navigator.clipboard.writeText(memo);
+      setCopiedMemo(true);
+      setTimeout(() => setCopiedMemo(false), 2500);
+    } catch {
+      downloadMarkdownMemo();
+    }
+  };
+  const downloadMarkdownMemo = () => {
+    const memo = buildMarkdownMemo(scenario, results);
+    const fileSafeScenario = (scenario || "scenario")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-");
+    const timestamp = new Date().toISOString().slice(0, 10);
+    const blob = new Blob([memo], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = `burden-memo-${fileSafeScenario}-${timestamp}.md`;
     anchor.click();
     URL.revokeObjectURL(url);
   };
@@ -331,14 +394,34 @@ export function BurdenModeler() {
               ))}
             </div>
 
-            <button
-              type="button"
-              className="button ghost button--compact"
-              onClick={exportSnapshot}
-            >
-              <ActionIcon action="download" />
-              Export JSON
-            </button>
+            <div className="actions">
+              <button
+                type="button"
+                className="button ghost button--compact"
+                onClick={() => {
+                  void copyMarkdownMemo();
+                }}
+              >
+                <ActionIcon action="copy" />
+                {copiedMemo ? "Copied memo" : "Copy Markdown memo"}
+              </button>
+              <button
+                type="button"
+                className="button ghost button--compact"
+                onClick={downloadMarkdownMemo}
+              >
+                <ActionIcon action="download" />
+                Download .md
+              </button>
+              <button
+                type="button"
+                className="button ghost button--compact"
+                onClick={exportSnapshot}
+              >
+                <ActionIcon action="download" />
+                Export JSON
+              </button>
+            </div>
           </div>
 
           <div className="result-card">

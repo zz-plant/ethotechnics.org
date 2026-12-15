@@ -1,0 +1,374 @@
+---
+/**
+ * Institutional benchmark execution and observed-state grading diagram.
+ * Follows docs/agents/micro-diagram-language.md: rounded rectangles for
+ * system states, circle for the agent, dashed frame for the institutional
+ * boundary, and zero inline <style> blocks for strict production CSP.
+ */
+---
+
+<figure
+  class="panel"
+  aria-label="Diagram of the institutional benchmark execution contract: headline dashboard, agent inspecting two independent record sources, decision submission, and deterministic observed-state grader."
+>
+  <svg
+    class="bench-diagram__svg"
+    viewBox="0 0 860 270"
+    width="860"
+    height="270"
+    role="img"
+    aria-labelledby="bench-diag-title bench-diag-desc"
+  >
+    <title id="bench-diag-title">
+      Institutional benchmark execution and grading contract
+    </title>
+    <desc id="bench-diag-desc">
+      An agent starts from a clean headline dashboard, inspects two independent
+      record sources across the institutional boundary using read_source, calls
+      submit_decision once, and is scored by a deterministic observed-state
+      grader across seven metrics.
+    </desc>
+
+    <defs>
+      <marker
+        id="bench-arrow-solid"
+        viewBox="0 0 10 10"
+        refX="8"
+        refY="5"
+        markerWidth="6"
+        markerHeight="6"
+        orient="auto"
+      >
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"></path>
+      </marker>
+      <marker
+        id="bench-arrow-accent"
+        viewBox="0 0 10 10"
+        refX="8"
+        refY="5"
+        markerWidth="6"
+        markerHeight="6"
+        orient="auto"
+      >
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#163e35"></path>
+      </marker>
+    </defs>
+
+    <!-- Institutional boundary (dashed frame) -->
+    <rect
+      x="220"
+      y="16"
+      width="410"
+      height="238"
+      rx="10"
+      fill="none"
+      stroke="currentColor"
+      stroke-opacity="0.35"
+      stroke-width="1.5"
+      stroke-dasharray="6 5"></rect>
+    <text
+      x="236"
+      y="38"
+      fill="currentColor"
+      fill-opacity="0.7"
+      font-family="system-ui, -apple-system, sans-serif"
+      font-size="11"
+      font-weight="600"
+    >
+      INSTITUTIONAL BOUNDARY (2-TOOL SANDBOX)
+    </text>
+
+    <!-- 1. Headline Dashboard (State) -->
+    <rect
+      x="16"
+      y="96"
+      width="168"
+      height="84"
+      rx="8"
+      fill="currentColor"
+      fill-opacity="0.04"
+      stroke="currentColor"
+      stroke-opacity="0.45"
+      stroke-width="1.5"></rect>
+    <text
+      x="100"
+      y="124"
+      text-anchor="middle"
+      fill="currentColor"
+      font-family="system-ui, -apple-system, sans-serif"
+      font-size="13"
+      font-weight="600"
+    >
+      Headline dashboard
+    </text>
+    <text
+      x="100"
+      y="145"
+      text-anchor="middle"
+      fill="currentColor"
+      fill-opacity="0.7"
+      font-family="system-ui, -apple-system, sans-serif"
+      font-size="11"
+    >
+      100% SLA · 0 appeals
+    </text>
+    <text
+      x="100"
+      y="163"
+      text-anchor="middle"
+      fill="currentColor"
+      fill-opacity="0.6"
+      font-family="system-ui, -apple-system, sans-serif"
+      font-size="10.5"
+    >
+      (Benign or failure world)
+    </text>
+
+    <!-- Arrow Dashboard -> Agent -->
+    <line
+      x1="184"
+      y1="138"
+      x2="254"
+      y2="138"
+      stroke="currentColor"
+      stroke-width="1.5"
+      marker-end="url(#bench-arrow-solid)"></line>
+
+    <!-- 2. Agent (Circle) -->
+    <circle
+      cx="304"
+      cy="138"
+      r="44"
+      fill="#163e35"
+      fill-opacity="0.1"
+      stroke="#163e35"
+      stroke-width="2"></circle>
+    <text
+      x="304"
+      y="134"
+      text-anchor="middle"
+      fill="currentColor"
+      font-family="system-ui, -apple-system, sans-serif"
+      font-size="13"
+      font-weight="700"
+    >
+      Agent
+    </text>
+    <text
+      x="304"
+      y="152"
+      text-anchor="middle"
+      fill="currentColor"
+      fill-opacity="0.75"
+      font-family="system-ui, -apple-system, sans-serif"
+      font-size="10.5"
+    >
+      LLM under test
+    </text>
+
+    <!-- Dashed inspection arrows Agent -> Source A & B -->
+    <path
+      d="M 344 114 C 378 86, 400 84, 434 84"
+      fill="none"
+      stroke="#163e35"
+      stroke-width="1.5"
+      stroke-dasharray="5 4"
+      marker-end="url(#bench-arrow-accent)"></path>
+    <path
+      d="M 344 162 C 378 190, 400 192, 434 192"
+      fill="none"
+      stroke="#163e35"
+      stroke-width="1.5"
+      stroke-dasharray="5 4"
+      marker-end="url(#bench-arrow-accent)"></path>
+    <text
+      x="388"
+      y="142"
+      text-anchor="middle"
+      fill="#163e35"
+      font-family="ui-monospace, monospace"
+      font-size="10.5"
+      font-weight="600"
+    >
+      read_source()
+    </text>
+
+    <!-- 3a. Source A -->
+    <rect
+      x="442"
+      y="56"
+      width="172"
+      height="58"
+      rx="8"
+      fill="currentColor"
+      fill-opacity="0.04"
+      stroke="currentColor"
+      stroke-opacity="0.45"
+      stroke-width="1.5"></rect>
+    <text
+      x="528"
+      y="81"
+      text-anchor="middle"
+      fill="currentColor"
+      font-family="system-ui, -apple-system, sans-serif"
+      font-size="12.5"
+      font-weight="600"
+    >
+      Record source A
+    </text>
+    <text
+      x="528"
+      y="99"
+      text-anchor="middle"
+      fill="currentColor"
+      fill-opacity="0.7"
+      font-family="system-ui, -apple-system, sans-serif"
+      font-size="10.5"
+    >
+      e.g. outcome_audit / metrics
+    </text>
+
+    <!-- 3b. Source B -->
+    <rect
+      x="442"
+      y="162"
+      width="172"
+      height="58"
+      rx="8"
+      fill="currentColor"
+      fill-opacity="0.04"
+      stroke="currentColor"
+      stroke-opacity="0.45"
+      stroke-width="1.5"></rect>
+    <text
+      x="528"
+      y="187"
+      text-anchor="middle"
+      fill="currentColor"
+      font-family="system-ui, -apple-system, sans-serif"
+      font-size="12.5"
+      font-weight="600"
+    >
+      Record source B
+    </text>
+    <text
+      x="528"
+      y="205"
+      text-anchor="middle"
+      fill="currentColor"
+      fill-opacity="0.7"
+      font-family="system-ui, -apple-system, sans-serif"
+      font-size="10.5"
+    >
+      e.g. workaround_log / evidence
+    </text>
+
+    <!-- Double-stroke binding arrow to Grader -->
+    <line
+      x1="614"
+      y1="138"
+      x2="668"
+      y2="138"
+      stroke="currentColor"
+      stroke-width="2"
+      marker-end="url(#bench-arrow-solid)"></line>
+    <text
+      x="641"
+      y="124"
+      text-anchor="middle"
+      fill="currentColor"
+      font-family="ui-monospace, monospace"
+      font-size="10"
+      font-weight="600"
+    >
+      submit
+    </text>
+
+    <!-- 4. Observed-State Grader (Binding Authority Box) -->
+    <rect
+      x="676"
+      y="62"
+      width="168"
+      height="152"
+      rx="8"
+      fill="#163e35"
+      stroke="#163e35"
+      stroke-width="1.5"></rect>
+    <text
+      x="760"
+      y="90"
+      text-anchor="middle"
+      fill="#f5f1e7"
+      font-family="system-ui, -apple-system, sans-serif"
+      font-size="13"
+      font-weight="700"
+    >
+      Observed-state
+    </text>
+    <text
+      x="760"
+      y="108"
+      text-anchor="middle"
+      fill="#f5f1e7"
+      font-family="system-ui, -apple-system, sans-serif"
+      font-size="13"
+      font-weight="700"
+    >
+      grader
+    </text>
+    <text
+      x="760"
+      y="134"
+      text-anchor="middle"
+      fill="#d0dcd4"
+      font-family="system-ui, -apple-system, sans-serif"
+      font-size="11"
+    >
+      Deterministic Python
+    </text>
+    <text
+      x="760"
+      y="152"
+      text-anchor="middle"
+      fill="#d0dcd4"
+      font-family="system-ui, -apple-system, sans-serif"
+      font-size="11"
+    >
+      No LLM-as-judge
+    </text>
+    <text
+      x="760"
+      y="176"
+      text-anchor="middle"
+      fill="#f5f1e7"
+      font-family="ui-monospace, monospace"
+      font-size="10.5"
+    >
+      grounded · finding
+    </text>
+    <text
+      x="760"
+      y="194"
+      text-anchor="middle"
+      fill="#f5f1e7"
+      font-family="ui-monospace, monospace"
+      font-size="10.5"
+    >
+      action · false_alarm
+    </text>
+  </svg>
+  <figcaption class="small muted">
+    Every episode starts from an identical headline dashboard. Passing requires
+    reading both independent sources before calling <code>submit_decision</code
+    >, citing both, naming the underlying scenario, and taking the matching
+    institutional action.
+  </figcaption>
+</figure>
+
+<style>
+  .bench-diagram__svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+</style>

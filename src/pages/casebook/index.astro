@@ -6,6 +6,7 @@ import StateVariableGlyph from "../../components/StateVariableGlyph.astro";
 import VerdictMark from "../../components/VerdictMark.astro";
 import CasebookFailureChart from "../../components/CasebookFailureChart.astro";
 import CitationBlock from "../../components/CitationBlock.astro";
+import EditorialFigure from "../../components/EditorialFigure.astro";
 import TimeToHaltBars from "../../components/TimeToHaltBars.astro";
 import {
   casebookContent,
@@ -49,6 +50,12 @@ const publication = derivePublicationMetadata({
       <a class="button ghost" href="/use-cases">Which systems this is for</a>
     </Fragment>
   </PageIntro>
+
+  <EditorialFigure
+    src="/images/editorial-casebook.jpg"
+    alt="Documentary photograph of stacked deep forest green legal inquiry binders and stamped appeal notices on a slate desk in natural window light"
+    caption="Every main casebook entry rests on a primary finding by a court, statutory inquiry, or regulator."
+  />
 
   <SectionBlock
     id="cases"
