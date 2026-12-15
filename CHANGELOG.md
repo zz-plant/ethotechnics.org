@@ -12,6 +12,15 @@ standard versions, and cited revisions relate.
 
 ## [Unreleased]
 
+### Changed
+
+- **Seven theory essays name the work they build on:** insulation (Hirschman; Tucker and Edmondson),
+  the antihuman metric (Rasmussen's drift), democratic and coercive governability (Adler and Borys's
+  enabling and coercive bureaucracy), endogenous authorization (selective labels; performative
+  prediction), what does not convert (Saltzer and Schroeder's least privilege), friction as accidental
+  governance (Ohm and Frankle's desirable inefficiency), and the model of a person (Korzybski; Citron;
+  Kaminski and Urban). Each credit says in a sentence what the essay adds.
+
 ### Removed
 
 - **Repository MCP server and agent skills:** `bun run mcp`, `.agent/skills/`, and
