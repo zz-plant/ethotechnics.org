@@ -7,17 +7,36 @@ interface Props {
 }
 
 const { src, alt, caption, eager = false } = Astro.props;
+
+// Editorial illustrations ship as 768px and 1344px WebP files beside the
+// JPEG fallback, so phones download a small fraction of the original bytes.
+const webpBase = src.startsWith("/images/editorial-")
+  ? src.replace(/\.(jpe?g|png)$/, "")
+  : null;
+const sizes = "(max-width: 68ch) 100vw, 68ch";
 ---
 
 <figure class="editorial-figure">
-  <img
-    src={src}
-    alt={alt}
-    loading={eager ? "eager" : "lazy"}
-    decoding="async"
-    width="1280"
-    height="720"
-  />
+  <picture>
+    {
+      webpBase && (
+        <source
+          type="image/webp"
+          srcset={`${webpBase}-768.webp 768w, ${webpBase}-1344.webp 1344w`}
+          sizes={sizes}
+        />
+      )
+    }
+    <img
+      src={src}
+      alt={alt}
+      loading={eager ? "eager" : "lazy"}
+      fetchpriority={eager ? "high" : undefined}
+      decoding={eager ? undefined : "async"}
+      width="1280"
+      height="720"
+    />
+  </picture>
   {caption && <figcaption class="small muted">{caption}</figcaption>}
 </figure>
 
@@ -26,6 +45,10 @@ const { src, alt, caption, eager = false } = Astro.props;
     margin: var(--space-5) 0;
     display: grid;
     gap: var(--space-2);
+  }
+
+  .editorial-figure picture {
+    display: block;
   }
 
   .editorial-figure img {
