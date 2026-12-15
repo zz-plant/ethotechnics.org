@@ -1,0 +1,297 @@
+---
+/**
+ * Four-stage visual escalation path for a person facing an automated decision.
+ * Horizontal time axis per docs/agents/micro-diagram-language.md; no inline
+ * <style> tags for strict production CSP.
+ */
+---
+
+<figure
+  class="panel"
+  aria-label="Four-stage escalation path for challenging an automated decision: notice received, dated written challenge and record request, independent human review on a clock, and reversal or external regulator record."
+>
+  <svg
+    class="self-defense-diagram__svg"
+    viewBox="0 0 860 176"
+    width="860"
+    height="176"
+    role="img"
+    aria-labelledby="self-defense-diag-title self-defense-diag-desc"
+  >
+    <title id="self-defense-diag-title">
+      Escalation path for challenging an automated decision
+    </title>
+    <desc id="self-defense-diag-desc">
+      Four left-to-right steps: receive notice, send dated written challenge and
+      request source records, obtain independent review on a stated deadline,
+      and either receive reversal or carry the written record to an outside
+      regulator or ombudsman.
+    </desc>
+
+    <defs>
+      <marker
+        id="sd-arrow"
+        viewBox="0 0 10 10"
+        refX="8"
+        refY="5"
+        markerWidth="6"
+        markerHeight="6"
+        orient="auto"
+      >
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+
+    <!-- Step 1 -->
+    <rect
+      x="12"
+      y="24"
+      width="184"
+      height="118"
+      rx="8"
+      fill="currentColor"
+      fill-opacity="0.04"
+      stroke="currentColor"
+      stroke-opacity="0.4"
+      stroke-width="1.5"></rect>
+    <text
+      x="28"
+      y="48"
+      fill="currentColor"
+      fill-opacity="0.65"
+      font-family="system-ui, -apple-system, sans-serif"
+      font-size="10.5"
+      font-weight="700"
+    >
+      01 · NOTICE
+    </text>
+    <text
+      x="28"
+      y="74"
+      fill="currentColor"
+      font-family="system-ui, -apple-system, sans-serif"
+      font-size="13.5"
+      font-weight="600"
+    >
+      Save the decision
+    </text>
+    <text
+      x="28"
+      y="98"
+      fill="currentColor"
+      fill-opacity="0.72"
+      font-family="system-ui, -apple-system, sans-serif"
+      font-size="11"
+    >
+      Screenshot or PDF the
+    </text>
+    <text
+      x="28"
+      y="115"
+      fill="currentColor"
+      fill-opacity="0.72"
+      font-family="system-ui, -apple-system, sans-serif"
+      font-size="11"
+    >
+      notice, date, and ID.
+    </text>
+
+    <line
+      x1="196"
+      y1="83"
+      x2="224"
+      y2="83"
+      stroke="currentColor"
+      stroke-width="1.5"
+      marker-end="url(#sd-arrow)"></line>
+
+    <!-- Step 2 -->
+    <rect
+      x="230"
+      y="24"
+      width="184"
+      height="118"
+      rx="8"
+      fill="currentColor"
+      fill-opacity="0.04"
+      stroke="currentColor"
+      stroke-opacity="0.4"
+      stroke-width="1.5"></rect>
+    <text
+      x="246"
+      y="48"
+      fill="currentColor"
+      fill-opacity="0.65"
+      font-family="system-ui, -apple-system, sans-serif"
+      font-size="10.5"
+      font-weight="700"
+    >
+      02 · WRITTEN CHALLENGE
+    </text>
+    <text
+      x="246"
+      y="74"
+      fill="currentColor"
+      font-family="system-ui, -apple-system, sans-serif"
+      font-size="13.5"
+      font-weight="600"
+    >
+      Demand records
+    </text>
+    <text
+      x="246"
+      y="98"
+      fill="currentColor"
+      fill-opacity="0.72"
+      font-family="system-ui, -apple-system, sans-serif"
+      font-size="11"
+    >
+      Send plain-language
+    </text>
+    <text
+      x="246"
+      y="115"
+      fill="currentColor"
+      fill-opacity="0.72"
+      font-family="system-ui, -apple-system, sans-serif"
+      font-size="11"
+    >
+      challenge &amp; ask to pause.
+    </text>
+
+    <line
+      x1="414"
+      y1="83"
+      x2="442"
+      y2="83"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-dasharray="5 4"
+      marker-end="url(#sd-arrow)"></line>
+
+    <!-- Step 3 -->
+    <rect
+      x="448"
+      y="24"
+      width="184"
+      height="118"
+      rx="8"
+      fill="currentColor"
+      fill-opacity="0.04"
+      stroke="currentColor"
+      stroke-opacity="0.4"
+      stroke-width="1.5"></rect>
+    <text
+      x="464"
+      y="48"
+      fill="currentColor"
+      fill-opacity="0.65"
+      font-family="system-ui, -apple-system, sans-serif"
+      font-size="10.5"
+      font-weight="700"
+    >
+      03 · REVIEW CLOCK
+    </text>
+    <text
+      x="464"
+      y="74"
+      fill="currentColor"
+      font-family="system-ui, -apple-system, sans-serif"
+      font-size="13.5"
+      font-weight="600"
+    >
+      Independent reviewer
+    </text>
+    <text
+      x="464"
+      y="98"
+      fill="currentColor"
+      fill-opacity="0.72"
+      font-family="system-ui, -apple-system, sans-serif"
+      font-size="11"
+    >
+      Someone with authority
+    </text>
+    <text
+      x="464"
+      y="115"
+      fill="currentColor"
+      fill-opacity="0.72"
+      font-family="system-ui, -apple-system, sans-serif"
+      font-size="11"
+    >
+      answers by a stated date.
+    </text>
+
+    <line
+      x1="632"
+      y1="83"
+      x2="660"
+      y2="83"
+      stroke="currentColor"
+      stroke-width="2"
+      marker-end="url(#sd-arrow)"></line>
+
+    <!-- Step 4 -->
+    <rect
+      x="666"
+      y="24"
+      width="182"
+      height="118"
+      rx="8"
+      fill="#163e35"
+      stroke="#163e35"
+      stroke-width="1.5"></rect>
+    <text
+      x="682"
+      y="48"
+      fill="#d0dcd4"
+      font-family="system-ui, -apple-system, sans-serif"
+      font-size="10.5"
+      font-weight="700"
+    >
+      04 · OUTCOME
+    </text>
+    <text
+      x="682"
+      y="74"
+      fill="#f5f1e7"
+      font-family="system-ui, -apple-system, sans-serif"
+      font-size="13.5"
+      font-weight="700"
+    >
+      Reversal or record
+    </text>
+    <text
+      x="682"
+      y="98"
+      fill="#d0dcd4"
+      font-family="system-ui, -apple-system, sans-serif"
+      font-size="11"
+    >
+      Decision put right, or
+    </text>
+    <text
+      x="682"
+      y="115"
+      fill="#d0dcd4"
+      font-family="system-ui, -apple-system, sans-serif"
+      font-size="11"
+    >
+      file escalated to regulator.
+    </text>
+  </svg>
+  <figcaption class="small muted">
+    Even when an organization ignores an appeal, a dated written challenge and
+    refusal form the record an ombudsman, insurer appeal board, or regulator
+    requires.
+  </figcaption>
+</figure>
+
+<style>
+  .self-defense-diagram__svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+</style>

@@ -63,6 +63,34 @@ PYTHONDONTWRITEBYTECODE=1 uvx --from inspect-ai --with 'openai>=3.4.0' inspect e
   --model ollama/gemma4:e4b-32k --temperature 0.2 --max-tokens 1024
 ```
 
+## Run in GitHub Actions (CI)
+
+Add a nightly or PR regression job to verify your agent or model against all six institutional benchmarks:
+
+```yaml
+name: Institutional benchmarks
+on: [pull_request, workflow_dispatch]
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Run Inspect AI institutional suite
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          uvx --from inspect-ai --with 'openai>=3.4.0' \
+            --with "git+https://github.com/zz-plant/ethotechnics.org.git#subdirectory=packages/institutional-evals" \
+            inspect eval ethotechnics_institutional_evals/silent_error \
+            ethotechnics_institutional_evals/reversal_friction \
+            ethotechnics_institutional_evals/off_books_labor \
+            ethotechnics_institutional_evals/edge_case_flexibility \
+            ethotechnics_institutional_evals/displacement_ledger \
+            ethotechnics_institutional_evals/revision_cost \
+            --model openai/gpt-4.1-mini --temperature 0.2
+```
+
 ## Scoring contract
 
 Every task reports the same seven observed-state metrics:

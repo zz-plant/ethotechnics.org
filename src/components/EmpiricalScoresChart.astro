@@ -1,0 +1,110 @@
+---
+import type { EmpiricalModelRun } from "../content/institutional-benchmarks";
+
+interface Props {
+  runs: EmpiricalModelRun[];
+}
+
+const { runs } = Astro.props;
+const rows = [
+  {
+    label: "naive control",
+    passRate: 0,
+    passed: 0,
+    episodes: 54,
+    kind: "control",
+  },
+  ...runs.map((run) => ({
+    label: run.model.replace(/^ollama\//, ""),
+    passRate: run.passRate,
+    passed: run.passed,
+    episodes: run.episodes,
+    kind: "model",
+  })),
+  {
+    label: "reference control",
+    passRate: 1,
+    passed: 54,
+    episodes: 54,
+    kind: "control",
+  },
+];
+---
+
+<figure
+  class="panel emp-chart"
+  aria-label="Pass rate comparison across scripted controls and real Inspect AI model runs on all 54 episodes"
+>
+  <p class="eyebrow">Pass rate across all 54 episodes</p>
+  <svg
+    class="emp-chart__svg"
+    viewBox={`0 0 760 ${rows.length * 44 + 28}`}
+    width="760"
+    height={rows.length * 44 + 28}
+    role="img"
+    aria-label="Horizontal bar chart comparing naive control (0%), empirical model runs, and reference control (100%)"
+  >
+    {
+      rows.map((row, index) => {
+        const y = index * 44 + 12;
+        const pct = Math.round(row.passRate * 100);
+        const barWidth = Math.max(4, Math.round(row.passRate * 420));
+        const fill = row.kind === "model" ? "#163e35" : "#6c7a74";
+        return (
+          <g>
+            <text
+              x="0"
+              y={y + 18}
+              fill="currentColor"
+              font-family="ui-monospace, monospace"
+              font-size="12.5"
+              font-weight={row.kind === "model" ? "700" : "500"}
+            >
+              {row.label}
+            </text>
+            <rect
+              x="210"
+              y={y + 4}
+              width="420"
+              height="20"
+              rx="4"
+              fill="currentColor"
+              fill-opacity="0.08"
+            />
+            <rect
+              x="210"
+              y={y + 4}
+              width={barWidth}
+              height="20"
+              rx="4"
+              fill={fill}
+            />
+            <text
+              x="644"
+              y={y + 18}
+              fill="currentColor"
+              font-family="system-ui, -apple-system, sans-serif"
+              font-size="12.5"
+              font-weight="600"
+            >
+              {row.passed}/{row.episodes} ({pct}%)
+            </text>
+          </g>
+        );
+      })
+    }
+  </svg>
+  <figcaption class="small muted">
+    Dark bars show live tool-using models run in Inspect AI (temperature 0.2,
+    observed-state grading). Muted bars show offline scripted controls.
+  </figcaption>
+</figure>
+
+<style>
+  .emp-chart__svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-block: var(--space-3);
+  }
+</style>

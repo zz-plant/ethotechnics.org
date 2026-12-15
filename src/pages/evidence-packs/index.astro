@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ActionIcon from "../../components/ActionIcon.astro";
 import PageIntro from "../../components/PageIntro.astro";
 import SectionBlock from "../../components/SectionBlock.astro";
 import CardGrid from "../../components/CardGrid.astro";
@@ -12,7 +13,25 @@ const pageTitle = "Evidence packs";
 const pageDescription =
   "What each standard asks you to be able to show, in three tiers from minimum to stress-tested, with the questions an auditor should ask.";
 
-const anchorLinks = [{ href: "#evidence-packs", label: "All evidence packs" }];
+const anchorLinks = [
+  { href: "#rfp-checklist", label: "Vendor RFP checklist" },
+  { href: "#evidence-packs", label: "All evidence packs" },
+];
+
+const rfpChecklistMarkdown = `# Automated Decision System — Vendor RFP & Procurement Checklist
+
+Require written answers with supporting artifacts (not policy commitments) before contract award:
+
+1. **Plain-language reconsideration (STD-02 / EU AI Act Art. 14):** Can an affected person contest a decision in plain language without policy codes or legal counsel, and who holds authority to reverse it? Attach a sample reversal log.
+2. **Response clock and pause on enforcement (STD-01 / STD-02):** What is the binding deadline to answer a challenge, and does enforcement pause while an error is reviewed?
+3. **Silent-error detection (STD-06 / EU AI Act Art. 72):** How does the system detect substantive errors when logs are clean and no affected person appeals? Attach the last outcome-audit sample report.
+4. **Off-books labor accounting (STD-01 / STD-06):** What uncompensated staff, clinician, or advocate hours are required to maintain reported accuracy or SLA numbers? Report performance with workarounds removed.
+5. **Decision reconstruction record (STD-07 / EU AI Act Art. 12):** Does every consequential decision write a tamper-evident record naming the rule version, input sources, and authorization grant? Attach a JSON schema sample.
+6. **Rule revision triggers (STD-07 / STD-08):** When appeals overturn decisions at an elevated rate, what threshold automatically triggers rule review rather than case-by-case settlement?
+7. **Authority expiration and halt drill (STD-08 / NIST AI RMF MANAGE 2.4):** When does the system's operating authorization expire unless renewed on evidence, and how long did the last live halt or rollback drill take?
+8. **Contractual revision rights (STD-08):** Does the vendor contract allow the deploying institution to inspect, narrow, or suspend a faulty rule without litigation or vendor lock-in?
+
+Source: Ethotechnics Evidence Packs (https://ethotechnics.org/evidence-packs)`;
 ---
 
 <BaseLayout
@@ -27,12 +46,31 @@ const anchorLinks = [{ href: "#evidence-packs", label: "All evidence packs" }];
   />
 
   <SectionBlock
+    id="rfp-checklist"
+    eyebrow="Procurement & audit"
+    title="One-page vendor RFP checklist"
+    description="Eight operational questions for procurement, legal counsel, and AI risk reviews—mapped to the three core requirements, EU AI Act Articles 12, 14, and 72, and NIST AI RMF."
+  >
+    <div class="panel">
+      <pre><code id="rfp-checklist-body">{rfpChecklistMarkdown}</code></pre>
+      <button
+        type="button"
+        class="button ghost button--compact"
+        id="copy-rfp-checklist"
+      >
+        <ActionIcon action="copy" />
+        <span>Copy checklist as Markdown</span>
+      </button>
+    </div>
+  </SectionBlock>
+
+  <SectionBlock
     id="evidence-packs"
     eyebrow="All evidence packs"
     title="Evidence packs by standard"
     description="Each pack lists the evidence at three tiers and what auditors ask. Most also list the ways teams fake the evidence."
   >
-    <CardGrid className="grid--two">
+    <CardGrid class="grid--two">
       {
         evidencePacks
           .sort((a, b) => a.data.title.localeCompare(b.data.title))
@@ -54,3 +92,24 @@ const anchorLinks = [{ href: "#evidence-packs", label: "All evidence packs" }];
     </CardGrid>
   </SectionBlock>
 </BaseLayout>
+
+<script>
+  const copyBtn = document.getElementById("copy-rfp-checklist");
+  const bodyEl = document.getElementById("rfp-checklist-body");
+  copyBtn?.addEventListener("click", async () => {
+    if (!bodyEl) return;
+    try {
+      await navigator.clipboard.writeText(bodyEl.textContent ?? "");
+      const label = copyBtn.querySelector("span");
+      if (label) {
+        const prev = label.textContent;
+        label.textContent = "Copied";
+        setTimeout(() => {
+          label.textContent = prev;
+        }, 2000);
+      }
+    } catch {
+      // Clipboard unavailable; leave text selectable.
+    }
+  });
+</script>

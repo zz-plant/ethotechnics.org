@@ -6,6 +6,7 @@ import CardGrid from "../../components/CardGrid.astro";
 import CardItem from "../../components/CardItem.astro";
 import PageIntro from "../../components/PageIntro.astro";
 import SectionBlock from "../../components/SectionBlock.astro";
+import SelfDefensePathDiagram from "../../components/SelfDefensePathDiagram.astro";
 import { useCases } from "../../content/use-cases";
 
 const pageTitle = "Self-defense checks";
@@ -20,9 +21,58 @@ const pageUrl = new URL(permalink, Astro.site ?? Astro.url.origin).toString();
 const rights = useCases.filter((entry) => entry.personCanAsk);
 const anchorLinks = [
   { href: "#your-rights", label: "What you can ask for now" },
+  { href: "#templates", label: "Written challenge templates" },
   { href: "#governable", label: "Can this decision be challenged?" },
   { href: "#appeal-real", label: "Can this appeal change the outcome?" },
   { href: "#power-map", label: "Who holds power here?" },
+];
+
+const challengeTemplates = [
+  {
+    id: "template-prior-auth",
+    title: "Healthcare prior authorization or coverage denial",
+    context: "Use when an insurer or clinical review tool denies or cuts care.",
+    body: `Subject: Written request for reconsideration and clinical decision record — [Claim / Reference #]
+
+I am requesting reconsideration of the denial issued on [Date] for [Service / Treatment].
+
+Please provide in writing by [Date, e.g., 10 business days]:
+1. The specific clinical criteria, policy rule, or automated tool used to reach this decision, including the facts applied to my file.
+2. The name and clinical credentials of the reviewer with authority to overturn this denial (who was not involved in the initial decision).
+3. Confirmation of the deadline for a written appeal decision and how coverage will be restored if the denial is overturned.
+
+Attached is supporting documentation from my treating clinician: [List documents].`,
+  },
+  {
+    id: "template-benefits",
+    title: "Benefits reduction, termination, or automated debt notice",
+    context:
+      "Use when a public agency cuts benefits or assesses an overpayment.",
+    body: `Subject: Written challenge and request for source records — [Case / Notice #]
+
+I am contesting the notice dated [Date] stating [Reduction / Termination / Debt amount].
+
+The notice relies on inaccurate or incomplete facts: [One-sentence plain-language explanation, e.g., "Income from a prior employer was counted twice; recent pay stubs are attached."].
+
+Please provide in writing:
+1. All source records, data matches, and calculation steps used to reach this decision.
+2. Confirmation that enforcement or benefit reduction is paused while this challenge is reviewed.
+3. The name or office handling independent review and the date by which I will receive a written decision.`,
+  },
+  {
+    id: "template-account",
+    title: "Account suspension or automated fraud hold",
+    context:
+      "Use when a bank, platform, or payment processor locks an account.",
+    body: `Subject: Formal dispute of automated account restriction — [Account / Ticket #]
+
+My account was restricted on [Date] without a specific factual explanation.
+
+Please provide in writing:
+1. The specific factual basis and transaction or activity records that triggered the hold.
+2. Access to a human reviewer authorized to lift the restriction if the flag was erroneous.
+3. The date by which this review will be completed and how funds or access will be restored.`,
+  },
 ];
 
 const ask = "/explainers/language-people-can-use";
@@ -200,6 +250,8 @@ const tools = [
     </Fragment>
   </PageIntro>
 
+  <SelfDefensePathDiagram />
+
   <SectionBlock
     id="your-rights"
     eyebrow="Before the checks"
@@ -221,6 +273,35 @@ const tools = [
         ))
       }
     </CardGrid>
+  </SectionBlock>
+
+  <SectionBlock
+    id="templates"
+    eyebrow="Ready to send"
+    title="Copy-paste written challenge templates"
+    description="Use these plain-language drafts when you need a dated written record immediately. Keep a copy of what you send and any reply."
+  >
+    <div class="grid grid--three">
+      {
+        challengeTemplates.map((tpl) => (
+          <div class="panel" id={tpl.id}>
+            <h3>{tpl.title}</h3>
+            <p class="small muted">{tpl.context}</p>
+            <pre>
+              <code data-template-body={tpl.id}>{tpl.body}</code>
+            </pre>
+            <button
+              type="button"
+              class="button ghost button--compact"
+              data-copy-template={tpl.id}
+            >
+              <ActionIcon action="copy" />
+              <span>Copy template</span>
+            </button>
+          </div>
+        ))
+      }
+    </div>
   </SectionBlock>
 
   {
@@ -293,6 +374,33 @@ const tools = [
   printButtons.forEach((button) => {
     button.addEventListener("click", () => {
       window.print();
+    });
+  });
+
+  const copyButtons = document.querySelectorAll<HTMLButtonElement>(
+    "[data-copy-template]",
+  );
+  copyButtons.forEach((button) => {
+    button.addEventListener("click", async () => {
+      const id = button.dataset.copyTemplate;
+      if (!id) return;
+      const body = document.querySelector<HTMLElement>(
+        `[data-template-body="${id}"]`,
+      );
+      if (!body) return;
+      try {
+        await navigator.clipboard.writeText(body.textContent ?? "");
+        const label = button.querySelector("span");
+        if (label) {
+          const prev = label.textContent;
+          label.textContent = "Copied";
+          setTimeout(() => {
+            label.textContent = prev;
+          }, 2000);
+        }
+      } catch {
+        // Clipboard unavailable; leave text selectable inside <pre>.
+      }
     });
   });
 </script>

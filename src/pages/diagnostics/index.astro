@@ -5,6 +5,7 @@ import ActionIcon from "../../components/ActionIcon.astro";
 import CardGrid from "../../components/CardGrid.astro";
 import CardItem from "../../components/CardItem.astro";
 import CitationBlock from "../../components/CitationBlock.astro";
+import EditorialFigure from "../../components/EditorialFigure.astro";
 import PageIntro from "../../components/PageIntro.astro";
 import SearchIds from "../../components/SearchIds.astro";
 import SectionBlock from "../../components/SectionBlock.astro";
@@ -27,6 +28,7 @@ const {
 // The four tool cards sit directly under the intro, so the outline starts
 // with the sections below them.
 const anchorLinks = [
+  { href: "#tool-previews", label: "Tool screenshots" },
   { href: "#scorecards", label: "Burden budget worksheet" },
   { href: "#self-defense-tools", label: "If a system decided about you" },
   { href: "#output-baseline", label: "What every output includes" },
@@ -154,6 +156,53 @@ const selfDefenseTools = [
       <a class="button ghost" href="/use-cases">Which systems this is for</a>
     </Fragment>
   </PageIntro>
+
+  <SectionBlock
+    id="tool-previews"
+    eyebrow="Live browser tools"
+    title="What the interactive diagnostics look like"
+    description="All calculations run locally in your browser with exportable readouts."
+  >
+    <div class="grid grid--three">
+      <div class="panel">
+        <EditorialFigure
+          src="/images/screenshots/burden-modeler.png"
+          alt="Screenshot of the Ethotechnics Workload Modeler showing driver sliders, burden index meter, and hotspot mitigations"
+        />
+        <h3><a href="/diagnostics/burden-modeler">Workload modeler</a></h3>
+        <p class="small muted">
+          Score seven workload drivers and export a one-page Markdown memo or
+          JSON snapshot.
+        </p>
+      </div>
+      <div class="panel">
+        <EditorialFigure
+          src="/images/screenshots/delegation-audit.png"
+          alt="Screenshot of the Ethotechnics Delegation Audit interface"
+        />
+        <h3><a href="/diagnostics/delegation-audit">Delegation audit</a></h3>
+        <p class="small muted">
+          Walk one automated workflow through six validity checks and surface
+          unjustified permissions.
+        </p>
+      </div>
+      <div class="panel">
+        <EditorialFigure
+          src="/images/screenshots/record-conformance.png"
+          alt="Screenshot of the Ethotechnics Record Conformance Checker validating decision log records"
+        />
+        <h3>
+          <a href="/diagnostics/record-conformance"
+            >Record conformance checker</a
+          >
+        </h3>
+        <p class="small muted">
+          Validate exported decision logs against STD-07 JSON schemas and verify
+          hash chains.
+        </p>
+      </div>
+    </div>
+  </SectionBlock>
 
   <section
     id="quick-triage"
