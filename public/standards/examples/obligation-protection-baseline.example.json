@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0.0",
+  "baseline_id": "OPB-BENEFITS-RENEWAL-BEFORE-2025",
+  "version": "2025.1",
+  "effective_date": "2025-01-15",
+  "system_ref": "state-benefits-renewal-v1",
+  "affected_population": {
+    "population_id": "pop-medicaid-snap-renewals",
+    "segment": "Eligible low-income households undergoing annual benefits renewal",
+    "size_estimate": 42000,
+    "vulnerability_factors": [
+      "intermittent_mobile_connectivity",
+      "shift_work_schedules",
+      "limited_english_proficiency"
+    ]
+  },
+  "outcome_entitlement": {
+    "entitlement_id": "ent-continuous-benefits-coverage",
+    "description": "Uninterrupted benefits coverage for households that remain substantively eligible.",
+    "comparability_metric": "eligible_household_retention_rate",
+    "baseline_value": 91.5,
+    "unit": "percent"
+  },
+  "required_actions": [
+    {
+      "action_id": "act-ex-parte-check",
+      "description": "Passive agency wage-database renewal with no beneficiary action required when records match.",
+      "frequency": "annual",
+      "compulsory": false,
+      "voluntary_engagement_basis": "Beneficiaries only act if they choose to update household details early.",
+      "required_competencies": [],
+      "estimated_minutes_per_cycle": 0
+    },
+    {
+      "action_id": "act-prepopulated-mail-return",
+      "description": "Sign and return a postage-paid form only when wage records are incomplete.",
+      "frequency": "annual",
+      "compulsory": true,
+      "required_competencies": ["basic_mail_access"],
+      "estimated_minutes_per_cycle": 15
+    }
+  ],
+  "refusal_consequences": {
+    "entitlement_preserved": true,
+    "penalty_type": "none",
+    "delay_days": 0,
+    "description": "Households that decline the optional web portal remain on automatic ex-parte and mail renewal with no gap in coverage."
+  },
+  "alternatives": [
+    {
+      "channel": "automatic_ex_parte_default",
+      "practical_equivalence": true,
+      "available": true,
+      "friction_delta": "none"
+    },
+    {
+      "channel": "postage_paid_mail_and_phone",
+      "practical_equivalence": true,
+      "available": true,
+      "friction_delta": "none"
+    }
+  ],
+  "accountable_party": {
+    "name": "State Human Services Eligibility Division",
+    "role": "Director of Eligibility Operations",
+    "authority_scope": "Renewal channel rules, auto-termination thresholds, and staffing of non-digital channels.",
+    "contact": "eligibility-ops@example.gov"
+  },
+  "maintenance": {
+    "ongoing_duties": [
+      "Reconcile wage and tax feeds before issuing beneficiary requests",
+      "Staff phone and mail renewal desks"
+    ],
+    "primary_bearer": "institution",
+    "external_bearers": [],
+    "external_minutes_per_cycle": 15
+  },
+  "remedy_and_correction": {
+    "remedy_available": true,
+    "plain_language_contestable": true,
+    "reversal_sla_days": 5,
+    "independent_review": true,
+    "corrective_capacity_intact": true,
+    "corrective_capacity_ref": "DEP-BENEFITS-OPS-2025"
+  },
+  "service_performance": [
+    {
+      "name": "median_processing_days",
+      "value": 14,
+      "unit": "days",
+      "better_direction": "lower"
+    },
+    {
+      "name": "agency_cost_per_renewal_usd",
+      "value": 18.5,
+      "unit": "usd",
+      "better_direction": "lower"
+    }
+  ],
+  "evidence_provenance": {
+    "synthetic": true,
+    "comparable_population_verified": true,
+    "comparable_outcome_verified": true,
+    "sources": [
+      {
+        "kind": "synthetic_fixture",
+        "ref": "ethotechnics:fixtures/civilizational-regression/benefits-renewal-v1",
+        "collected_at": "2026-12-16"
+      }
+    ],
+    "limitations": "Synthetic protocol fixture illustrating the baseline schema; not empirical evidence of any specific state agency."
+  }
+}

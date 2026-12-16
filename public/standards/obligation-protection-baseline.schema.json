@@ -1,0 +1,540 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ethotechnics.org/standards/obligation-protection-baseline.schema.json",
+  "title": "Obligation and Protection Baseline",
+  "description": "A versioned snapshot of the practical obligations, required competencies, refusal consequences, non-digital or equivalent alternatives, remedy routes, and evidence provenance governing an entitlement or service for an affected population. Paired before/after baselines support civilizational regression testing.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "baseline_id",
+    "version",
+    "effective_date",
+    "system_ref",
+    "affected_population",
+    "outcome_entitlement",
+    "required_actions",
+    "refusal_consequences",
+    "alternatives",
+    "accountable_party",
+    "maintenance",
+    "remedy_and_correction",
+    "service_performance",
+    "evidence_provenance"
+  ],
+  "properties": {
+    "schema_version": {
+      "title": "Schema version",
+      "description": "Semantic version of the obligation-protection baseline schema.",
+      "type": "string",
+      "pattern": "^1\\.\\d+\\.\\d+$"
+    },
+    "baseline_id": {
+      "title": "Baseline identifier",
+      "description": "Stable identifier for this obligation and protection baseline record.",
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "title": "Baseline version",
+      "description": "Version tag for this snapshot of the institutional arrangement.",
+      "type": "string",
+      "minLength": 1
+    },
+    "effective_date": {
+      "title": "Effective date",
+      "description": "ISO date when this baseline arrangement was in effect.",
+      "type": "string",
+      "format": "date"
+    },
+    "system_ref": {
+      "title": "System reference",
+      "description": "Identifier of the service, program, or automated decision system evaluated.",
+      "type": "string",
+      "minLength": 1
+    },
+    "affected_population": {
+      "title": "Affected population",
+      "description": "Population whose entitlement or practical access is governed by this arrangement.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["population_id", "segment", "vulnerability_factors"],
+      "properties": {
+        "population_id": {
+          "title": "Population identifier",
+          "description": "Canonical identifier used to verify before/after population comparability.",
+          "type": "string",
+          "minLength": 1
+        },
+        "segment": {
+          "title": "Population segment",
+          "description": "Human-readable description of the affected population.",
+          "type": "string",
+          "minLength": 1
+        },
+        "size_estimate": {
+          "title": "Size estimate",
+          "description": "Estimated number of affected people in the period covered.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "vulnerability_factors": {
+          "title": "Vulnerability factors",
+          "description": "Access constraints or structural conditions relevant to practical protection.",
+          "type": "array",
+          "items": {
+            "title": "Vulnerability factor",
+            "description": "A single structural or access constraint.",
+            "type": "string"
+          }
+        }
+      }
+    },
+    "outcome_entitlement": {
+      "title": "Outcome or entitlement",
+      "description": "The concrete benefit, service, or practical protection the arrangement is supposed to deliver.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["entitlement_id", "description", "comparability_metric"],
+      "properties": {
+        "entitlement_id": {
+          "title": "Entitlement identifier",
+          "description": "Canonical identifier used to verify before/after outcome comparability.",
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "title": "Entitlement description",
+          "description": "Plain-language statement of what the affected person receives or is protected against.",
+          "type": "string",
+          "minLength": 1
+        },
+        "comparability_metric": {
+          "title": "Comparability metric",
+          "description": "Metric establishing whether before and after arrangements deliver a comparable substantive outcome.",
+          "type": "string",
+          "minLength": 1
+        },
+        "baseline_value": {
+          "title": "Baseline value",
+          "description": "Measured value of the comparability metric in this snapshot.",
+          "type": "number"
+        },
+        "unit": {
+          "title": "Unit",
+          "description": "Unit for the comparability metric.",
+          "type": "string"
+        }
+      }
+    },
+    "required_actions": {
+      "title": "Required and optional actions",
+      "description": "Actions beneficiaries or intermediaries are asked to perform, distinguishing compulsory obligations from genuinely voluntary engagement.",
+      "type": "array",
+      "items": {
+        "title": "Action entry",
+        "description": "One action or duty associated with obtaining or keeping the entitlement.",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "action_id",
+          "description",
+          "frequency",
+          "compulsory",
+          "required_competencies",
+          "estimated_minutes_per_cycle"
+        ],
+        "properties": {
+          "action_id": {
+            "title": "Action identifier",
+            "description": "Stable identifier for matching actions across before and after snapshots.",
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "title": "Action description",
+            "description": "Plain-language description of what the person must or may do.",
+            "type": "string",
+            "minLength": 1
+          },
+          "frequency": {
+            "title": "Frequency",
+            "description": "How often the action is triggered.",
+            "type": "string",
+            "enum": [
+              "one_time",
+              "annual",
+              "quarterly",
+              "monthly",
+              "per_event",
+              "continuous"
+            ]
+          },
+          "compulsory": {
+            "title": "Compulsory",
+            "description": "True when skipping the action forfeits, delays, or degrades the entitlement; false when engagement is genuinely optional.",
+            "type": "boolean"
+          },
+          "voluntary_engagement_basis": {
+            "title": "Voluntary engagement basis",
+            "description": "Explanation of why an optional action is valued engagement rather than disguised burden.",
+            "type": "string"
+          },
+          "required_competencies": {
+            "title": "Required competencies",
+            "description": "Skills, devices, credentials, or domain knowledge needed to complete the action.",
+            "type": "array",
+            "items": {
+              "title": "Competency",
+              "description": "A single required skill, credential, or device dependency.",
+              "type": "string"
+            }
+          },
+          "estimated_minutes_per_cycle": {
+            "title": "Estimated minutes per cycle",
+            "description": "Estimated beneficiary time per operational cycle in minutes.",
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "refusal_consequences": {
+      "title": "Refusal and nonparticipation consequences",
+      "description": "What happens when an eligible person declines an optional flow, withdraws from a digital channel, or misses a monitoring check.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entitlement_preserved",
+        "penalty_type",
+        "delay_days",
+        "description"
+      ],
+      "properties": {
+        "entitlement_preserved": {
+          "title": "Entitlement preserved on refusal",
+          "description": "Whether an eligible person keeps the substantive entitlement when declining the primary or digital workflow.",
+          "type": "boolean"
+        },
+        "penalty_type": {
+          "title": "Penalty type",
+          "description": "Category of consequence imposed on withdrawal or nonparticipation.",
+          "type": "string",
+          "enum": [
+            "none",
+            "queue_delay",
+            "reduced_benefit",
+            "manual_re_enrollment",
+            "termination",
+            "unknown"
+          ]
+        },
+        "delay_days": {
+          "title": "Delay days",
+          "description": "Additional calendar days imposed on an eligible person who refuses or withdraws.",
+          "type": "number",
+          "minimum": 0
+        },
+        "description": {
+          "title": "Refusal consequence description",
+          "description": "Plain-language summary of what happens on nonparticipation or withdrawal.",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "alternatives": {
+      "title": "Practical alternatives",
+      "description": "Fallback or parallel channels through which the entitlement can be accessed without the primary workflow.",
+      "type": "array",
+      "items": {
+        "title": "Alternative channel",
+        "description": "One alternative channel for accessing or maintaining the entitlement.",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "channel",
+          "practical_equivalence",
+          "available",
+          "friction_delta"
+        ],
+        "properties": {
+          "channel": {
+            "title": "Channel",
+            "description": "Name of the alternative access channel.",
+            "type": "string",
+            "minLength": 1
+          },
+          "practical_equivalence": {
+            "title": "Practical equivalence",
+            "description": "Whether the alternative delivers the same entitlement without materially worse speed, privacy, or reliability.",
+            "type": "boolean"
+          },
+          "available": {
+            "title": "Available",
+            "description": "Whether the alternative is currently staffed and operational.",
+            "type": "boolean"
+          },
+          "friction_delta": {
+            "title": "Friction delta",
+            "description": "Relative burden compared to the primary channel.",
+            "type": "string",
+            "enum": ["none", "moderate", "high", "prohibitive"]
+          }
+        }
+      }
+    },
+    "accountable_party": {
+      "title": "Accountable party",
+      "description": "Institutional owner responsible for maintaining practical protections and reversing regressions.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "role", "authority_scope"],
+      "properties": {
+        "name": {
+          "title": "Accountable party name",
+          "description": "Organization or office holding accountability.",
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "title": "Accountable role",
+          "description": "Specific role authorized to modify rules or halt regressions.",
+          "type": "string",
+          "minLength": 1
+        },
+        "authority_scope": {
+          "title": "Authority scope",
+          "description": "Decisions and policy rules this party can actually change.",
+          "type": "string",
+          "minLength": 1
+        },
+        "contact": {
+          "title": "Contact",
+          "description": "Named channel for raising regression findings.",
+          "type": "string"
+        }
+      }
+    },
+    "maintenance": {
+      "title": "Maintenance and labor distribution",
+      "description": "Who absorbs ongoing upkeep, troubleshooting, and compensatory labor required to keep the arrangement working.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ongoing_duties",
+        "primary_bearer",
+        "external_bearers",
+        "external_minutes_per_cycle"
+      ],
+      "properties": {
+        "ongoing_duties": {
+          "title": "Ongoing duties",
+          "description": "Recurring upkeep required to keep entitlements accurate and accessible.",
+          "type": "array",
+          "items": {
+            "title": "Maintenance duty",
+            "description": "A single recurring upkeep task.",
+            "type": "string"
+          }
+        },
+        "primary_bearer": {
+          "title": "Primary bearer",
+          "description": "Party formally resourced to carry maintenance work.",
+          "type": "string",
+          "enum": [
+            "institution",
+            "frontline_staff",
+            "beneficiary",
+            "household_or_caregiver",
+            "community_org",
+            "shared"
+          ]
+        },
+        "external_bearers": {
+          "title": "External bearers",
+          "description": "Unresourced or external parties absorbing displaced maintenance work.",
+          "type": "array",
+          "items": {
+            "title": "External bearer",
+            "description": "One external party absorbing displaced labor.",
+            "type": "string",
+            "enum": [
+              "beneficiary",
+              "household_or_caregiver",
+              "frontline_staff",
+              "community_org",
+              "legal_aid"
+            ]
+          }
+        },
+        "external_minutes_per_cycle": {
+          "title": "External minutes per cycle",
+          "description": "Estimated uncompensated or displaced minutes per cycle carried by external parties.",
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "remedy_and_correction": {
+      "title": "Remedy and corrective capacity",
+      "description": "Whether affected people can contest errors in plain language and whether the institution retains capacity to reverse them.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "remedy_available",
+        "plain_language_contestable",
+        "reversal_sla_days",
+        "independent_review",
+        "corrective_capacity_intact"
+      ],
+      "properties": {
+        "remedy_available": {
+          "title": "Remedy available",
+          "description": "Whether a working remedy channel exists when the system errs.",
+          "type": "boolean"
+        },
+        "plain_language_contestable": {
+          "title": "Plain-language contestable",
+          "description": "Whether an ordinary person can contest an error without specialist codes or legal counsel.",
+          "type": "boolean"
+        },
+        "reversal_sla_days": {
+          "title": "Reversal SLA days",
+          "description": "Observed or committed days to reverse an established error.",
+          "type": "number",
+          "minimum": 0
+        },
+        "independent_review": {
+          "title": "Independent review",
+          "description": "Whether errors are reviewed by a party independent of the automated executor.",
+          "type": "boolean"
+        },
+        "corrective_capacity_intact": {
+          "title": "Corrective capacity intact",
+          "description": "Whether the institution retains operational capacity to reverse bad outcomes and operate during fallback.",
+          "type": "boolean"
+        },
+        "corrective_capacity_ref": {
+          "title": "Corrective capacity reference",
+          "description": "Optional link to a dependency-record or authority-grant assessment.",
+          "type": "string"
+        }
+      }
+    },
+    "service_performance": {
+      "title": "Service performance metrics",
+      "description": "Headline operational metrics recorded alongside protections so performance-protection divergence is visible.",
+      "type": "array",
+      "items": {
+        "title": "Performance metric",
+        "description": "One operational performance metric.",
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "value", "unit", "better_direction"],
+        "properties": {
+          "name": {
+            "title": "Metric name",
+            "description": "Name of the headline service performance metric.",
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {
+            "title": "Metric value",
+            "description": "Numeric value of the metric in this snapshot.",
+            "type": "number"
+          },
+          "unit": {
+            "title": "Metric unit",
+            "description": "Measurement unit.",
+            "type": "string",
+            "minLength": 1
+          },
+          "better_direction": {
+            "title": "Better direction",
+            "description": "Whether a higher or lower value represents improved headline service performance.",
+            "type": "string",
+            "enum": ["higher", "lower"]
+          }
+        }
+      }
+    },
+    "evidence_provenance": {
+      "title": "Evidence provenance",
+      "description": "Origin, comparability verification, and explicit synthetic/empirical status of the evidence behind this baseline.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "synthetic",
+        "comparable_population_verified",
+        "comparable_outcome_verified",
+        "sources",
+        "limitations"
+      ],
+      "properties": {
+        "synthetic": {
+          "title": "Synthetic fixture flag",
+          "description": "True when this baseline is a synthetic protocol fixture rather than empirical field data.",
+          "type": "boolean"
+        },
+        "comparable_population_verified": {
+          "title": "Comparable population verified",
+          "description": "Whether independent evidence confirms the before and after baselines cover the same affected population.",
+          "type": "boolean"
+        },
+        "comparable_outcome_verified": {
+          "title": "Comparable outcome verified",
+          "description": "Whether independent evidence confirms the substantive entitlement outcome is comparable across snapshots.",
+          "type": "boolean"
+        },
+        "sources": {
+          "title": "Evidence sources",
+          "description": "Records, audits, or simulations backing this baseline.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "title": "Source entry",
+            "description": "One provenance record.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind", "ref", "collected_at"],
+            "properties": {
+              "kind": {
+                "title": "Source kind",
+                "description": "Category of provenance source.",
+                "type": "string",
+                "enum": [
+                  "administrative_record",
+                  "field_audit",
+                  "beneficiary_log",
+                  "policy_document",
+                  "historical_evidence_model",
+                  "counterfactual_simulation",
+                  "synthetic_fixture"
+                ]
+              },
+              "ref": {
+                "title": "Source reference",
+                "description": "Identifier, citation, or URI of the source.",
+                "type": "string",
+                "minLength": 1
+              },
+              "collected_at": {
+                "title": "Collected at",
+                "description": "ISO date when the source evidence was collected or recorded.",
+                "type": "string",
+                "format": "date"
+              }
+            }
+          }
+        },
+        "limitations": {
+          "title": "Limitations",
+          "description": "Explicit statement of what this baseline cannot establish.",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}
