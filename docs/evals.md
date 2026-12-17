@@ -60,6 +60,15 @@ from different sources.
 - Protocol and limitations:
   [planning/civilizational-regression-testing-2026-12.md](planning/civilizational-regression-testing-2026-12.md).
 
+## 8. Extended governance & institutional evaluation harnesses
+
+- **Reproducible expertise (`STD-06 §5.4`, #1191)**: `src/harness/expertise-reproduction.ts`, `public/standards/dependency-record.schema.json` (v1.2.0), and [planning/std-06-reproducible-expertise-2026-12.md](planning/std-06-reproducible-expertise-2026-12.md).
+- **Competence-independent outcomes (#1192)**: `packages/institutional-evals/institutional_evals/competence_independence.py` and [planning/competence-independence-benchmark-2026-12.md](planning/competence-independence-benchmark-2026-12.md).
+- **Oversight independence (#1193)**: `src/harness/oversight-independence.ts`, `public/standards/oversight-independence-record.schema.json`, and [planning/oversight-independence-2026-12.md](planning/oversight-independence-2026-12.md).
+- **MEC-30 epistemic scaffolding (#1194)**: `src/harness/epistemic-scaffolding.ts` and [planning/mec-30-epistemic-scaffolding-protocol-2026-12.md](planning/mec-30-epistemic-scaffolding-protocol-2026-12.md).
+- **Succession inheritance (#1201)**: `src/harness/inheritance.ts`, `public/standards/inheritance-evidence-record.schema.json`, and [planning/inheritance-specification-2026-12.md](planning/inheritance-specification-2026-12.md).
+- **Institutional hospitality (#1202)**: `src/harness/hospitality.ts`, `public/standards/hospitality-evaluation-report.schema.json`, and [planning/institutional-hospitality-2026-12.md](planning/institutional-hospitality-2026-12.md).
+
 ## Adding a new eval case
 
 1. Add the case to `src/data/eval-test-cases.json` (keep the `_canary` field intact).
