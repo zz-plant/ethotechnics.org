@@ -286,12 +286,20 @@
   }
 
   .demo-verdict--bad {
-    border-block-color: color-mix(in srgb, var(--status-danger) 55%, var(--border));
+    border-block-color: color-mix(
+      in srgb,
+      var(--status-danger) 55%,
+      var(--border)
+    );
     background: color-mix(in srgb, var(--status-danger) 7%, var(--surface));
   }
 
   .demo-verdict--good {
-    border-block-color: color-mix(in srgb, var(--status-success) 55%, var(--border));
+    border-block-color: color-mix(
+      in srgb,
+      var(--status-success) 55%,
+      var(--border)
+    );
     background: color-mix(in srgb, var(--status-success) 7%, var(--surface));
   }
 
