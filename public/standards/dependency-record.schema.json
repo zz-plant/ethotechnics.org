@@ -315,7 +315,7 @@
     },
     "exposure_score": {
       "title": "Exposure score",
-      "description": "Structural exposure created by dependence. score = dependency_depth × substitution_cost × correction_latency, where dependency_depth is a unitless count of dependents whose criticality is high or critical, substitution_cost is in the unit stated in the substitution_cost object, and correction_latency is in hours. The product is a unitless index used to compare systems and trigger reconsideration when a dependency threshold is crossed.",
+      "description": "Structural exposure created by dependence. score = dependency_depth \u00d7 substitution_cost \u00d7 correction_latency, where dependency_depth is a unitless count of dependents whose criticality is high or critical, substitution_cost is in the unit stated in the substitution_cost object, and correction_latency is in hours. The product is a unitless index used to compare systems and trigger reconsideration when a dependency threshold is crossed.",
       "type": "object",
       "required": [
         "dependency_depth",
@@ -345,9 +345,220 @@
         },
         "score": {
           "title": "Score",
-          "description": "The product dependency_depth × substitution_cost × correction_latency.",
+          "description": "The product dependency_depth \u00d7 substitution_cost \u00d7 correction_latency.",
           "type": "number",
           "minimum": 0
+        }
+      }
+    },
+    "expertise_reproduction": {
+      "title": "Expertise reproduction",
+      "description": "Whether the institution can replenish independent competence after current experts leave (STD-06 \u00a75.4, Law XII). Separates current retained capability from the pipeline that reproduces successors, allowing alternative training methods rather than mandating obsolete tasks.",
+      "type": "object",
+      "required": [
+        "capacity_reproduction_path",
+        "successor_coverage",
+        "time_to_reconstitute",
+        "independent_performance_evidence",
+        "training_opportunity_displacement",
+        "erosion_trigger"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "capacity_reproduction_path": {
+          "title": "Capacity reproduction path",
+          "description": "How new independent practitioners are formed, including structured apprenticeships, simulations, unassisted rotations, or external credentialing pathways.",
+          "type": "string",
+          "minLength": 1
+        },
+        "successor_coverage": {
+          "title": "Successor coverage",
+          "description": "Headcount and preservation floor for people who can independently evaluate, operate, or replace the system after current experts depart.",
+          "type": "object",
+          "required": [
+            "current_independent_staff",
+            "qualified_successors_ready",
+            "in_training_count",
+            "minimum_preservation_floor",
+            "review_period_days",
+            "owner"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "current_independent_staff": {
+              "title": "Current independent staff",
+              "description": "Count of active staff who can perform or audit the function without the system today.",
+              "type": "integer",
+              "minimum": 0
+            },
+            "qualified_successors_ready": {
+              "title": "Qualified successors ready",
+              "description": "Count of trained successors already verified to perform independently without relying on the incumbent senior cohort.",
+              "type": "integer",
+              "minimum": 0
+            },
+            "in_training_count": {
+              "title": "In-training count",
+              "description": "Count of people actively progressing through the reproduction path.",
+              "type": "integer",
+              "minimum": 0
+            },
+            "minimum_preservation_floor": {
+              "title": "Minimum preservation floor",
+              "description": "Risk-proportionate minimum count of qualified successors required to keep withdrawal and independent oversight reproducible.",
+              "type": "integer",
+              "minimum": 1
+            },
+            "review_period_days": {
+              "title": "Review period (days)",
+              "description": "Cadence in days at which successor coverage is re-verified.",
+              "type": "integer",
+              "minimum": 1
+            },
+            "owner": {
+              "title": "Accountable owner",
+              "description": "Named role accountable for maintaining the successor pipeline above the preservation floor.",
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "time_to_reconstitute": {
+          "title": "Time to reconstitute",
+          "description": "Estimated time required to train or recruit a replacement cohort capable of independent operation and oversight.",
+          "type": "object",
+          "required": ["estimate_months", "basis", "within_turnover_horizon"],
+          "additionalProperties": false,
+          "properties": {
+            "estimate_months": {
+              "title": "Estimate (months)",
+              "description": "Months required to reconstitute independent competence from current pipeline state.",
+              "type": "number",
+              "minimum": 0
+            },
+            "basis": {
+              "title": "Basis",
+              "description": "Evidence or staffing record supporting the reconstitution time estimate.",
+              "type": "string",
+              "minLength": 1
+            },
+            "within_turnover_horizon": {
+              "title": "Within turnover horizon",
+              "description": "Whether reconstitution can finish before expected attrition or retirement of current independent staff.",
+              "type": "boolean"
+            }
+          }
+        },
+        "independent_performance_evidence": {
+          "title": "Independent performance evidence",
+          "description": "Observed evidence that successors can perform the task or audit without assistance from the automated system.",
+          "type": "object",
+          "required": [
+            "tested_without_system",
+            "last_assessed",
+            "pass_rate",
+            "sample_size",
+            "notes"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "tested_without_system": {
+              "title": "Tested without system",
+              "description": "Whether the assessment measured unaided performance rather than AI-assisted output.",
+              "type": "boolean"
+            },
+            "last_assessed": {
+              "title": "Last assessed",
+              "description": "Timestamp of the most recent unaided competence assessment for successors.",
+              "type": "string",
+              "format": "date-time"
+            },
+            "pass_rate": {
+              "title": "Pass rate",
+              "description": "Fraction of assessed successors meeting the independent competence threshold (0 to 1).",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "sample_size": {
+              "title": "Sample size",
+              "description": "Number of successors evaluated in the assessment.",
+              "type": "integer",
+              "minimum": 0
+            },
+            "notes": {
+              "title": "Notes",
+              "description": "Method, task scope, and limitations of the independent performance test.",
+              "type": "string"
+            }
+          }
+        },
+        "training_opportunity_displacement": {
+          "title": "Training opportunity displacement",
+          "description": "Degree to which automation has removed entry-level or formative tasks that previously built independent expertise, and what alternative training methods replace them.",
+          "type": "object",
+          "required": [
+            "displaced_entry_tasks",
+            "severity",
+            "mitigation_in_place",
+            "alternative_training_methods"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "displaced_entry_tasks": {
+              "title": "Displaced entry tasks",
+              "description": "Formative tasks formerly handled by junior practitioners that are now automated.",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "severity": {
+              "title": "Displacement severity",
+              "description": "Extent to which formative practice opportunities have been removed from routine work.",
+              "type": "string",
+              "enum": ["none", "moderate", "high", "complete"]
+            },
+            "mitigation_in_place": {
+              "title": "Mitigation in place",
+              "description": "Whether funded alternative training methods actively compensate for displaced entry tasks.",
+              "type": "boolean"
+            },
+            "alternative_training_methods": {
+              "title": "Alternative training methods",
+              "description": "Non-obsolete methods used to build independent judgment (for example synthetic case labs, shadow audits, or unassisted rotations).",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "erosion_trigger": {
+          "title": "Erosion trigger",
+          "description": "Observable condition that flags successor-pipeline depletion as a governance event.",
+          "type": "object",
+          "required": ["condition", "triggered", "action_required"],
+          "additionalProperties": false,
+          "properties": {
+            "condition": {
+              "title": "Trigger condition",
+              "description": "Explicit rule defining when successor reproduction has eroded below floor.",
+              "type": "string",
+              "minLength": 1
+            },
+            "triggered": {
+              "title": "Triggered",
+              "description": "Whether the erosion trigger is currently active.",
+              "type": "boolean"
+            },
+            "action_required": {
+              "title": "Action required",
+              "description": "Governance action required when the trigger fires (for example freeze expansion and fund cohort training).",
+              "type": "string",
+              "minLength": 1
+            }
+          }
         }
       }
     }

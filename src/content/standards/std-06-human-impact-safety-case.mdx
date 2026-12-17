@@ -4,10 +4,10 @@ description: "A draft safety case standard for AI and other automated systems: t
 permalink: "/standards/std-06-human-impact-safety-case"
 eyebrow: "Standard STD-06"
 seoTitle: "AI safety case for human impact (STD-06)"
-version: "0.7.2"
-lastUpdated: "2026-11-24"
+version: "0.8"
+lastUpdated: "2026-12-17"
 publishedTime: "2026-03-01T00:00:00.000Z"
-modifiedTime: "2026-11-24T00:00:00.000Z"
+modifiedTime: "2026-12-17T00:00:00.000Z"
 mainClass: "page page--wide standard-document"
 anchorLinks:
   - href: "#scope"
@@ -329,12 +329,23 @@ export const battery = [
           </li>
           <li id="clause-5-4">
             <span class="standard-clause-id">§5.4</span>
-            Preserved capacities: The case lists in
+            Preserved capacities and reproducible expertise: The case lists in
             <code>preserved_capacities</code> the capacities the institution
             keeps so it can still question, replace, or withdraw the system,
             each with the reason it is preserved and a named owner responsible
             for keeping it. Erosion of a preserved capacity is recorded as a
-            governance event, not reported as an efficiency gain.
+            governance event, not reported as an efficiency gain. Where
+            dependency depth is one or more, the record also separates retained
+            capability from reproducible expertise in
+            <code>expertise_reproduction</code>: naming the
+            <code>capacity_reproduction_path</code>,
+            <code>successor_coverage</code> against a risk-proportionate
+            preservation floor, <code>time_to_reconstitute</code>,
+            <code>independent_performance_evidence</code> tested without the
+            system, and <code>training_opportunity_displacement</code>.
+            Alternative training methods (such as blind simulations, shadow
+            audits, or unassisted rotations) satisfy reproduction without
+            requiring obsolete manual tasks to be kept in production.
           </li>
           <li id="clause-5-5">
             <span class="standard-clause-id">§5.5</span>
@@ -401,6 +412,13 @@ export const battery = [
       <section id="publication-history" class="standard-section">
         <h2>Publication history</h2>
         <ul>
+          <li>
+            <strong>v0.8 (Dec 17, 2026):</strong> §5.4 distinguishes retained
+            expertise from reproducible expertise where dependency depth is one
+            or more, adding additive <code>expertise_reproduction</code> fields
+            to <code>dependency-record.schema.json</code> (v1.2.0) and allowing
+            alternative training methods rather than mandating obsolete tasks.
+          </li>
           <li>
             <strong>v0.7.2 (Nov 24, 2026):</strong> Editorial revision; no
             clause changed. "Tiered evidence model" is now "The minimum evidence

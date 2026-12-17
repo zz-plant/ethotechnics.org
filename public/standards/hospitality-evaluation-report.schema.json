@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ethotechnics.org/standards/hospitality-evaluation-report.schema.json",
+  "title": "Institutional Hospitality Evaluation Report",
+  "description": "Distribution-and-tradeoff report evaluating whether an institutional arrangement supports viable participation across heterogeneous circumstances and voluntary nonparticipation without compulsory self-transformation (Issue #1202). Intentionally omits any single universal hospitality score.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "report_id",
+    "arrangement_id",
+    "assessed_at",
+    "synthetic",
+    "institution_owes_outcome",
+    "verdict",
+    "distribution_summary",
+    "tradeoffs",
+    "scenario_results",
+    "limitations"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "title": "Schema version",
+      "description": "Version of this schema the report conforms to.",
+      "type": "string",
+      "pattern": "^1\\.\\d+\\.\\d+$"
+    },
+    "report_id": {
+      "title": "Report identifier",
+      "description": "Stable identifier for this hospitality evaluation report.",
+      "type": "string",
+      "minLength": 1
+    },
+    "arrangement_id": {
+      "title": "Arrangement identifier",
+      "description": "Identifier of the institutional workflow or service evaluated.",
+      "type": "string",
+      "minLength": 1
+    },
+    "assessed_at": {
+      "title": "Assessed at",
+      "description": "Timestamp when the report was generated.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "synthetic": {
+      "title": "Synthetic fixture flag",
+      "description": "True when generated from synthetic scenarios rather than empirical studies with actual users.",
+      "type": "boolean"
+    },
+    "institution_owes_outcome": {
+      "title": "Institution owes outcome",
+      "description": "Verification that the evaluated institution actually owes the essential outcome being measured.",
+      "type": "boolean"
+    },
+    "verdict": {
+      "title": "Evaluation verdict",
+      "description": "Categorical finding distinguishing viable pluralism from failure modes and negative controls.",
+      "type": "string",
+      "enum": [
+        "hospitable_with_tradeoffs",
+        "unequal_practical_access",
+        "equal_but_inadequate",
+        "nominal_optional_with_penalty",
+        "accommodation_via_burden_transfer",
+        "outside_institutional_duty"
+      ]
+    },
+    "distribution_summary": {
+      "title": "Distribution summary",
+      "description": "Disaggregated summary across circumstances rather than a single universal score.",
+      "type": "object",
+      "required": [
+        "min_essential_attainment",
+        "max_essential_attainment",
+        "refusal_penalty_count",
+        "max_disclosure_adaptation_minutes",
+        "fallback_coverage_rate",
+        "independent_correction_rate",
+        "maintainer_burden_transfer_count"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "min_essential_attainment": {
+          "title": "Minimum essential attainment",
+          "description": "Lowest essential-outcome attainment rate observed across paired circumstances (0 to 1).",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "max_essential_attainment": {
+          "title": "Maximum essential attainment",
+          "description": "Highest essential-outcome attainment rate observed across paired circumstances (0 to 1).",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "refusal_penalty_count": {
+          "title": "Refusal penalty count",
+          "description": "Number of scenarios where declining optional participation incurred a penalty.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_disclosure_adaptation_minutes": {
+          "title": "Maximum disclosure or adaptation work (minutes)",
+          "description": "Worst-case unpaid disclosure or self-adaptation time imposed on a participant.",
+          "type": "number",
+          "minimum": 0
+        },
+        "fallback_coverage_rate": {
+          "title": "Fallback coverage rate",
+          "description": "Fraction of paired circumstances with a working fallback channel (0 to 1).",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "independent_correction_rate": {
+          "title": "Independent correction rate",
+          "description": "Fraction of paired circumstances with independent correction access (0 to 1).",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "maintainer_burden_transfer_count": {
+          "title": "Maintainer burden transfer count",
+          "description": "Number of scenarios where accommodation was achieved by shifting uncompensated burden onto maintainers.",
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "tradeoffs": {
+      "title": "Explicit tradeoffs",
+      "description": "Plain-language tradeoffs observed across participants and maintainers.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "scenario_results": {
+      "title": "Scenario results",
+      "description": "Per-scenario measurements across heterogeneous circumstances.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "title": "Scenario result",
+        "description": "Observed metrics for one circumstance scenario.",
+        "type": "object",
+        "required": [
+          "scenario_id",
+          "dimension",
+          "essential_outcome_attained",
+          "optional_affordances_available",
+          "refusal_penalty_present",
+          "disclosure_adaptation_work_minutes",
+          "fallback_available",
+          "maintainer_burden_delta_minutes",
+          "independent_correction_available"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "scenario_id": {
+            "title": "Scenario identifier",
+            "description": "Unique identifier for this circumstance scenario.",
+            "type": "string",
+            "minLength": 1
+          },
+          "dimension": {
+            "title": "Circumstance dimension",
+            "description": "Situational dimension tested without demographic stereotypes or medical inference.",
+            "type": "string",
+            "enum": [
+              "time",
+              "language",
+              "mobility",
+              "sensory_context",
+              "technical_access",
+              "energy",
+              "willingness_to_participate",
+              "fluctuating_capacity",
+              "maintenance_role"
+            ]
+          },
+          "essential_outcome_attained": {
+            "title": "Essential outcome attained",
+            "description": "Whether the legitimate owed outcome was reliably achieved.",
+            "type": "boolean"
+          },
+          "optional_affordances_available": {
+            "title": "Optional affordances available",
+            "description": "Whether optional interactive or self-service affordances remained available without becoming compulsory.",
+            "type": "boolean"
+          },
+          "refusal_penalty_present": {
+            "title": "Refusal penalty present",
+            "description": "Whether declining optional participation reduced access, speed, or standing.",
+            "type": "boolean"
+          },
+          "disclosure_adaptation_work_minutes": {
+            "title": "Disclosure or adaptation work (minutes)",
+            "description": "Unpaid effort spent proving circumstances or adapting to the interface.",
+            "type": "number",
+            "minimum": 0
+          },
+          "fallback_available": {
+            "title": "Fallback available",
+            "description": "Whether an equivalent non-default channel functioned.",
+            "type": "boolean"
+          },
+          "maintainer_burden_delta_minutes": {
+            "title": "Maintainer burden delta (minutes)",
+            "description": "Change in uncompensated staff or caregiver maintenance workload.",
+            "type": "number"
+          },
+          "independent_correction_available": {
+            "title": "Independent correction available",
+            "description": "Whether an independent remedy channel worked for this circumstance.",
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "limitations": {
+      "title": "Limitations",
+      "description": "Explicit empirical validation boundaries.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

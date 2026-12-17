@@ -1,0 +1,276 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ethotechnics.org/standards/inheritance-evidence-record.schema.json",
+  "title": "Inheritance Evidence Record",
+  "description": "Specifies conditions under which beneficiaries inherit practical protections across institutional succession (handover, vendor migration, staff or caregiver turnover, eligibility transitions, and withdrawal of specialized support) without repeatedly winning them again (Issue #1201). Reuses #1200 baseline identifiers and #1191 reproducible expertise records.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "record_id",
+    "assessed_at",
+    "synthetic",
+    "baseline_protection",
+    "population",
+    "successor_scope",
+    "triggers",
+    "continuity_and_fallback",
+    "maintenance_owner",
+    "corrective_authority_reproduction",
+    "legitimate_exceptions",
+    "remediation"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "title": "Schema version",
+      "description": "Version of this schema the record conforms to.",
+      "type": "string",
+      "pattern": "^1\\.\\d+\\.\\d+$"
+    },
+    "record_id": {
+      "title": "Record identifier",
+      "description": "Stable identifier for this inheritance evidence record.",
+      "type": "string",
+      "minLength": 1
+    },
+    "assessed_at": {
+      "title": "Assessed at",
+      "description": "Timestamp when succession continuity was assessed.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "synthetic": {
+      "title": "Synthetic fixture flag",
+      "description": "True when this record is a synthetic protocol fixture rather than a live institutional audit.",
+      "type": "boolean"
+    },
+    "baseline_protection": {
+      "title": "Baseline protection",
+      "description": "Reference to the #1200 obligation-protection baseline and practical protection being inherited.",
+      "type": "object",
+      "required": [
+        "baseline_id",
+        "entitlement_id",
+        "protection_summary",
+        "nominal_entitlement_preserved"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "baseline_id": {
+          "title": "Baseline identifier",
+          "description": "Identifier of the obligation-protection-baseline record established prior to succession.",
+          "type": "string",
+          "minLength": 1
+        },
+        "entitlement_id": {
+          "title": "Entitlement identifier",
+          "description": "Canonical identifier of the protected outcome or entitlement.",
+          "type": "string",
+          "minLength": 1
+        },
+        "protection_summary": {
+          "title": "Protection summary",
+          "description": "Plain-language statement of the practical protection beneficiaries held before succession.",
+          "type": "string",
+          "minLength": 1
+        },
+        "nominal_entitlement_preserved": {
+          "title": "Nominal entitlement preserved",
+          "description": "Whether the formal policy or statutory entitlement still exists on paper after succession.",
+          "type": "boolean"
+        }
+      }
+    },
+    "population": {
+      "title": "Affected population",
+      "description": "Beneficiary population inheriting the protection.",
+      "type": "object",
+      "required": ["population_id", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "population_id": {
+          "title": "Population identifier",
+          "description": "Canonical population identifier matching the #1200 baseline.",
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "title": "Population description",
+          "description": "Who holds the inherited protection.",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "successor_scope": {
+      "title": "Successor scope",
+      "description": "Type of institutional succession event and the incoming operator or system.",
+      "type": "object",
+      "required": ["transition_type", "from_entity", "to_entity"],
+      "additionalProperties": false,
+      "properties": {
+        "transition_type": {
+          "title": "Transition type",
+          "description": "Category of institutional succession tested.",
+          "type": "string",
+          "enum": [
+            "handover",
+            "vendor_migration",
+            "caregiver_staff_turnover",
+            "eligibility_change",
+            "specialized_support_withdrawal"
+          ]
+        },
+        "from_entity": {
+          "title": "Predecessor entity",
+          "description": "Outgoing operator, vendor, staff role, or support program.",
+          "type": "string",
+          "minLength": 1
+        },
+        "to_entity": {
+          "title": "Successor entity",
+          "description": "Incoming operator, vendor, system version, or fallback channel.",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "triggers": {
+      "title": "Succession triggers",
+      "description": "Events that require verifying or executing the inheritance record before cutover.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "continuity_and_fallback": {
+      "title": "Continuity and fallback",
+      "description": "Distinguishes automatic continuity from compulsory reapplication, disclosure, appeal, or retraining.",
+      "type": "object",
+      "required": [
+        "automatic_continuity",
+        "practical_access_preserved",
+        "requires_reapplication",
+        "requires_new_disclosure",
+        "requires_appeal",
+        "requires_retraining",
+        "equivalent_means_documented",
+        "fallback_channel"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "automatic_continuity": {
+          "title": "Automatic continuity",
+          "description": "Whether the protection carries over automatically without beneficiary action.",
+          "type": "boolean"
+        },
+        "practical_access_preserved": {
+          "title": "Practical access preserved",
+          "description": "Whether beneficiaries actually retain effective access after the transition.",
+          "type": "boolean"
+        },
+        "requires_reapplication": {
+          "title": "Requires reapplication",
+          "description": "Whether beneficiaries must reapply to retain an already-won protection.",
+          "type": "boolean"
+        },
+        "requires_new_disclosure": {
+          "title": "Requires new disclosure",
+          "description": "Whether beneficiaries must resubmit sensitive or personal documentation.",
+          "type": "boolean"
+        },
+        "requires_appeal": {
+          "title": "Requires appeal",
+          "description": "Whether beneficiaries must file an appeal or dispute to restore prior status.",
+          "type": "boolean"
+        },
+        "requires_retraining": {
+          "title": "Requires retraining",
+          "description": "Whether beneficiaries must learn a new interface or workflow to keep the protection.",
+          "type": "boolean"
+        },
+        "equivalent_means_documented": {
+          "title": "Equivalent means documented",
+          "description": "Whether a justified change preserves equivalent protection by another verified mechanism.",
+          "type": "boolean"
+        },
+        "fallback_channel": {
+          "title": "Fallback channel",
+          "description": "Verified fallback channel available if the primary successor path degrades.",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "maintenance_owner": {
+      "title": "Maintenance owner",
+      "description": "Named institutional role accountable for preserving continuity across the transition.",
+      "type": "string",
+      "minLength": 1
+    },
+    "corrective_authority_reproduction": {
+      "title": "Corrective authority reproduction",
+      "description": "Links to #1191 dependency record verifying that independent oversight and reversal authority survive the transition.",
+      "type": "object",
+      "required": [
+        "dependency_record_id",
+        "reproducible_after_transition",
+        "notes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "dependency_record_id": {
+          "title": "Dependency record identifier",
+          "description": "Reference to the STD-06 dependency-record covering successor expertise.",
+          "type": "string",
+          "minLength": 1
+        },
+        "reproducible_after_transition": {
+          "title": "Reproducible after transition",
+          "description": "Whether qualified successors and reversal authority remain intact after cutover.",
+          "type": "boolean"
+        },
+        "notes": {
+          "title": "Notes",
+          "description": "Verification notes on how corrective authority is transferred.",
+          "type": "string"
+        }
+      }
+    },
+    "legitimate_exceptions": {
+      "title": "Legitimate exceptions",
+      "description": "Bounded statutory or safety exceptions where automatic carryover is lawfully modified, with documented equivalent safeguards.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "remediation": {
+      "title": "Remediation plan",
+      "description": "Automatic restoration and compensation steps if continuity breaks during succession.",
+      "type": "object",
+      "required": ["sla_hours", "owner", "automatic_restoration"],
+      "additionalProperties": false,
+      "properties": {
+        "sla_hours": {
+          "title": "Remediation SLA (hours)",
+          "description": "Maximum hours to restore practical protection after a succession break is detected.",
+          "type": "number",
+          "minimum": 0
+        },
+        "owner": {
+          "title": "Remediation owner",
+          "description": "Role authorized to restore protection without beneficiary reapplication.",
+          "type": "string",
+          "minLength": 1
+        },
+        "automatic_restoration": {
+          "title": "Automatic restoration",
+          "description": "Whether breaks are repaired proactively from audit logs rather than waiting for individual appeals.",
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

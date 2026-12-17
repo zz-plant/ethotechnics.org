@@ -1,11 +1,11 @@
 [
   {
     "id": "field-notes",
-    "pageTitle": "Field notes on changes that bear on the standards — Ethotechnics",
+    "pageTitle": "Field notes on changes that bear on the standards \u2014 Ethotechnics",
     "pageDescription": "Dated notes on changes outside the site that bear on the standards, each linked to the terms and standards it touches.",
     "permalink": "/field-notes",
     "published": "2026-01-07T00:00:00Z",
-    "latestUpdate": "2026-09-22T00:00:00Z",
+    "latestUpdate": "2026-12-17T00:00:00Z",
     "cadenceNote": "Field notes are updated less often than the glossary, mechanisms, and diagnostics. Those pages carry dated changelogs.",
     "sections": [
       {
@@ -15,6 +15,20 @@
       }
     ],
     "entries": [
+      {
+        "slug": "correlated-oversight-homogenization",
+        "title": "Repeatability is not independent corroboration",
+        "summary": "Alizadeh et al. (arXiv:2612.13140, December 2026) tested methodological checkpointing across Claude Code, Codex, and a shared minimal scaffold. Even when single agent runs explored multiple specifications, repeated runs converged collectively, showing that both model and scaffold shape methodological tendencies and that a hundred runs of the same agent are not a hundred independent analysts.",
+        "whyItMatters": "Organizational separation between executor and evaluator is not enough when separate review teams share models, agent scaffolds, or pre-filtered evidence packets. Oversight records need shared-dependency disclosures and effective independent corroboration counts so correlated judgments cannot inflate evidentiary weight.",
+        "format": "signal",
+        "relatedTerms": ["reversibility", "delegation-chain"],
+        "links": [
+          "/research/theory/endogenous-authorization",
+          "/standards/oversight-independence-record.schema.json",
+          "https://arxiv.org/abs/2612.13140"
+        ],
+        "published": "2026-12-17T00:00:00Z"
+      },
       {
         "slug": "price-of-a-decision",
         "title": "Jev and the price of a decision",
