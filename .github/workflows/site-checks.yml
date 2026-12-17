@@ -25,6 +25,11 @@ concurrency:
 
 jobs:
   check:
+    # A merged pull request was already checked on its merge ref; skip redundant
+    # re-runs on main pushes from merged PRs while keeping direct pushes gated.
+    if: >-
+      github.event_name != 'push' ||
+      !(startsWith(github.event.head_commit.message, 'Merge pull request #') || contains(github.event.head_commit.message, ' (#'))
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -38,6 +43,12 @@ jobs:
         with:
           bun-version-file: package.json
 
+      - uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
@@ -46,4 +57,4 @@ jobs:
         # Fast, and it fails the job before the ~1m check below.
 
       - name: Run checks
-        run: bun run check
+        run: bun run check -- --skip-format
