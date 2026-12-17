@@ -34,6 +34,11 @@ permissions:
 
 jobs:
   action:
+    # A merged pull request was already checked on its merge ref; skip redundant
+    # re-runs on main pushes from merged PRs while keeping direct pushes gated.
+    if: >-
+      github.event_name != 'push' ||
+      !(startsWith(github.event.head_commit.message, 'Merge pull request #') || contains(github.event.head_commit.message, ' (#'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

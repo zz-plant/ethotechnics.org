@@ -1,7 +1,11 @@
 #!/usr/bin/env sh
 set -eu
 
-npx lint-staged
+STAGED_LINT=$(git diff --cached --name-only --diff-filter=ACMR -- 'src/*.ts' 'src/*.tsx' 'src/*.astro' 'src/**/*.ts' 'src/**/*.tsx' 'src/**/*.astro')
+if [ -n "$STAGED_LINT" ]; then
+  printf '%s\n' "$STAGED_LINT" | xargs ./node_modules/.bin/eslint --fix
+  printf '%s\n' "$STAGED_LINT" | xargs git add
+fi
 
 printf '%s\n' '[pre-commit] Running staged review guardrails...'
 bun run check:review-guardrails:staged
