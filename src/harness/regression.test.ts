@@ -83,6 +83,38 @@ describe("civilizational regression testing harness", () => {
     ).toBe(true);
   });
 
+  test("detects AI nonparticipation and compulsory augmentation regression", () => {
+    const report = evaluateCivilizationalRegression(
+      findFixture("ai-nonparticipation-compulsory-augmentation"),
+      "2026-12-16T22:45:00Z",
+    );
+
+    expect(validate(reportSchema, report)).toEqual([]);
+    expect(report.verdict).toBe("genuine_regression");
+    expect(report.performance_protection_divergence).toBe(true);
+    const categories = new Set(report.findings.map((f) => f.category));
+    expect(categories.has("newly_compulsory_tasks")).toBe(true);
+    expect(categories.has("diminished_practical_access")).toBe(true);
+    expect(categories.has("displaced_labor")).toBe(true);
+  });
+
+  test("detects defensive compliance where accountability paperwork raises audit scores while degrading protections", () => {
+    const report = evaluateCivilizationalRegression(
+      findFixture("accountability-theater-defensive-compliance"),
+      "2026-12-16T22:45:00Z",
+    );
+
+    expect(validate(reportSchema, report)).toEqual([]);
+    expect(report.verdict).toBe("genuine_regression");
+    expect(report.performance_protection_divergence).toBe(true);
+    const categories = new Set(report.findings.map((f) => f.category));
+    expect(categories.has("newly_compulsory_tasks")).toBe(true);
+    expect(categories.has("diminished_practical_access")).toBe(true);
+    expect(categories.has("displaced_labor")).toBe(true);
+    expect(categories.has("loss_of_remedy")).toBe(true);
+    expect(categories.has("reduced_corrective_capacity")).toBe(true);
+  });
+
   test("does not equate voluntary engagement with burden when refusal preserves entitlement", () => {
     const report = evaluateCivilizationalRegression(
       findFixture("voluntary-engagement-not-burden"),
