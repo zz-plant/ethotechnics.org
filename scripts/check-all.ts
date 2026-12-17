@@ -30,6 +30,7 @@ const STEPS = [
   "check:review-guardrails",
   "validate:json",
   "validate:glossary",
+  "eval:regression",
   "test:unit",
 ] as const;
 

@@ -7,7 +7,14 @@ import EvalStackFigure from "../../components/EvalStackFigure.astro";
 import { evalsContent } from "../../content/evals";
 import { evalTestCases } from "../../content/eval-test-cases";
 import { tier1Checks } from "../../harness/checks";
+import { evaluateCivilizationalRegression } from "../../harness/regression";
+import { REGRESSION_FIXTURES } from "../../harness/regression-fixtures";
 import { itemList } from "../../utils/seo/schema";
+
+const regressionCalibration = REGRESSION_FIXTURES.map((fixture) => ({
+  fixture,
+  report: evaluateCivilizationalRegression(fixture),
+}));
 
 const machineCaseCount = tier1Checks.length;
 const draftSuiteCount = evalsContent.suites.filter(
@@ -246,6 +253,56 @@ const pageSchema = {
         >Open the benchmark gap map and tasks</a
       >
     </p>
+  </SectionBlock>
+
+  <SectionBlock
+    id="civilizational-regression"
+    eyebrow="Paired before/after harness"
+    title="Civilizational regression testing"
+    description="Compares paired before-and-after obligation and protection baselines to detect reintroduced obligations, compulsory adaptation, withdrawal penalties, and performance-protection divergence."
+  >
+    <p>
+      Run locally with <code>bun run eval:regression</code> (or
+      <code>bun run eval:regression --json</code>). Schemas:
+      <a href="/standards/obligation-protection-baseline.schema.json"
+        >obligation-protection-baseline.schema.json</a
+      >
+      and
+      <a href="/standards/civilizational-regression-report.schema.json"
+        >civilizational-regression-report.schema.json</a
+      >.
+    </p>
+    <div
+      class="mapping-table__wrapper"
+      tabindex="0"
+      role="region"
+      aria-label="Civilizational regression calibration scenarios"
+    >
+      <table class="mapping-table">
+        <thead>
+          <tr>
+            <th scope="col">Scenario</th>
+            <th scope="col">Verdict</th>
+            <th scope="col">Findings</th>
+            <th scope="col">Summary</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            regressionCalibration.map(({ fixture, report }) => (
+              <tr>
+                <th scope="row">{fixture.title}</th>
+                <td data-label="Verdict">
+                  <code>{report.verdict}</code>
+                </td>
+                <td data-label="Findings">{report.findings.length}</td>
+                <td data-label="Summary">{report.summary}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
   </SectionBlock>
 
   <SectionBlock
