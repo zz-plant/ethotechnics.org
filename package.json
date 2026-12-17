@@ -46,6 +46,7 @@
     "test:e2e:ci": "bun run build && bunx playwright test --project=chromium --reporter=line",
     "test:visual": "bunx playwright test --project=chromium --grep @visual",
     "eval:harness": "bun run src/harness/cli.ts",
+    "eval:regression": "bun run src/harness/regression-cli.ts",
     "eval:local-llm": "bun run scripts/run-local-llm-evals.ts",
     "validate:json": "bun run scripts/validate-json.ts",
     "validate:glossary": "bun run scripts/validate-glossary.ts",

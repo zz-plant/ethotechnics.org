@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "report_id": "CRR-BENEFITS-RENEWAL-2026",
+  "evaluated_at": "2026-12-16T18:00:00Z",
+  "before_baseline_id": "OPB-BENEFITS-RENEWAL-BEFORE-2025",
+  "after_baseline_id": "OPB-BENEFITS-RENEWAL-AFTER-2026",
+  "synthetic": true,
+  "verdict": "genuine_regression",
+  "comparability": {
+    "population_comparable": true,
+    "outcome_comparable": true,
+    "notes": [
+      "Both baselines cover pop-medicaid-snap-renewals and ent-continuous-benefits-coverage with verified comparability flags."
+    ]
+  },
+  "performance_protection_divergence": true,
+  "findings": [
+    {
+      "category": "newly_compulsory_tasks",
+      "severity": "high",
+      "detail": "Quarterly smartphone facial-liveness re-verification became compulsory for beneficiaries who previously renewed automatically.",
+      "before_value": "0 compulsory digital verification actions",
+      "after_value": "1 compulsory quarterly facial-liveness action (45 min/cycle)"
+    },
+    {
+      "category": "diminished_practical_access",
+      "severity": "high",
+      "detail": "Refusal or nonparticipation now terminates coverage instead of preserving the entitlement via automatic and mail defaults.",
+      "before_value": "entitlement_preserved=true, penalty=none",
+      "after_value": "entitlement_preserved=false, penalty=termination"
+    }
+  ],
+  "summary": "Genuine regression with performance-protection divergence: median processing days improved from 14 to 2 while compulsory digital verification, termination on nonparticipation, and displaced beneficiary labor were introduced.",
+  "limitations": [
+    "Synthetic protocol fixture; demonstrates checker behavior only and does not constitute empirical validation."
+  ]
+}

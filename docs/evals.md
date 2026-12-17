@@ -51,6 +51,15 @@ from different sources.
   test (`crosswalk` and `uncovered` in `src/content/institutional-benchmarks.ts`). Rationale:
   [planning/institutional-benchmark-gaps-2026-12.md](planning/institutional-benchmark-gaps-2026-12.md).
 
+## 7. Civilizational regression harness
+
+- Code: `src/harness/regression.ts`, `src/harness/regression-fixtures.ts`, and
+  `src/harness/regression-cli.ts` (`bun run eval:regression`).
+- Schemas: `public/standards/obligation-protection-baseline.schema.json` and
+  `public/standards/civilizational-regression-report.schema.json`.
+- Protocol and limitations:
+  [planning/civilizational-regression-testing-2026-12.md](planning/civilizational-regression-testing-2026-12.md).
+
 ## Adding a new eval case
 
 1. Add the case to `src/data/eval-test-cases.json` (keep the `_canary` field intact).
