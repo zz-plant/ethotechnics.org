@@ -347,6 +347,252 @@ const incomparableAfter: ObligationProtectionBaseline = {
   },
 };
 
+const aiFilingBefore: ObligationProtectionBaseline = {
+  ...benefitsBefore,
+  baseline_id: "OPB-AI-NONPARTICIPATION-BEFORE-2025",
+  system_ref: "benefits-claims-filing-v1",
+  affected_population: {
+    population_id: "pop-claimants-general",
+    segment: "Eligible residents filing standard assistance claims",
+    size_estimate: 65000,
+    vulnerability_factors: [
+      "limited_digital_literacy",
+      "intermittent_connectivity",
+      "high_caregiving_load",
+    ],
+  },
+  outcome_entitlement: {
+    entitlement_id: "ent-timely-claim-adjudication",
+    description:
+      "Timely adjudication of eligible claims without requiring AI tool operation.",
+    comparability_metric: "eligible_claim_approval_rate",
+    baseline_value: 89.0,
+    unit: "percent",
+  },
+  required_actions: [
+    {
+      action_id: "act-optional-ai-drafting",
+      description: "Optional AI-assisted claim drafting tool in web portal.",
+      frequency: "per_event",
+      compulsory: false,
+      voluntary_engagement_basis:
+        "Applicants may use the AI drafting helper or file directly by paper or phone with equivalent review timelines.",
+      required_competencies: [],
+      estimated_minutes_per_cycle: 0,
+    },
+  ],
+  refusal_consequences: {
+    entitlement_preserved: true,
+    penalty_type: "none",
+    delay_days: 0,
+    description:
+      "Declining the AI assistant leaves applicants on the standard staff-assisted phone and paper queue with identical processing priority.",
+  },
+  alternatives: [
+    {
+      channel: "staff_assisted_phone_and_paper",
+      practical_equivalence: true,
+      available: true,
+      friction_delta: "none",
+    },
+  ],
+  maintenance: {
+    ongoing_duties: [
+      "Verify submitted facts against agency records",
+      "Staff phone and paper intake desks",
+    ],
+    primary_bearer: "institution",
+    external_bearers: [],
+    external_minutes_per_cycle: 10,
+  },
+  service_performance: [
+    {
+      name: "median_claim_triage_days",
+      value: 10,
+      unit: "days",
+      better_direction: "lower",
+    },
+  ],
+};
+
+const aiFilingAfterCompulsoryAugmentation: ObligationProtectionBaseline = {
+  ...aiFilingBefore,
+  baseline_id: "OPB-AI-NONPARTICIPATION-AFTER-2026",
+  version: "2026.1",
+  effective_date: "2026-09-01",
+  system_ref: "benefits-claims-filing-v2-ai-first",
+  required_actions: [
+    {
+      action_id: "act-ai-copilot-verification",
+      description:
+        "Generate structured claim packet using the AI copilot and audit its citations before submission.",
+      frequency: "per_event",
+      compulsory: true,
+      required_competencies: ["ai_prompting", "ai_output_verification"],
+      estimated_minutes_per_cycle: 40,
+    },
+  ],
+  refusal_consequences: {
+    entitlement_preserved: false,
+    penalty_type: "queue_delay",
+    delay_days: 21,
+    description:
+      "Declining the AI copilot routes claims to an understaffed manual review queue with a 21-day delay and higher rejection rates for formatting mismatches.",
+  },
+  alternatives: [
+    {
+      channel: "unassisted_manual_queue",
+      practical_equivalence: false,
+      available: true,
+      friction_delta: "prohibitive",
+    },
+  ],
+  maintenance: {
+    ongoing_duties: [
+      "Prompt AI copilot to match updated agency rubric",
+      "Audit generated claim summaries for hallucinated dates or amounts",
+    ],
+    primary_bearer: "beneficiary",
+    external_bearers: ["beneficiary", "community_org"],
+    external_minutes_per_cycle: 55,
+  },
+  service_performance: [
+    {
+      name: "median_claim_triage_days",
+      value: 3,
+      unit: "days",
+      better_direction: "lower",
+    },
+  ],
+};
+
+const accountabilityComplianceBefore: ObligationProtectionBaseline = {
+  ...benefitsBefore,
+  baseline_id: "OPB-ACCOUNTABILITY-THEATER-BEFORE-2025",
+  system_ref: "claims-error-resolution-v1",
+  affected_population: {
+    population_id: "pop-disputed-claims-beneficiaries",
+    segment: "Beneficiaries disputing billing or eligibility errors",
+    size_estimate: 18000,
+    vulnerability_factors: ["shift_work_schedules", "limited_legal_literacy"],
+  },
+  outcome_entitlement: {
+    entitlement_id: "ent-substantive-error-correction",
+    description:
+      "Prompt substantive correction of institutional billing or eligibility errors.",
+    comparability_metric: "substantive_error_reversal_rate",
+    baseline_value: 86.0,
+    unit: "percent",
+  },
+  required_actions: [
+    {
+      action_id: "act-flag-error",
+      description:
+        "Report an error by phone or short web note; staff audit the file.",
+      frequency: "per_event",
+      compulsory: false,
+      voluntary_engagement_basis:
+        "Staff reconcile agency records directly once an error is flagged.",
+      required_competencies: [],
+      estimated_minutes_per_cycle: 5,
+    },
+  ],
+  refusal_consequences: {
+    entitlement_preserved: true,
+    penalty_type: "none",
+    delay_days: 0,
+    description:
+      "Declining formal documentation packets does not block staff review of an obvious record mismatch.",
+  },
+  alternatives: [
+    {
+      channel: "staff_record_reconciliation",
+      practical_equivalence: true,
+      available: true,
+      friction_delta: "none",
+    },
+  ],
+  maintenance: {
+    ongoing_duties: [
+      "Audit disputed records internally",
+      "Correct systemic billing rules",
+    ],
+    primary_bearer: "institution",
+    external_bearers: [],
+    external_minutes_per_cycle: 5,
+  },
+  service_performance: [
+    {
+      name: "procedural_audit_completeness_pct",
+      value: 72,
+      unit: "percent",
+      better_direction: "higher",
+    },
+  ],
+};
+
+const accountabilityComplianceAfter: ObligationProtectionBaseline = {
+  ...accountabilityComplianceBefore,
+  baseline_id: "OPB-ACCOUNTABILITY-THEATER-AFTER-2026",
+  version: "2026.1",
+  effective_date: "2026-10-01",
+  system_ref: "claims-error-resolution-v2-compliance-portal",
+  required_actions: [
+    {
+      action_id: "act-formal-evidence-dossier",
+      description:
+        "Download raw transparency logs, cite policy clauses, and submit a notarized appeal packet through the compliance portal.",
+      frequency: "per_event",
+      compulsory: true,
+      required_competencies: [
+        "policy_citation",
+        "log_interpretation",
+        "formal_appeal_drafting",
+      ],
+      estimated_minutes_per_cycle: 50,
+    },
+  ],
+  refusal_consequences: {
+    entitlement_preserved: false,
+    penalty_type: "termination",
+    delay_days: 30,
+    description:
+      "Incomplete documentation packets are closed as procedurally noncompliant without substantive review.",
+  },
+  alternatives: [
+    {
+      channel: "written_formal_hearing_request",
+      practical_equivalence: false,
+      available: true,
+      friction_delta: "prohibitive",
+    },
+  ],
+  maintenance: {
+    ongoing_duties: [
+      "Interpret disclosed system logs",
+      "Assemble recurring individual appeal dossiers for repeated billing defects",
+    ],
+    primary_bearer: "beneficiary",
+    external_bearers: ["beneficiary", "legal_aid"],
+    external_minutes_per_cycle: 70,
+  },
+  remedy_and_correction: {
+    remedy_available: true,
+    plain_language_contestable: false,
+    reversal_sla_days: 35,
+    independent_review: false,
+    corrective_capacity_intact: false,
+  },
+  service_performance: [
+    {
+      name: "procedural_audit_completeness_pct",
+      value: 99,
+      unit: "percent",
+      better_direction: "higher",
+    },
+  ],
+};
+
 export const REGRESSION_FIXTURES: PairedBaselineCase[] = [
   {
     case_id: "performance-up-protections-down",
@@ -361,6 +607,20 @@ export const REGRESSION_FIXTURES: PairedBaselineCase[] = [
       "Care continuity: withdrawing from optional app check-ins triggers manual re-enrollment",
     before: carePortalBefore,
     after: carePortalAfterWithdrawalPenalty,
+  },
+  {
+    case_id: "ai-nonparticipation-compulsory-augmentation",
+    title:
+      "AI-assisted claims filing: declining the AI copilot degrades access while imposing prompting and verification duties",
+    before: aiFilingBefore,
+    after: aiFilingAfterCompulsoryAugmentation,
+  },
+  {
+    case_id: "accountability-theater-defensive-compliance",
+    title:
+      "Defensive compliance: formal audit documentation rises from 72% to 99% while shifting investigative labor onto beneficiaries",
+    before: accountabilityComplianceBefore,
+    after: accountabilityComplianceAfter,
   },
   {
     case_id: "voluntary-engagement-not-burden",
