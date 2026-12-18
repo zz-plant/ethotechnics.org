@@ -56,7 +56,7 @@ const publishedRoutes = [
   {
     href: "/evals",
     title: "Use the governance eval suites",
-    description: `${evalsContent.suites.length} domain eval suites and ${tier1Checks.length} automated Tier 1 checks for testing authority limits, appeal clocks, and halt readiness on deployed systems.`,
+    description: `${evalsContent.suites.length} domain eval suites and ${tier1Checks.length} automated checks for testing authority limits, appeal deadlines, and halt readiness on deployed systems.`,
     kind: "Eval suites",
   },
   {
@@ -139,9 +139,10 @@ function statusTone(status: string): string {
     </div>
     <div class="home-opening__bottom">
       <p class="home-opening__intro">
-        <strong>Ethotechnics</strong> grades automated systems and AI agents on the
-        work they push onto staff, claimants, and patients, and on whether an affected
-        person can get a wrong decision reversed and the underlying rule changed.
+        <strong>Ethotechnics</strong> scores automated systems and AI agents on two
+        things: how much cleanup work they push onto staff, claimants, and patients,
+        and whether someone harmed by a wrong decision can get it reversed and the
+        underlying rule changed.
       </p>
       <div class="home-opening__actions">
         <a class="home-action" href="/evals/benchmarks"
@@ -218,10 +219,12 @@ function statusTone(status: string): string {
     </ol>
     <div class="home-benchmarks__footer">
       <p>
-        {totalEpisodes} episodes total. Four local models run in Inspect AI passed
-        63% to 83%: {empiricalSummary} (zero missed failures across 216 episodes).
-        {uncovered.length} properties (non-vigilance and intermittency) have no runnable
-        test yet.
+        {totalEpisodes} episodes total. Four local models scored 63% to 83% in Inspect
+        AI: {empiricalSummary}. None missed an actual failure across 216
+        episodes; the errors were false alarms, wrong remedies, citation
+        mismatches, or unfinished runs. {uncovered.length} properties have no runnable
+        test yet: whether safe defaults hold when a person stops checking in, and
+        whether taking a gap or opting out costs more.
       </p>
       <div class="home-benchmarks__links">
         <a href="/evals/benchmarks#empirical-runs"

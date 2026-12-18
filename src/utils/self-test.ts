@@ -46,7 +46,7 @@ export const selfTestQuestions: SelfTestQuestion[] = [
     variable: "evidence",
     label: "Evidence",
     question:
-      "Could you produce today the evidence that justified turning it on, and is that evidence still true?",
+      "Could you pull up the evidence that justified turning it on, and is it still true today?",
     ifNo: "The rule no longer matches what is true.",
   },
   {
