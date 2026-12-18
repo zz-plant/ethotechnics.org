@@ -290,7 +290,7 @@ export const finiteContent = {
         trigger:
           "The two senior clerks managing the shadow macro take simultaneous sick leave, causing 1,800 invoices to halt and freeze vendor payments.",
         mechanic:
-          "The organization rewarded rapid ticket closure rather than root-cause correction, ensuring the upstream bug remained immortal because competent humans absorbed the failure every day.",
+          "The organization rewarded rapid ticket closure rather than root-cause fixes, leaving the upstream bug in place while competent staff absorbed the failure every day.",
         dualLedgerInsight:
           "Each failure that people competently absorb can hide the defect that caused it. Unless workarounds must be retired, the speed they buy is unmeasured technical debt.",
         standardRefs: ["STD-06", "STD-08"],

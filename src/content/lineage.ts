@@ -54,7 +54,7 @@ export const inheritedTraditions: InheritedTradition[] = [
   {
     name: "Resilience engineering (David Woods, Erik Hollnagel, Richard Cook)",
     finding:
-      'Describing how human operators constantly adapt under resource constraints to bridge the gap between "work-as-imagined" and "work-as-done."',
+      'Describing how human operators constantly adapt under resource constraints to close the gap between "work-as-imagined" and "work-as-done."',
   },
 ];
 
