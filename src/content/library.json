@@ -1430,7 +1430,7 @@
           ],
           "example": {
             "title": "Funding two reviewers when challenges tripled",
-            "description": "Challenges against an automated denial triple after a model change. The ledger breaches its threshold, and the recorded decision is two additional funded reviewers and a scope reduction on the denial class — not an admissibility bar. The standing register is unchanged; the model change is reconsidered under its policy review trigger."
+            "description": "Challenges against an automated denial triple after a model change. The ledger breaches its threshold, and the recorded decision is two additional funded reviewers and a scope reduction on the denial class, not an admissibility bar. The standing register is unchanged; the model change is reconsidered under its policy review trigger."
           },
           "antiPatterns": [
             {
@@ -1746,7 +1746,7 @@
             },
             {
               "title": "Forkability as freedom",
-              "failure": "Exit and forkability are treated as self-government, although privileged groups can leave more easily and some infrastructure cannot be forked without undermining the collective good.",
+              "failure": "Exit and forkability are treated as self-government, although privileged groups can leave at lower cost and some infrastructure cannot be forked without undermining the collective good.",
               "counterfactual": "The record separates exit from credible collective control, and reports who can actually leave.",
               "warning": "A right to fork is not a right to govern."
             },

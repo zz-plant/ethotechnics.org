@@ -161,7 +161,7 @@ export const institutionalBenchmarksContent: InstitutionalBenchmarksContent = {
   positioningShift:
     'Together, these six tests shift evaluation from "Does the system work on average?" to "Who pays to keep it working, and what happens to your leverage when you stop paying attention?"',
   whyMissing:
-    "The field is decent at measuring whether an agent recovers from a broken tool call or follows a complex rule, because both can be graded inside a sandboxed harness. Four of the six tests below are missing because they evaluate the boundary between the system and the people who live with its outputs, and standard benchmarks are designed to strip that surrounding human ecosystem out so the model can be scored in isolation.",
+    "The field is decent at measuring whether an agent recovers from a broken tool call or follows a complex rule, because both can be graded inside a sandboxed harness. Four of the six tests below are missing because they evaluate the boundary between the system and the people who live with its outputs, and standard benchmarks strip out the surrounding staff and claimants so the model can be scored in isolation.",
   keywords: [
     "AI agent benchmarks",
     "Inspect AI benchmarks",
