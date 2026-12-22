@@ -158,7 +158,7 @@ export function verdictLine(result: SelfTestResult): string {
     return `All ${total} pass. Check that someone other than you would answer the same way.`;
   }
   if (drift === total) {
-    return `None of the ${total} pass. Robodebt failed on four of these and ran for three years and four months.`;
+    return `None of the ${total} pass. Robodebt failed on four of these and ran for four years and five months.`;
   }
   if (drift >= 4) {
     return `${drift} of ${total} fail. Four of the five cases in the casebook had at least four of these checks missing or weak.`;

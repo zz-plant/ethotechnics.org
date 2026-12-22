@@ -16,13 +16,14 @@ describe("the time-to-stop comparison", () => {
     const row = (slug: string) =>
       haltRows.find((candidate) => candidate.entry.slug === slug);
     expect(row("robodebt")).toMatchObject({
-      started: "Jul 2016",
+      started: "Jul 1, 2015",
       stopped: "Nov 27, 2019",
-      days: "About 1,230",
+      days: "1,610",
     });
     expect(row("toeslagenaffaire")).toMatchObject({
-      started: "2012",
+      started: "Apr 2013",
       stopped: "Oct 23, 2019",
+      days: "About 2,382",
     });
     // The Apple Card model kept running, so the row must not claim a stop.
     expect(row("apple-card")?.stopped).toBe(
@@ -42,8 +43,8 @@ describe("the time-to-stop comparison", () => {
   // The search description is written by hand; the casebook is the record.
   it("keeps the search description in step with the casebook", () => {
     expect(haltPhrase("post-office-horizon")).toBe("about twenty years");
-    expect(haltPhrase("toeslagenaffaire")).toBe("about seven years");
-    expect(haltPhrase("robodebt")).toBe("three years and four months");
+    expect(haltPhrase("toeslagenaffaire")).toBe("six years and six months");
+    expect(haltPhrase("robodebt")).toBe("four years and five months");
     expect(haltPhrase("ofqual-2020-grades")).toBe("four days");
     expect(haltComparison.pageDescription).toContain("about twenty years");
     expect(haltComparison.pageDescription.length).toBeLessThanOrEqual(160);

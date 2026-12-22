@@ -73,14 +73,17 @@ export const haltComparison = {
   title:
     "How long did it take to stop Robodebt, Horizon and the Dutch benefits scandal?",
   pageDescription:
-    "Horizon took about twenty years to stop, the Dutch benefits scandal about seven, Robodebt just over three. Start, stop, days, and who stopped each one.",
+    "Horizon took about twenty years to stop, the Dutch benefits scandal six and a half, Robodebt over four. Start, stop, days, and who stopped each one.",
   published: "2026-12-22T00:00:00Z",
-  answer: `Post Office Horizon took ${haltPhrase("post-office-horizon")} to stop, the Dutch childcare benefits scandal ${haltPhrase("toeslagenaffaire")}, and Robodebt ${haltPhrase("robodebt")}. For each, the stop is a court ruling or order.`,
-  contrast: `England's 2020 exam grades were withdrawn in ${haltPhrase("ofqual-2020-grades")}, by a minister. The Apple Card model was never withdrawn: a regulator found no unlawful discrimination, and the bank changed its policies.`,
+  answer: `Post Office Horizon took ${haltPhrase("post-office-horizon")} to stop, the Dutch childcare benefits scandal ${haltPhrase("toeslagenaffaire")}, and Robodebt ${haltPhrase("robodebt")}. For each, the count ends at a court ruling or order.`,
+  contrast: `England's 2020 exam grades were withdrawn in ${haltPhrase("ofqual-2020-grades")}, by the regulator that issued them. The Apple Card model was never withdrawn: a regulator found no unlawful discrimination, and the bank had already dropped a six-month wait on credit increases.`,
   counting: [
-    "Each count runs from the first harm to the ruling, order, or decision that stopped the system. Where the record gives only a month or a year, the count starts from the middle of it, and the table says about.",
-    "For Horizon, the stop is the December 2019 judgment on its reliability. The prosecutions had ended by 2015, and the software stayed in use after the ruling.",
-    "Apple Card is counted to the regulator's report, because the model kept running.",
+    "Each count runs from the start of the system, or the first complaint about it, to the ruling, order, or decision that stopped it. Where the record gives only a month, the count starts from the middle of it, and the table says about. Each case involves a choice of dates, set out here.",
+    "Robodebt is counted from July 1, 2015, the start the Federal Court gives, with the word about. The online version that sent 20,000 notices a week came in July 2016, and counting from there gives about 1,230 days. The government said on November 19, 2019 that it would stop raising debts on averaging alone, eight days before the court orders used here.",
+    "The Dutch case is counted from April 2013, when the tax office began scoring claims with a risk model. The rule that reclaimed a whole year's benefit is older: the parliamentary inquiry traces it to 2009. The 2019 ruling ended that rule. The risk model was last used a month later and shut down in July 2020.",
+    "Horizon is counted from about September 1999, when the public inquiry says the rollout began. The court judgment says 2000. The stop is that judgment, in December 2019, on Horizon's reliability. The Post Office's own prosecutions had ended by 2015, and the software stayed in use after the ruling.",
+    "Apple Card is counted from the first public complaints to the regulator's report, because the model was never withdrawn. The bank had dropped the six-month wait within days of the complaints, and Apple announced joint accounts four weeks after the report.",
+    "The exam grades are counted from results day to the public announcement. Ofqual's chair told Parliament that its board had decided the evening before.",
   ],
   earlierWork: {
     href: "https://arxiv.org/abs/2404.13802",

@@ -50,22 +50,23 @@
       "title": "Robodebt",
       "system": "Automated welfare-debt raising: annual tax-office income averaged across fortnights to assert overpayments, with the burden of disproof placed on the recipient.",
       "jurisdiction": "Australia · Services Australia (Centrelink)",
-      "period": "Jul 2016 to Nov 2019",
+      "period": "Jul 2015 to Nov 2019",
       "scale": "About 470,000 debts raised unlawfully. The class-action settlement the Federal Court approved in 2021 covered roughly 381,000 people, with repayments, wiped debts, and interest valued at about A$1.8 billion.",
-      "timeToHalt": "Three years and four months",
+      "timeToHalt": "Four years and five months",
       "haltSpan": {
-        "from": "2016-07",
+        "from": "2015-07-01",
         "to": "2019-11-27"
       },
-      "timeToHaltDays": 1230,
-      "haltedBy": "The Federal Court, on a consent order the Commonwealth agreed to hours before a hearing it would have lost.",
+      "timeToHaltDays": 1610,
+      "haltedBy": "The Commonwealth, facing a Federal Court test case. On November 19, 2019, it said it would stop raising debts on averaging alone, and eight days later it consented to orders that the debt in the case was not lawfully made.",
       "errorsCarriedBy": "Recipients, who had to produce payslips, often for years past, to disprove debts raised by averaging. The scheme had been booked as a budget saving of more than a billion dollars before it raised a debt.",
       "published": "2026-09-17T00:00:00Z",
+      "updated": "2026-12-22T00:00:00Z",
       "summary": "A scheme that sent about 20,000 debt notices a week, where the manual process had sent about 20,000 a year. It rested on a reading of the law the department had been told in 2014 was wrong. When a tribunal kept finding its debts unlawful, the department treated each ruling as one person's outcome, not as evidence against the scheme.",
-      "metaDescription": "Australia's Robodebt raised about 470,000 unlawful welfare debts by averaging income, 2016 to 2019. Scored on six safeguards, with the clauses that apply.",
+      "metaDescription": "Australia's Robodebt raised about 470,000 unlawful welfare debts by averaging income, 2015 to 2019. Scored on six safeguards, with the clauses that apply.",
       "narrative": [
-        "From July 2016 the Online Compliance Intervention replaced a manual process in which a compliance officer reconciled a welfare recipient's reported fortnightly income against employer records. The automated process took the annual income the tax office held, divided it evenly across the year's fortnights, compared each fortnight to what the recipient had declared, and raised a debt for the difference. The recipient was then asked to produce payslips, often for years past, to disprove it. Income averaging cannot establish what a person earned in any given fortnight, and the Department of Social Services had received legal advice to that effect in 2014.",
-        "The Commonwealth Ombudsman reported in April 2017 that the scheme's notices did not explain how a debt had been calculated and that the reversal of the onus of proof was causing serious distress. The Administrative Appeals Tribunal found individual debts unlawful in dozens of matters from early 2017. The department did not appeal those decisions, which would have created a binding precedent, and did not treat them as evidence about the scheme. In November 2019, in Amato v Commonwealth, the Commonwealth consented to a Federal Court declaration that a debt raised by averaging was not lawfully made. The scheme was halted the same month.",
+        "The Federal Court dates the scheme from about July 1, 2015, when Services Australia began automatically matching averaged tax-office income against what recipients had reported. From July 2016 an online version, the Online Compliance Intervention, replaced a manual process in which a compliance officer reconciled a welfare recipient's reported fortnightly income against employer records. The automated process took the annual income the tax office held, divided it evenly across the year's fortnights, compared each fortnight to what the recipient had declared, and raised a debt for the difference. The recipient was then asked to produce payslips, often for years past, to disprove it. Income averaging cannot establish what a person earned in any given fortnight, and the Department of Social Services had received legal advice to that effect in 2014.",
+        "The Commonwealth Ombudsman reported in April 2017 that the scheme's notices did not explain how a debt had been calculated and that the reversal of the onus of proof was causing serious distress. The Administrative Appeals Tribunal found individual debts unlawful in dozens of matters from early 2017. The department did not appeal those decisions, which would have created a binding precedent, and did not treat them as evidence about the scheme. On November 19, 2019, with a test case pending in the Federal Court, the government said it would stop raising debts on averaging alone. On November 27, in Amato v Commonwealth, it consented to a declaration that a debt raised by averaging was not lawfully made.",
         "The Royal Commission into the Robodebt Scheme reported on July 7, 2023. It found the scheme unlawful from the outset, that the government had been told so, and that the department's handling of the legal advice, the Ombudsman, and the tribunal decisions amounted to a sustained refusal to look at the evidence the scheme was generating about itself."
       ],
       "timeline": [
@@ -81,8 +82,12 @@
           }
         },
         {
+          "when": "Jul 1, 2015",
+          "what": "The scheme begins, on about this date. Averaged tax-office income is matched automatically against what recipients reported."
+        },
+        {
           "when": "Jul 2016",
-          "what": "The automated scheme launches. Debt notices go from about 20,000 a year to 20,000 a week."
+          "what": "An online version replaces the manual check. Debt notices go from about 20,000 a year to 20,000 a week."
         },
         {
           "when": "Apr 2017",
@@ -110,14 +115,14 @@
         },
         {
           "when": "Nov 2019",
-          "what": "The government concedes a Federal Court case it was about to lose. The scheme is halted that month.",
+          "what": "The government says it will stop raising debts on averaging alone. Eight days later, in a Federal Court test case, it concedes that a debt raised that way was not lawfully made.",
           "evidence": true,
           "halt": true,
           "voice": {
             "speaker": "The Commonwealth",
             "side": "institution",
             "said": "A debt raised by averaging was not lawfully made.",
-            "after": "It concedes a Federal Court case it was about to lose. The scheme is halted that month."
+            "after": "It says it will stop raising debts on averaging alone, then concedes the Federal Court test case eight days later."
           }
         },
         {
@@ -152,7 +157,7 @@
         {
           "variable": "authority",
           "verdict": "failed",
-          "finding": "The authority to raise a debt by averaging did not exist under the Social Security Act, and the department held written advice saying so before the scheme launched. The scheme ran for three years on an authorization whose legal basis had been examined and found absent. Authority that rests on a reading of the law its holder knows to be wrong is not authority.",
+          "finding": "The authority to raise a debt by averaging did not exist under the Social Security Act, and the department held written advice saying so before the scheme launched. The scheme ran for more than four years on an authorization whose legal basis had been examined and found absent. Authority that rests on a reading of the law its holder knows to be wrong is not authority.",
           "clauses": [
             {
               "standard": "STD-07",
@@ -228,7 +233,7 @@
         {
           "variable": "correction",
           "verdict": "failed",
-          "finding": "Switching the scheme off was technically easy, and it was halted within the month once a Federal Court case forced the question. For three years before that, nobody halted it. No one whose job it was to halt it had been given the authority to, and the people who had the authority had a reason not to. A correction that only a court can make is not a correction the operator holds.",
+          "finding": "Switching the scheme off was technically easy, and it was halted within days once a Federal Court test case was about to be heard. For more than four years before that, nobody halted it. No one whose job it was to halt it had been given the authority to, and the people who had the authority had a reason not to. A correction that only a court can make is not a correction the operator holds.",
           "clauses": [
             {
               "standard": "STD-06",
@@ -248,7 +253,7 @@
       ],
       "learningOutcome": {
         "verdict": "absorbed",
-        "finding": "The tribunal's repeated findings of unlawfulness were handled as individual outcomes and never changed the scheme. The department did not appeal, which kept each finding from becoming precedent, and did not record the pattern as a finding about the scheme. For three years each challenge ended in a settled case; the institution that ran the scheme never revised the rule. The scheme was halted only by a court, and the institutional change came after that, from a Royal Commission, not from the operator's own machinery."
+        "finding": "The tribunal's repeated findings of unlawfulness were handled as individual outcomes and never changed the scheme. The department did not appeal, which kept each finding from becoming precedent, and did not record the pattern as a finding about the scheme. For years each challenge ended in a settled case; the institution that ran the scheme never revised the rule. The scheme was halted only when a court case forced it, and the institutional change came after that, from a Royal Commission, not from the operator's own machinery."
       },
       "theMissingRecord": "A written record of the income-averaging policy: where it came from, what it assumed, and what would force a review of it. The 2014 advice was enough to force one. So was the first tribunal decision against a debt. Either would have put the policy, and the scheme's authority to raise debts under it, under review. STD-08 §2.3 sets a deadline for that review.",
       "diagnosticStudy": {
@@ -289,7 +294,7 @@
           "date": "2017-04-10"
         },
         {
-          "label": "Amato v Commonwealth of Australia, Federal Court consent orders",
+          "label": "Amato v Commonwealth of Australia (VID611/2019), Federal Court consent orders",
           "kind": "court",
           "date": "2019-11-27"
         },
@@ -298,6 +303,12 @@
           "href": "https://www.judgments.fedcourt.gov.au/judgments/Judgments/fca/single/2021/2021fca0634",
           "kind": "court",
           "date": "2021-06-11"
+        },
+        {
+          "label": "Commonwealth Ombudsman, Services Australia's Income Compliance Program",
+          "href": "https://ombudsman.gov.au/__data/assets/pdf_file/0030/286545/Services-Australias-Income-Compliance-Report.pdf",
+          "kind": "regulator",
+          "date": "2021-04-06"
         }
       ]
     },
@@ -306,22 +317,23 @@
       "title": "The childcare benefits scandal",
       "system": "Risk-scored fraud detection on childcare benefit claims, with an all-or-nothing rule that reclaimed the entire benefit for any irregularity and an intent label that barred repayment arrangements.",
       "jurisdiction": "Netherlands · Belastingdienst/Toeslagen",
-      "period": "Roughly 2012 to 2019",
+      "period": "Apr 2013 to Oct 2019",
       "scale": "More than 30,000 parents wrongly accused of fraud and made to repay benefits, often tens of thousands of euros; children placed in care; the cabinet resigned.",
-      "timeToHalt": "About seven years",
+      "timeToHalt": "Six years and six months",
       "haltSpan": {
-        "from": "2012",
+        "from": "2013-04",
         "to": "2019-10-23"
       },
-      "timeToHaltDays": 2670,
+      "timeToHaltDays": 2382,
       "haltedBy": "The Council of State reversing its own case law in October 2019, then a parliamentary inquiry.",
       "errorsCarriedBy": "Parents, more than 30,000 of them, made to repay benefits, often tens of thousands of euros, without being told why they had been flagged. The people working the review queue saw the pattern first and had no standing to raise it.",
       "published": "2026-09-17T00:00:00Z",
+      "updated": "2026-12-22T00:00:00Z",
       "summary": "A fraud-detection system whose risk score was treated as a finding, whose reasons were withheld from the people it flagged and from the courts that reviewed them, and whose harshest rule was upheld by the highest administrative court for years before that court changed its mind.",
-      "metaDescription": "The Dutch tax authority's risk scoring wrongly accused more than 30,000 parents of childcare-benefit fraud, about 2012 to 2019. Scored on six safeguards.",
+      "metaDescription": "The Dutch tax authority's risk scoring wrongly accused more than 30,000 parents of childcare-benefit fraud, 2013 to 2019. Scored on six safeguards.",
       "narrative": [
-        "After a 2013 fraud case involving Bulgarian nationals, the Dutch tax administration's benefits arm was set aggressive enforcement targets. A risk-classification model scored childcare benefit applications, and applications with high scores were pulled for manual review under a presumption of fraud. Reviewers applied a rule under which any irregularity, including a missing signature or a late payment to the childcare provider, could lead to the whole benefit for the year being reclaimed. Parents labeled with intent or gross negligence were denied repayment arrangements.",
-        "Parents who objected were not told why they had been flagged. Files provided to courts were incomplete; internal memos later showed that the administration knew its position in some cases was untenable and litigated anyway. The Council of State, the highest administrative court, upheld the all-or-nothing rule in its case law until October 23, 2019, when it reversed course and held that the administration had discretion it had never exercised.",
+        "In 2013, after a fraud case involving Bulgarian nationals, the Dutch tax administration's benefits arm was set aggressive enforcement targets. From April 2013 a risk-classification model scored childcare benefit applications every month, and applications with high scores were pulled for manual review under a presumption of fraud. The rule applied to them was older: the parliamentary inquiry traces it to a 2009 decision to read the law strictly. Reviewers applied a rule under which any irregularity, including a missing signature or a late payment to the childcare provider, could lead to the whole benefit for the year being reclaimed. Parents labeled with intent or gross negligence were denied repayment arrangements.",
+        "Parents who objected were not told why they had been flagged. Files provided to courts were incomplete; internal memos later showed that the administration knew its position in some cases was untenable and litigated anyway. The Council of State, the highest administrative court, upheld the all-or-nothing rule in its case law until October 23, 2019, when it reversed course and held that the administration had discretion it had never exercised. The risk model was last used the following month and was shut down for good in July 2020.",
         "The Dutch Data Protection Authority found in July 2020 that the administration had unlawfully processed applicants' nationality, including dual nationality, as a risk indicator, and fined it in December 2021. The parliamentary inquiry committee's report, Ongekend onrecht, unprecedented injustice, was published on December 17, 2020. The cabinet resigned over it on January 15, 2021. A redress operation is still running."
       ],
       "timeline": [
@@ -330,8 +342,8 @@
           "what": "After a fraud case, the benefits office is set aggressive enforcement targets."
         },
         {
-          "when": "2013–19",
-          "what": "A risk model scores childcare claims. High scores are reviewed under a presumption of fraud. Any irregularity, even a missing signature, can reclaim the whole year's benefit."
+          "when": "Apr 2013",
+          "what": "A risk model starts scoring childcare claims every month. High scores are reviewed under a presumption of fraud. Any irregularity, even a missing signature, can reclaim the whole year's benefit."
         },
         {
           "when": "To Oct 2019",
@@ -467,7 +479,7 @@
       ],
       "learningOutcome": {
         "verdict": "partial",
-        "finding": "The rule itself was eventually changed when the Council of State reversed its own case law, but only after seven years, and the reversal was a correction of the institution's legal position, not of the system that flagged the parents. The institution that ran the model never changed how it treated a risk score as evidence; the change came from the highest court overturning its own precedent, then a parliamentary inquiry, then a cabinet resignation. Redress is still running. The failure was visible and contested; changing the institution took the fall of the cabinet."
+        "finding": "The rule itself was eventually changed when the Council of State reversed its own case law, but only after more than six years, and the reversal was a correction of the institution's legal position, not of the system that flagged the parents. The institution that ran the model never changed how it treated a risk score as evidence; the change came from the highest court overturning its own precedent, then a parliamentary inquiry, then a cabinet resignation. Redress is still running. The failure was visible and contested; changing the institution took the fall of the cabinet."
       },
       "theMissingRecord": "A published record of who may challenge a fraud flag, what evidence counts, and what standard the challenge is decided against. STD-02 §8.2 would have made the administration say which question it was answering: whether the rule was applied as written, whether the rule was right, or whether the evidence supported the flag. STD-02 §1.1 and §1.3 would have required the reasons and evidence for each flag to be recorded with it and given when it was made.",
       "diagnosticStudy": {
@@ -498,7 +510,8 @@
         {
           "label": "Parlementaire ondervragingscommissie Kinderopvangtoeslag, Ongekend onrecht",
           "kind": "parliament",
-          "date": "2020-12-17"
+          "date": "2020-12-17",
+          "href": "https://www.houseofrepresentatives.nl/sites/default/files/atoms/files/verslag_pok_definitief-en-gb.docx.pdf"
         },
         {
           "label": "Autoriteit Persoonsgegevens, De verwerking van de nationaliteit van aanvragers van kinderopvangtoeslag",
@@ -508,13 +521,20 @@
         {
           "label": "Raad van State, ECLI:NL:RVS:2019:3535 and 3536, reversal of the all-or-nothing case law",
           "kind": "court",
-          "date": "2019-10-23"
+          "date": "2019-10-23",
+          "href": "https://www.raadvanstate.nl/@118168/belastingdienst-maatwerk-bij-toeslagen/"
         },
         {
           "label": "Amnesty International, Xenophobic Machines",
           "href": "https://www.amnesty.org/en/documents/eur35/4686/2021/en/",
           "kind": "ngo",
           "date": "2021-10-25"
+        },
+        {
+          "label": "State Secretary for Finance, letter to the House of Representatives on the risk-classification model (Kamerstuk 31 066, nr. 923)",
+          "href": "https://zoek.officielebekendmakingen.nl/kst-31066-923.pdf",
+          "kind": "parliament",
+          "date": "2021-11-26"
         }
       ]
     },
@@ -527,23 +547,24 @@
       "scale": "More than 900 prosecutions; hundreds imprisoned, bankrupted, or both; the inquiry's first volume links at least thirteen suicides to the scandal and identifies roughly 10,000 eligible for redress.",
       "timeToHalt": "About twenty years",
       "haltSpan": {
-        "from": "1999",
+        "from": "1999-09",
         "to": "2019-12-16"
       },
-      "timeToHaltDays": 7473,
+      "timeToHaltDays": 7397,
       "haltedBy": "A group of 555 subpostmasters in civil litigation, then the Court of Appeal, then an Act of Parliament quashing convictions in bulk.",
       "errorsCarriedBy": "Subpostmasters, who were contractually liable for the shortfalls Horizon reported, and were then investigated and prosecuted by the operator on that evidence. Each was told the system was robust and that no one else had complained.",
       "published": "2026-09-17T00:00:00Z",
+      "updated": "2026-12-22T00:00:00Z",
       "summary": "A system whose output was admitted as evidence of a crime under a legal presumption that computers work, whose known defects were logged by the supplier and withheld from defendants, and whose operator could not afford, contractually or reputationally, to find that it was wrong.",
       "metaDescription": "The UK Post Office used Horizon accounting data to prosecute more than 900 subpostmasters from 1999 to 2015, despite known defects. Scored on six safeguards.",
       "narrative": [
-        "Horizon, built by ICL and then Fujitsu, was rolled out to Post Office branches from 1999. Subpostmasters were contractually liable for shortfalls the system reported. When it reported them, the Post Office investigated, and where it chose to, prosecuted, using its own power to bring private prosecutions. Between 1999 and 2015 it brought more than 700 prosecutions itself; other prosecutors brought more on the same evidence. Defendants who said the system was wrong were told it was robust and that no one else had complained.",
+        "Horizon, built by ICL and then Fujitsu, was rolled out to Post Office branches from about September 1999. Subpostmasters were contractually liable for shortfalls the system reported. When it reported them, the Post Office investigated, and where it chose to, prosecuted, using its own power to bring private prosecutions. Between 1999 and 2015 it brought more than 700 prosecutions itself; other prosecutors brought more on the same evidence. Defendants who said the system was wrong were told it was robust and that no one else had complained.",
         "Fujitsu kept a known error log recording bugs that produced phantom shortfalls, and its engineers had remote access that could alter branch accounts without the subpostmaster's knowledge. Neither fact was disclosed to defendants. In Bates v Post Office, the Horizon Issues judgment of December 2019 found that the system had contained bugs, errors and defects capable of causing the discrepancies, and that the Post Office's position had been, in the judge's phrase, the equivalent of asserting the earth is flat.",
         "The Court of Appeal quashed 39 convictions in April 2021, finding that the prosecutions were an affront to the conscience of the court. The Post Office (Horizon System) Offences Act 2024 quashed the remainder by statute. The statutory inquiry chaired by Sir Wyn Williams published its first volume, on human impact and compensation, on July 8, 2025."
       ],
       "timeline": [
         {
-          "when": "1999",
+          "when": "Sep 1999",
           "what": "Horizon is rolled out to Post Office branches. Subpostmasters are liable for the shortfalls it reports."
         },
         {
@@ -714,7 +735,7 @@
       "sources": [
         {
           "label": "Bates & Others v Post Office Ltd (No 6: Horizon Issues) [2019] EWHC 3408 (QB)",
-          "href": "https://www.bailii.org/ew/cases/EWHC/QB/2019/3408.html",
+          "href": "https://www.judiciary.uk/wp-content/uploads/2019/12/bates-v-post-office-judgment.pdf",
           "kind": "court",
           "date": "2019-12-16"
         },
@@ -726,7 +747,7 @@
         },
         {
           "label": "Post Office Horizon IT Inquiry, Volume 1: Human Impact and Compensation",
-          "href": "https://www.postofficehorizoninquiry.org.uk/",
+          "href": "https://www.postofficehorizoninquiry.org.uk/sites/default/files/2025-07/Post%20Office%20Horizon%20IT%20Inquiry%20Final%20Report%20Volume%201%20-%20Accessible%20Version.pdf",
           "kind": "inquiry",
           "date": "2025-07-08"
         },
@@ -751,15 +772,16 @@
         "to": "2020-08-17"
       },
       "timeToHaltDays": 4,
-      "haltedBy": "The Secretary of State, after Scotland had already reversed its equivalent and universities had begun allocating places on the model's grades.",
+      "haltedBy": "Ofqual's own board, by its chair's account to Parliament, with the Secretary of State's agreement and after Scotland had already withdrawn its equivalent model.",
       "errorsCarriedBy": "Students in large cohorts at state schools, where the model overrode teachers' grades most. They could appeal only through their school, and not on the ground that the model had ranked them wrongly. Small classes were exempt.",
       "published": "2026-09-17T00:00:00Z",
+      "updated": "2026-12-22T00:00:00Z",
       "summary": "The one case in the casebook where correction was fast, which is what makes it useful. The model's accuracy for any one student was never shown. No appeal let a student argue it was wrong about them. The halt worked only because it came before anyone had come to depend on the grades.",
       "metaDescription": "In August 2020, Ofqual's model lowered about 39% of England's A-level grades below teacher assessments. It was withdrawn in four days. Scored on six safeguards.",
       "narrative": [
         "When the 2020 exams were canceled, the Secretary of State directed Ofqual to award grades and to ensure the distribution was broadly similar to previous years. Schools submitted a centre-assessed grade and a rank order for each student. Ofqual's model then fitted each school's grade distribution from the previous three years, adjusted for the cohort's prior attainment, to the rank order. Where a subject cohort at a school was five or fewer, the teacher's grade was used as submitted; between five and fifteen, a blend.",
         "Results were issued on August 13. The regulator's interim report published the same day acknowledged that the model could not be validated against outcomes for individual students, since none existed, and that its aggregate agreement with past distributions was the design target rather than a measurement of accuracy. Students could appeal only through their school, on grounds of administrative error or, under a policy announced two days before results and withdrawn two days after, a higher mock grade. There was no ground of appeal that the model had ranked the student wrongly.",
-        "Scotland's regulator had already withdrawn its equivalent model on August 11. On August 17 Ofqual and the Department for Education announced that centre-assessed grades would stand. The Office for Statistics Regulation's review, published in March 2021, concluded that the model's limitations were understood by those building it and that the failure was in how the choices were made, explained, and opened to challenge."
+        "Scotland's regulator had already withdrawn its equivalent model on August 11. Ofqual's chair later told the Education Committee that its board decided on the evening of Sunday, August 16, to go back to the grades schools had submitted, and that the Secretary of State had come to accept it. On August 17, 2020, Ofqual and the Department for Education announced that centre-assessed grades would stand. The Office for Statistics Regulation's review, published in March 2021, concluded that the model's limitations were understood by those building it and that the failure was in how the choices were made, explained, and opened to challenge."
       ],
       "timeline": [
         {
@@ -863,7 +885,7 @@
         {
           "variable": "correction",
           "verdict": "drifted",
-          "finding": "The halt existed and was thrown. It was not the operator's; it was ministerial, taken under public pressure, and after a neighboring jurisdiction had gone first. A correction that works when a minister chooses to use it is real, but it is not a halt the operator had tested in advance, with a named owner and a threshold set beforehand.",
+          "finding": "The halt existed and was thrown. Ofqual's board decided it over a weekend, under public pressure, and after a neighboring jurisdiction had gone first. A correction improvised in a crisis is real, but it is not a halt the operator had tested in advance, with a named owner and a threshold set beforehand.",
           "clauses": [
             {
               "standard": "STD-06",
@@ -879,7 +901,7 @@
       ],
       "learningOutcome": {
         "verdict": "absorbed",
-        "finding": "The decision was reversed (every model-based grade was replaced within four days), but no institution's machinery was revised by the failure. The reversal changed the operative decision rule for the affected cohort: model-based grades were replaced, so the halt was more than a reversal of individual decisions. What did not change was the institution's machinery. Ofqual and the Department for Education withdrew the model rather than correcting the rule that generated the harm, the practice of checking a model against whole-cohort results and then applying it to individual students was never revisited inside the institution, and the subsequent approach moved to teacher judgment. A minister ordered the halt under public pressure after a neighboring jurisdiction had gone first: an emergency reversal, not a halt the operator had set in advance. The office that reviewed the episode was the statistics regulator, external to the operator."
+        "finding": "The decision was reversed (every model-based grade was replaced within four days), but no institution's machinery was revised by the failure. The reversal changed the operative decision rule for the affected cohort: model-based grades were replaced, so the halt was more than a reversal of individual decisions. What did not change was the institution's machinery. Ofqual and the Department for Education withdrew the model rather than correcting the rule that generated the harm, the practice of checking a model against whole-cohort results and then applying it to individual students was never revisited inside the institution, and the subsequent approach moved to teacher judgment. The regulator's board made the decision under public pressure, after a neighboring jurisdiction had gone first: an emergency reversal, not a halt the operator had set in advance. The office that reviewed the episode was the statistics regulator, external to the operator."
       },
       "theMissingRecord": "A threshold set in advance, with the action that follows if it is crossed. Under STD-06 §2.2, that means saying before release what share of downgrades, or what gap between school types, would stop it. Had that number existed, the halt on August 17 would have been a planned halt, not a reversal under pressure.",
       "remediation": {
@@ -908,6 +930,18 @@
           "date": "2020-08-13"
         },
         {
+          "label": "Department for Education and Ofqual, GCSE and A level students to receive centre assessment grades",
+          "href": "https://www.gov.uk/government/news/gcse-and-a-level-students-to-receive-centre-assessment-grades",
+          "kind": "operator",
+          "date": "2020-08-17"
+        },
+        {
+          "label": "House of Commons Education Committee, oral evidence from Ofqual, HC 254",
+          "href": "https://committees.parliament.uk/oralevidence/790/html/",
+          "kind": "parliament",
+          "date": "2020-09-02"
+        },
+        {
           "label": "Office for Statistics Regulation, Ensuring statistical models command public confidence: lessons learned from the 2020 A level and GCSE grades",
           "href": "https://osr.statisticsauthority.gov.uk/publication/ensuring-statistical-models-command-public-confidence/",
           "kind": "regulator",
@@ -929,23 +963,24 @@
       "scale": "No unlawful discrimination found. The regulator's finding was that applicants, and the bank's own staff, could not explain individual outcomes, and that the reconsideration path that existed was a barrier.",
       "timeToHalt": "About seventeen months to a policy change; the model was not withdrawn.",
       "haltSpan": {
-        "from": "2019-11",
+        "from": "2019-11-07",
         "to": "2021-03-23"
       },
-      "timeToHaltDays": 494,
-      "haltedBy": "Nobody. The issuer changed its policies after a regulator's investigation found the process, not the model, deficient.",
+      "timeToHaltDays": 502,
+      "haltedBy": "Nobody. The bank dropped a six-month wait within days of the first complaints, and Apple announced joint accounts a month after the regulator reported.",
       "errorsCarriedBy": "Spouses whose finances were shared but whose credit histories were not, offered lower limits with reconsideration gated behind a six-month wait. The bank's customer service staff took the complaints with no explanation to give.",
       "published": "2026-09-17T00:00:00Z",
+      "updated": "2026-12-22T00:00:00Z",
       "summary": "The case to read the others against. The model was examined and cleared; the failure was that the person on the receiving end had no reasons and no working route, and the people answering the phone had neither either. Four of the six safeguards held. The two that did not, evidence and standing, are the two the contestability standard (STD-02) exists for.",
       "metaDescription": "In 2021, New York's regulator found Apple Card's limits broke no fair lending law. Applicants got no reasons or working appeal. Scored on six safeguards.",
       "narrative": [
         "In November 2019, several applicants reported publicly that they had been offered credit limits many times higher than their spouses', despite shared finances and, in some cases, the spouse's better credit history. Customer service representatives could not explain the outcomes and, by the applicants' accounts, said the algorithm had decided. The New York Department of Financial Services opened an investigation.",
         "The Department's report, published in March 2021, found that the underwriting model did not use sex or marital status and that the outcomes could be explained by differences in the applicants' individual credit files, including that a spouse who was an authorized user on the other's accounts had a thinner history. It found no violation of fair lending law. It also found that neither applicants nor the bank's staff had been able to obtain that explanation at the time, that requesting a higher limit had carried a six-month wait removed only after the November 2019 complaints, and that the bank's reliance on individual credit data disadvantaged spouses whose finances were shared but whose credit histories were not.",
-        "The issuer removed the six-month wait within days of the November 2019 complaints, and after the report added the ability for spouses to share an account and build credit jointly. The model was not changed."
+        "The bank removed the six-month wait within days of the November 2019 complaints. On April 20, 2021, four weeks after the report, Apple announced that spouses could share an account and build credit jointly. The report records no change to the model."
       ],
       "timeline": [
         {
-          "when": "Nov 2019",
+          "when": "Nov 7, 2019",
           "what": "Applicants report credit limits many times higher than their spouses', despite shared finances."
         },
         {
@@ -966,8 +1001,8 @@
           "what": "It also finds that neither applicants nor the bank's staff could get that explanation at the time."
         },
         {
-          "when": "2021",
-          "what": "The issuer adds joint accounts for spouses. The model is not changed."
+          "when": "Apr 2021",
+          "what": "Apple announces joint accounts for spouses. The report records no change to the model."
         }
       ],
       "findings": [
@@ -1046,7 +1081,7 @@
         {
           "variable": "correction",
           "verdict": "held",
-          "finding": "The issuer changed its policies within months of the report. It could make the change without a court, and it did. It took a regulator to prompt it; that it happened at all is the difference between this case and the other four.",
+          "finding": "The six-month wait went within days of the complaints, and joint accounts were announced a month after the report. The issuer could make the changes without a court, and it did. It took public complaints and a regulator to prompt them; that they happened at all is the difference between this case and the other four.",
           "clauses": [
             {
               "standard": "STD-02",
@@ -1058,7 +1093,7 @@
       ],
       "learningOutcome": {
         "verdict": "learned",
-        "finding": "The institution revised its machinery. The issuer had already removed the six-month wait within days of the November 2019 complaints and begun reconsidering limits within days; after the regulator found the process deficient, it changed the product so that spouses could share an account and build credit jointly. The model was not changed, and the reconsideration that existed never answered against a stated standard — no route gave an applicant reasons naming the inputs that moved the limit. This is the only case in the casebook where the correction was exercised by the operator rather than imposed from outside, and that is what made the episode end in institutional change rather than in settled cases."
+        "finding": "The institution revised its machinery. The issuer had already removed the six-month wait within days of the November 2019 complaints and begun reconsidering limits within days; after the regulator found the process deficient, it changed the product so that spouses could share an account and build credit jointly. The report records no change to the model, and the reconsideration that existed never answered against a stated standard — no route gave an applicant reasons naming the inputs that moved the limit. This is the only case in the casebook where the operator changed its own process rather than only withdrawing a result or being made to stop, and that is what made the episode end in institutional change rather than in settled cases."
       },
       "theMissingRecord": "A record of who can challenge a credit-limit decision: that an applicant may ask for reasons, that the reasons name the inputs that moved the limit, and that a reconsideration is answered within a deadline. STD-02 §8.1 and §8.5 describe a process the issuer's policies never stated at the time.",
       "remediation": {
@@ -1081,10 +1116,16 @@
       },
       "sources": [
         {
-          "label": "New York State Department of Financial Services, Report on Apple Card Investigation",
+          "label": "New York State Department of Financial Services, Report on Apple Card Investigation, announcement of findings",
           "href": "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr202103231",
           "kind": "regulator",
           "date": "2021-03-23"
+        },
+        {
+          "label": "Apple, Apple introduces Apple Card Family",
+          "href": "https://www.apple.com/newsroom/2021/04/apple-introduces-apple-card-family-enabling-people-to-share-apple-card-and-build-credit-together/",
+          "kind": "operator",
+          "date": "2021-04-20"
         }
       ]
     }
