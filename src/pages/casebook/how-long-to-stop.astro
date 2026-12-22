@@ -1,0 +1,109 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CitationBlock from "../../components/CitationBlock.astro";
+import PageIntro from "../../components/PageIntro.astro";
+import SectionBlock from "../../components/SectionBlock.astro";
+import TimeToHaltBars from "../../components/TimeToHaltBars.astro";
+import { haltComparison, haltRows } from "../../content/halt-comparison";
+import { derivePublicationMetadata } from "../../utils/publication";
+
+const {
+  permalink,
+  title,
+  pageDescription,
+  published,
+  answer,
+  contrast,
+  counting,
+  earlierWork,
+} = haltComparison;
+const publication = derivePublicationMetadata({ permalink, published });
+---
+
+<BaseLayout
+  title={title}
+  description={pageDescription}
+  publishedTime={published}
+>
+  <PageIntro
+    eyebrow="Casebook"
+    title={title}
+    description={answer}
+    anchorLinks={[]}
+  >
+    <Fragment slot="actions">
+      <a class="button ghost" href="/casebook">The cases, scored</a>
+    </Fragment>
+  </PageIntro>
+
+  <SectionBlock
+    id="comparison"
+    title="Five systems, longest first"
+    description={contrast}
+  >
+    <div
+      class="mapping-table__wrapper"
+      tabindex="0"
+      role="region"
+      aria-label="How long each system ran before it was stopped"
+    >
+      <table class="mapping-table mapping-table--stack">
+        <thead>
+          <tr>
+            <th scope="col">System</th>
+            <th scope="col">Started</th>
+            <th scope="col">Stopped</th>
+            <th scope="col">Days</th>
+            <th scope="col">Who stopped it</th>
+            <th scope="col">Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            haltRows.map(({ entry, started, stopped, days, source }) => (
+              <tr>
+                <th scope="row">
+                  <a href={`/casebook/${entry.slug}`}>{entry.title}</a>
+                </th>
+                <td data-label="Started">{started}</td>
+                <td data-label="Stopped">{stopped}</td>
+                <td data-label="Days">{days}</td>
+                <td data-label="Who stopped it">{entry.haltedBy}</td>
+                <td data-label="Source">
+                  {source.href ? (
+                    <a href={source.href}>{source.label}</a>
+                  ) : (
+                    source.label
+                  )}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <TimeToHaltBars id="how-long-to-stop" />
+  </SectionBlock>
+
+  <SectionBlock id="counting" title="How the days are counted" variant="alt">
+    <div class="case-narrative">
+      {counting.map((paragraph) => <p>{paragraph}</p>)}
+      <p>
+        The dates are also served as <a href="/api/casebook.json">JSON</a>.
+      </p>
+    </div>
+  </SectionBlock>
+
+  <SectionBlock id="earlier-work" title="The closest earlier work">
+    <div class="case-narrative">
+      <p>{earlierWork.credit}</p>
+      <p><a href={earlierWork.href}>{earlierWork.title}</a> (FAccT 2024)</p>
+    </div>
+    <CitationBlock
+      title={title}
+      permalink={permalink}
+      publication={publication}
+    />
+  </SectionBlock>
+</BaseLayout>
