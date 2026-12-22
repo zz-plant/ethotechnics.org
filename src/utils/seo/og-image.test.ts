@@ -164,7 +164,7 @@ describe("share cards", () => {
     });
     expect(svg).toContain("Robodebt");
     expect(svg).toContain("470,000");
-    expect(svg).toContain("3 years 4 months");
+    expect(svg).toContain("4 years 5 months");
     expect(svg).toContain("SIX SAFEGUARDS");
     // Cards use plain words, not the casebook's coined terms.
     expect(svg).toContain(">Challenge<");
@@ -202,7 +202,7 @@ describe("share cards", () => {
 
   it("describes data cards in alt text and leaves the rest to the layout", () => {
     expect(describeOgCard({ path: "/casebook/robodebt" })).toBe(
-      "Robodebt, casebook entry. About 470,000 debts raised unlawfully. 3 years 4 months before it was stopped. Six safeguards scored: 4 failed, 2 drifted.",
+      "Robodebt, casebook entry. About 470,000 debts raised unlawfully. 4 years 5 months before it was stopped. Six safeguards scored: 4 failed, 2 drifted.",
     );
     const chart = describeOgCard({ path: "/" }) ?? "";
     expect(chart).toContain("Post Office Horizon, about 20 years");
