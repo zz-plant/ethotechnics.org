@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+import { WRANGLER_CONFIG } from "../scripts/deploy-and-check";
 
 const loadAstroConfig = async () => {
   const configModule = await import(
@@ -51,9 +52,11 @@ describe("deployment configuration", () => {
       scripts?: Record<string, string>;
     };
 
+    // The deploy script checks the live site and undoes a broken deploy.
     expect(packageJson.scripts?.deploy).toContain(
-      "--config dist/server/wrangler.json",
+      "bun run scripts/deploy-and-check.ts",
     );
+    expect(WRANGLER_CONFIG).toBe("dist/server/wrangler.json");
     expect(packageJson.scripts?.["deploy:preview"]).toContain(
       "--config dist/server/wrangler.json",
     );
@@ -62,7 +65,7 @@ describe("deployment configuration", () => {
     );
     expect(packageJson.scripts?.build).toContain("bun run patch:cf-worker");
 
-    // Deployment is manual via `bun run deploy`; there is no legacy GitHub
+    // Workers Builds runs `bun run deploy`; there is no legacy GitHub
     // Actions workflow in this repo.
     expect(await Bun.file(".github/workflows/deploy.yml").exists()).toBe(false);
   });
