@@ -110,9 +110,9 @@ components:
   home-concern:
     textColor: "{colors.ink}"
     padding: "{spacing.6} 0"
-  home-reading:
+  home-route:
     textColor: "{colors.ink}"
-    padding: "{spacing.6} 0"
+    padding: "{spacing.5} 0"
   home-evidence:
     backgroundColor: "{colors.proof-bg}"
     textColor: "{colors.proof-text}"
@@ -190,9 +190,9 @@ Sans distinguishes controls and metadata. Instrument Serif was removed at the ow
 ### Hierarchy
 
 - **Display:** The homepage h1 uses the frontmatter display role, with its second block in rust italic.
-  Its measure is 15ch on desktop and 18ch at the stacked breakpoint.
+  Its measure is 19ch on desktop and 18ch at the stacked breakpoint.
 - **Headline:** Homepage section h2 headings use the headline role and balanced wrapping.
-- **Reading title:** The linked reading rows use this role; the closing heading reuses its size.
+- **Reading title:** The closing heading uses this size.
 - **Title:** Argument headings and the self-test heading use the platform serif title role. The
   evidence mechanism heading uses the same size at weight 400 and line-height 1.4.
 - **Body:** Shared reading uses the body role. The homepage lead uses the shared xl size at 1.55,
@@ -213,15 +213,14 @@ The homepage uses the shared 1180px content container and fluid side gutter
 Small spacing steps are fixed on a 4px grid; large steps remain fluid as recorded in the frontmatter.
 Do not flatten them to their desktop endpoints.
 
-The opening pairs a wide thesis with a narrow marginal comparison; its lower band pairs a lead with
-a ruled action. Sections use asymmetric two-column introductions, full-width reading rows, and
+The opening pairs a wide headline from the Robodebt case with a narrow account of it; its lower band
+pairs a lead with a ruled action. Sections use asymmetric two-column introductions, full-width reading rows, and
 horizontal divisions. Most major homepage sections use spacing step 8 for vertical padding. The
 self-test invitation is sticky at 6rem on desktop; in-page destinations have a 6rem scroll margin.
 
-At 900px and below, the major columns stack, the marginal comparison hides, and the self-test
+At 900px and below, the major columns, route rows, and timeline stack, and the self-test
 invitation becomes static. Each concern row pairs heading/prose with a link in two columns until
-540px, then stacks; it has no separate subject label. At 540px,
-reading descriptions move below their titles with the SVG arrow beside the title; the evidence
+540px, then stacks; it has no separate subject label. At 540px, the evidence
 section uses step 5 padding and an 8px outward margin. Shared navigation has its own 1024px desktop
 breakpoint; do not substitute the homepage breakpoints for chrome behavior.
 
@@ -279,11 +278,20 @@ A platform-serif heading and muted explanation share a ruled row with a research
 columns become one at the phone breakpoint. A trailing Lucide SVG supplies the link arrow; no
 redundant subject label precedes the heading. Homepage arrows use SVG icons rather than text glyphs.
 
-### Reading rows
+### Route rows
 
-A whole-row anchor pairs a regular-weight serif title and small type label with a muted description and
-inline SVG arrow. A hairline separates rows. Hover shifts the link to sapphire and underlines the
-title; keyboard focus outlines the row. It becomes title/arrow followed by description on phones.
+One list sends a reader to the work in front of them. Each ruled row pairs a serif title link and
+trailing inline SVG arrow with a muted description, and some rows add one secondary link under the
+description. Hover shifts the title to sapphire and underlines it. Titles and descriptions stack at
+900px and below.
+
+### Timeline
+
+The evidence passage opens on what the department was told about Robodebt and how long the scheme
+ran. One grid column is one month, so the rust bar is drawn to scale. What the department was told
+sits above the bar and what the scheme did sits below it. At 900px and below the same list stacks,
+with the bar down its side. `src/components/home/robodebt-run.test.ts` holds the dates and figures to
+the case in `src/data/casebook.json`.
 
 ### Evidence passage
 
@@ -297,7 +305,8 @@ Six semantic fieldsets form a ruled list. Route-local rules define the fieldsets
 wrapping flex choices, hidden native radios, and label focus. Choices use small rounded rectangles
 with a minimum 44px height; checked choices take the shared primary button colors. A yes answer changes the
 question's top rule to the accent; no and not-sure use the warning status color. A visible outline
-tracks keyboard focus on the associated label. The result begins beneath a stronger ink rule.
+tracks keyboard focus on the associated label. A rust dot and a short label under each question give
+Robodebt's score on the same variable: filled for failed, open for weak. The result begins beneath a stronger ink rule.
 
 ## Do's and Don'ts
 

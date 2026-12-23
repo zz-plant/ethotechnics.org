@@ -1,0 +1,26 @@
+---
+/**
+ * What the department was told about Robodebt, over how long the rule ran.
+ * One grid column is one month, January 2014 to December 2019, so the bar's
+ * length is the scheme's; the placement is in home-revamp.css. On narrower
+ * screens the same list stacks, with the bar down its side.
+ *
+ * Dates and figures come from the Robodebt case in src/data/casebook.json.
+ * robodebt-run.test.ts fails when the two disagree.
+ */
+import { robodebtRun } from "./robodebt-run";
+---
+
+<figure class="robodebt-run">
+  <figcaption>What Robodebt was told, and how long it kept going.</figcaption>
+  <ol>
+    {
+      robodebtRun.map((event) => (
+        <li class={`robodebt-run__${event.id}`} data-running={event.running}>
+          <strong>{event.when}</strong>
+          <span>{event.what}</span>
+        </li>
+      ))
+    }
+  </ol>
+</figure>

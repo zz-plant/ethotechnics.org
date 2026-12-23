@@ -2,11 +2,11 @@
 import { Icon } from "astro-icon/components";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import EditorialFigure from "../components/EditorialFigure.astro";
+import RobodebtTimeline from "../components/home/RobodebtTimeline.astro";
 import SelfTest from "../components/home/SelfTest.astro";
 import { cases } from "../content/casebook";
 import { evalsContent } from "../content/evals";
 import { institutionalBenchmarksContent } from "../content/institutional-benchmarks";
-import { tier1Checks } from "../harness/checks";
 import "../styles/components/home-revamp.css";
 
 const { benchmarks, empiricalRuns, uncovered } = institutionalBenchmarksContent;
@@ -46,51 +46,56 @@ const requirements = [
   },
 ];
 
-const publishedRoutes = [
-  {
-    href: "/evals/benchmarks",
-    title: "Run the six institutional benchmarks",
-    description: `${benchmarks.length} runnable Inspect AI tasks (${totalEpisodes} synthetic episodes) with observed-state graders and scripted controls for silent errors, reversal friction, off-books labor, edge cases, effort displacement, and rule revision.`,
-    kind: "Inspect AI · Python",
-  },
-  {
-    href: "/evals",
-    title: "Use the governance eval suites",
-    description: `${evalsContent.suites.length} domain eval suites and ${tier1Checks.length} automated checks for testing authority limits, appeal deadlines, and halt readiness on deployed systems.`,
-    kind: "Eval suites",
-  },
-  {
-    href: "/diagnostics",
-    title: "Check a workflow or decision log",
-    description:
-      "Browser diagnostics ordered by what you bring: a workflow to audit, workload ratings to map, a decision log to check for conformance, or a decision made about you.",
-    kind: "Browser diagnostics",
-  },
-  {
-    href: "/standards",
-    title: "Inspect the draft standards and theory",
-    description: `Draft clauses and JSON schemas for time-limited authorization, appeal deadlines, and decision records, paired with essays on hidden work and ${cases.length} scored public failures.`,
-    kind: "Draft standards & research",
-  },
-];
-
+// One chooser. The person a system decided about comes first; `also` keeps the
+// eval suites, the draft standards, and the theory one click from this page.
 const doors = [
-  {
-    href: "/evals/benchmarks",
-    who: "I evaluate AI agents or build benchmarks",
-  },
-  { href: "/roles/engineering", who: "I build automated decision systems" },
-  { href: "/roles/audit", who: "I audit or regulate them" },
-  { href: "/roles/executive", who: "I decide whether to deploy them" },
-  {
-    href: "/diagnostics/burden-modeler",
-    who: "My team absorbs their failures",
-  },
   {
     href: "/diagnostics/self-defense-tools",
     who: "A system decided something about me",
+    detail:
+      "Three checks: whether you can challenge the decision, whether an appeal can change it, and who can reverse it. Includes letters you can copy.",
   },
-  { href: "/research/scholarly-crossings", who: "I study these systems" },
+  {
+    href: "/diagnostics/burden-modeler",
+    who: "My team absorbs their failures",
+    detail:
+      "Rate the work a system creates for your team and see where it piles up.",
+  },
+  {
+    href: "/roles/executive",
+    who: "I decide whether to deploy them",
+    detail: "What a failed deployment would cost, before you commit to it.",
+  },
+  {
+    href: "/roles/engineering",
+    who: "I build automated decision systems",
+    detail:
+      "Decision logs, permissions that expire, and challenges the system has to answer.",
+    also: {
+      href: "/evals",
+      label: `${evalsContent.suites.length} eval suites for a deployed system`,
+    },
+  },
+  {
+    href: "/roles/audit",
+    who: "I audit or regulate them",
+    detail:
+      "Check a system from its decision and halt logs, not from what its operator says.",
+    also: { href: "/standards", label: "Draft standards and record formats" },
+  },
+  {
+    href: "/evals/benchmarks",
+    who: "I evaluate AI agents or build benchmarks",
+    detail:
+      "Six Inspect AI tasks you can run, with model scores and transcripts.",
+    also: { href: "#benchmarks", label: "Summary on this page" },
+  },
+  {
+    href: "/research/scholarly-crossings",
+    who: "I study these systems",
+    detail: "Where this work meets existing scholarship.",
+    also: { href: "/research/theory", label: "Theory essays" },
+  },
 ];
 
 function statusTone(status: string): string {
@@ -111,9 +116,231 @@ function statusTone(status: string): string {
   <section class="home-opening" aria-labelledby="home-heading">
     <div class="home-opening__composition">
       <h1 id="home-heading" class="home-opening__title">
-        Tests for how institutions handle
-        <span class="home-opening__turn">wrong automated decisions.</span>
+        A tribunal kept ruling the debts unlawful.
+        <span class="home-opening__turn">The system kept billing people.</span>
       </h1>
+      <div class="home-account">
+        <p>
+          From 2015 to 2019, Australia’s Robodebt scheme raised about 470,000
+          welfare debts that were not lawfully made. It averaged a year’s income
+          across two-week periods and billed people for the gap. Each ruling
+          fixed one debt. The rule stayed.
+        </p>
+        <a href="/casebook/robodebt"
+          >Read the Robodebt case <Icon
+            name="lucide:arrow-up-right"
+            aria-hidden="true"
+            width={16}
+            height={16}
+          /></a
+        >
+      </div>
+    </div>
+    <div class="home-opening__bottom">
+      <p class="home-opening__intro">
+        <strong>Ethotechnics</strong> scores automated systems and AI agents on two
+        things: how much cleanup work they push onto staff, claimants, and patients,
+        and whether someone harmed by a wrong decision can get it reversed and the
+        underlying rule changed.
+      </p>
+      <div class="home-opening__actions">
+        <a class="home-action" href="#check"
+          >Check a system you know <Icon
+            name="lucide:arrow-down"
+            aria-hidden="true"
+            width={16}
+            height={16}
+          /></a
+        >
+        <p>
+          If something is going wrong now, <a href="/triage"
+            >triage a failure in progress</a
+          >.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="record"
+    class="home-evidence"
+    aria-labelledby="mechanism-heading"
+  >
+    <RobodebtTimeline />
+    <div id="mechanism" class="home-evidence__mechanism">
+      <h2 id="mechanism-heading">Fixing one case leaves the cause intact.</h2>
+      <div>
+        <p>
+          A review can reverse a debt or a skilled-nursing denial without
+          requiring anyone to reconsider the rule behind it. In June 2024, 19
+          Medicare Advantage plans reversed 96.6% of appealed naviHealth denials
+          (1,520 of 1,573) while the review process stayed in place.
+        </p>
+        <div class="home-evidence__mechanism-links">
+          <a href="/mechanisms/patterns/policy-review-triggers"
+            >Policy review triggers <Icon
+              name="lucide:arrow-up-right"
+              aria-hidden="true"
+              width={16}
+              height={16}
+            /></a
+          >
+          <a href="/evals/benchmarks#revision_cost"
+            >Revision-Cost Test <Icon
+              name="lucide:arrow-up-right"
+              aria-hidden="true"
+              width={16}
+              height={16}
+            /></a
+          >
+          <a href="/casebook/healthcare-ai"
+            >Healthcare AI casebook <Icon
+              name="lucide:arrow-up-right"
+              aria-hidden="true"
+              width={16}
+              height={16}
+            /></a
+          >
+        </div>
+      </div>
+    </div>
+    <div id="casebook" class="home-evidence__sources">
+      <p>
+        The casebook examines {cases.length} public failures across welfare, policing,
+        credit, and public administration, alongside healthcare AI cases. Courts,
+        inquiries, and regulators established the facts. The framework’s scores are
+        the author’s interpretation.
+      </p>
+      <a href="/casebook"
+        >Open the casebook <Icon
+          name="lucide:arrow-up-right"
+          aria-hidden="true"
+          width={16}
+          height={16}
+        /></a
+      >
+    </div>
+  </section>
+
+  <section id="check" class="home-check" aria-labelledby="home-check-heading">
+    <div class="home-check__invitation">
+      <h2 id="home-check-heading">Check a system you know.</h2>
+      <p>
+        Pick one system that decides benefits, claims, schedules, loans, or
+        fraud alerts. These six questions test whether the people around it can
+        still question, interrupt, and change what it does.
+      </p>
+      <p>
+        Robodebt failed four of the six and was weak on the other two.
+        <a href="/casebook/robodebt#scoring">See how it was scored</a>
+      </p>
+      <p class="home-check__note">
+        Your answers stay in your browser. You can copy a link to the result.
+      </p>
+    </div>
+    <SelfTest />
+  </section>
+
+  <section class="home-routes" aria-labelledby="home-routes-heading">
+    <header class="home-section-intro">
+      <h2 id="home-routes-heading">Start with the work in front of you.</h2>
+    </header>
+    <ul>
+      {
+        doors.map((door) => (
+          <li class="home-route">
+            <h3>
+              <a href={door.href}>
+                <span>{door.who}</span>
+                <Icon
+                  name="lucide:arrow-up-right"
+                  aria-hidden="true"
+                  width={16}
+                  height={16}
+                />
+              </a>
+            </h3>
+            <div>
+              <p>{door.detail}</p>
+              {door.also && <a href={door.also.href}>{door.also.label}</a>}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="home-routes__more">
+      <a href="/use-cases">Which systems this is for</a>
+      <a href="/diagnostics">All diagnostics, by what you can bring</a>
+    </div>
+  </section>
+
+  <section
+    id="requirements"
+    class="home-contribution"
+    aria-labelledby="home-requirements-heading"
+  >
+    <header class="home-section-intro">
+      <h2 id="home-requirements-heading">
+        Three requirements under evaluation
+      </h2>
+      <p>
+        The benchmarks, draft standards, and case scores test three operational
+        requirements against real workflows.
+      </p>
+    </header>
+    <div class="home-questions">
+      {
+        requirements.map((item) => (
+          <article class="home-question">
+            <div>
+              <h3>{item.title}</h3>
+              <p>{item.detail}</p>
+            </div>
+            <a href={item.href}>
+              <span>{item.link}</span>
+              <Icon
+                name="lucide:arrow-up-right"
+                aria-hidden="true"
+                width={16}
+                height={16}
+              />
+            </a>
+          </article>
+        ))
+      }
+    </div>
+    <p class="home-contribution__lineage">
+      This work builds on research in administrative burden, contestability,
+      resilience, and the distribution of power. Its proposals are open to
+      challenge.
+      <a href="/research/scholarly-crossings"
+        >Where it meets existing scholarship</a
+      >
+    </p>
+  </section>
+
+  <section
+    id="benchmarks"
+    class="home-benchmarks"
+    aria-labelledby="home-benchmarks-heading"
+  >
+    <header class="home-section-intro">
+      <h2 id="home-benchmarks-heading">
+        Six Inspect AI benchmarks for institutional boundaries
+      </h2>
+      <p>
+        {missingCount} of these {benchmarks.length} properties have weak or no coverage
+        in existing agent benchmark suites. Each task runs nine synthetic episodes
+        across three domains with deterministic observed-state graders and scripted
+        controls.
+      </p>
+    </header>
+    <div class="home-line">
+      <EditorialFigure
+        src="/images/editorial-boundary.jpg"
+        alt="Editorial architectural illustration showing a clean executive dashboard above a horizontal line and a crowded back-office archive of clerks sorting and correcting paper records below"
+        caption="Above the line: clean SLA dashboards and passing sandbox runs. Below the line: the unlogged human work that absorbs errors and keeps the numbers green."
+      />
       <aside class="home-margin" aria-label="What standard evals leave out">
         <p class="home-margin__heading">What standard evals leave out</p>
         <dl class="home-margin__ledger">
@@ -137,53 +364,6 @@ function statusTone(status: string): string {
         </p>
       </aside>
     </div>
-    <div class="home-opening__bottom">
-      <p class="home-opening__intro">
-        <strong>Ethotechnics</strong> scores automated systems and AI agents on two
-        things: how much cleanup work they push onto staff, claimants, and patients,
-        and whether someone harmed by a wrong decision can get it reversed and the
-        underlying rule changed.
-      </p>
-      <div class="home-opening__actions">
-        <a class="home-action" href="/evals/benchmarks"
-          >Inspect the six benchmarks <Icon
-            name="lucide:arrow-up-right"
-            aria-hidden="true"
-            width={16}
-            height={16}
-          /></a
-        >
-        <p>
-          If something is going wrong now, <a href="/triage"
-            >triage a failure in progress</a
-          >.
-        </p>
-      </div>
-    </div>
-    <EditorialFigure
-      src="/images/editorial-boundary.jpg"
-      alt="Editorial architectural illustration showing a clean executive dashboard above a horizontal line and a crowded back-office archive of clerks sorting and correcting paper records below"
-      caption="Above the line: clean SLA dashboards and passing sandbox runs. Below the line: the unlogged human work that absorbs errors and keeps the numbers green."
-      eager
-    />
-  </section>
-
-  <section
-    id="benchmarks"
-    class="home-benchmarks"
-    aria-labelledby="home-benchmarks-heading"
-  >
-    <header class="home-section-intro">
-      <h2 id="home-benchmarks-heading">
-        Six Inspect AI benchmarks for institutional boundaries
-      </h2>
-      <p>
-        {missingCount} of these {benchmarks.length} properties have weak or no coverage
-        in existing agent benchmark suites. Each task runs nine synthetic episodes
-        across three domains with deterministic observed-state graders and scripted
-        controls.
-      </p>
-    </header>
     <ol class="home-benchmark-grid">
       {
         benchmarks.map((benchmark) => (
@@ -256,209 +436,6 @@ function statusTone(status: string): string {
   </section>
 
   <section
-    id="requirements"
-    class="home-contribution"
-    aria-labelledby="home-requirements-heading"
-  >
-    <header class="home-section-intro">
-      <h2 id="home-requirements-heading">
-        Three requirements under evaluation
-      </h2>
-      <p>
-        The benchmarks, draft standards, and case scores test three operational
-        requirements against real workflows.
-      </p>
-    </header>
-    <div class="home-questions">
-      {
-        requirements.map((item) => (
-          <article class="home-question">
-            <div>
-              <h3>{item.title}</h3>
-              <p>{item.detail}</p>
-            </div>
-            <a href={item.href}>
-              <span>{item.link}</span>
-              <Icon
-                name="lucide:arrow-up-right"
-                aria-hidden="true"
-                width={16}
-                height={16}
-              />
-            </a>
-          </article>
-        ))
-      }
-    </div>
-    <p class="home-contribution__lineage">
-      This work builds on research in administrative burden, contestability,
-      resilience, and the distribution of power. Its proposals are open to
-      challenge.
-      <a href="/research/scholarly-crossings"
-        >Where it meets existing scholarship</a
-      >
-    </p>
-  </section>
-
-  <section id="record" class="home-evidence" aria-labelledby="record-heading">
-    <div class="home-evidence__opening">
-      <h2 id="record-heading">
-        <span>Rulings changed individual debts</span>
-        <span>while the rule kept running.</span>
-      </h2>
-      <div class="home-evidence__account">
-        <p>
-          From 2015 to 2019, Robodebt’s automated rule raised about 470,000
-          Australian welfare debts that were not lawfully made. A tribunal found
-          individual debts unlawful dozens of times. The rule kept running.
-        </p>
-        <a href="/casebook/robodebt"
-          >Read the Robodebt case <Icon
-            name="lucide:arrow-up-right"
-            aria-hidden="true"
-            width={16}
-            height={16}
-          /></a
-        >
-      </div>
-    </div>
-    <div id="mechanism" class="home-evidence__mechanism">
-      <h3 id="mechanism-heading">Fixing one case leaves the cause intact.</h3>
-      <div>
-        <p>
-          A review can reverse a debt or a skilled-nursing denial without
-          requiring anyone to reconsider the rule behind it. In June 2024, 19
-          Medicare Advantage plans reversed 96.6% of appealed naviHealth denials
-          (1,520 of 1,573) while the review process stayed in place.
-        </p>
-        <div class="home-evidence__mechanism-links">
-          <a href="/mechanisms/patterns/policy-review-triggers"
-            >Policy review triggers <Icon
-              name="lucide:arrow-up-right"
-              aria-hidden="true"
-              width={16}
-              height={16}
-            /></a
-          >
-          <a href="/evals/benchmarks#revision_cost"
-            >Revision-Cost Test <Icon
-              name="lucide:arrow-up-right"
-              aria-hidden="true"
-              width={16}
-              height={16}
-            /></a
-          >
-          <a href="/casebook/healthcare-ai"
-            >Healthcare AI casebook <Icon
-              name="lucide:arrow-up-right"
-              aria-hidden="true"
-              width={16}
-              height={16}
-            /></a
-          >
-        </div>
-      </div>
-    </div>
-    <div id="casebook" class="home-evidence__sources">
-      <p>
-        The casebook examines {cases.length} public failures across welfare, policing,
-        credit, and public administration, alongside healthcare AI cases. Courts,
-        inquiries, and regulators established the facts. The framework’s scores are
-        the author’s interpretation.
-      </p>
-      <a href="/casebook"
-        >Open the casebook <Icon
-          name="lucide:arrow-up-right"
-          aria-hidden="true"
-          width={16}
-          height={16}
-        /></a
-      >
-    </div>
-  </section>
-
-  <section class="home-library" aria-labelledby="home-library-heading">
-    <header class="home-section-intro">
-      <h2 id="home-library-heading">Where to begin</h2>
-    </header>
-    <div class="home-reading-list">
-      {
-        publishedRoutes.map((route) => (
-          <a class="home-reading" href={route.href}>
-            <div class="home-reading__name">
-              <h3>{route.title}</h3>
-              <span>{route.kind}</span>
-            </div>
-            <p>{route.description}</p>
-            <Icon
-              class="home-reading__arrow"
-              name="lucide:arrow-up-right"
-              aria-hidden="true"
-              width={20}
-              height={20}
-            />
-          </a>
-        ))
-      }
-    </div>
-    <div class="home-library__limits">
-      <p>
-        These standards are drafts with no legal force. Passing a synthetic
-        benchmark or a decision-log check does not establish that an institution
-        is well run.
-      </p>
-      <a href="/about#claims">What the framework can and cannot establish</a>
-    </div>
-  </section>
-
-  <section class="home-check" aria-labelledby="home-check-heading">
-    <div class="home-check__invitation">
-      <h2 id="home-check-heading">Check a system you know.</h2>
-      <p>
-        Pick one system that decides benefits, claims, schedules, loans, or
-        fraud alerts. The questions below test whether the people around it can
-        still question, interrupt, and change what it does.
-      </p>
-      <a class="home-action" href="#self-test"
-        >Answer six questions <Icon
-          name="lucide:arrow-down"
-          aria-hidden="true"
-          width={16}
-          height={16}
-        /></a
-      >
-      <p class="home-check__note">
-        Your answers stay in your browser. You can copy a link to the result.
-      </p>
-    </div>
-    <SelfTest />
-  </section>
-
-  <nav class="home-reader-routes" aria-labelledby="home-reader-heading">
-    <h2 id="home-reader-heading">Start with the work in front of you.</h2>
-    <ul>
-      {
-        doors.map((door) => (
-          <li>
-            <a href={door.href}>
-              {door.who}
-              <Icon
-                name="lucide:arrow-up-right"
-                aria-hidden="true"
-                width={16}
-                height={16}
-              />
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-    <a class="home-reader-routes__scope" href="/use-cases"
-      >Which systems this is for</a
-    >
-  </nav>
-
-  <section
     class="home-answerability"
     aria-labelledby="home-answerability-heading"
   >
@@ -470,6 +447,12 @@ function statusTone(status: string): string {
         Kanav Jain writes Ethotechnics as part of an institutional error
         detection research program. If a benchmark, case score, clause, or claim
         is wrong, send the record that shows it.
+      </p>
+      <p class="home-answerability__limits">
+        These standards are drafts with no legal force. Passing a synthetic
+        benchmark or a decision-log check does not establish that an institution
+        is well run.
+        <a href="/about#claims">What the framework can and cannot establish</a>
       </p>
       <div class="home-answerability__links">
         <a href="/about">About the framework</a>
