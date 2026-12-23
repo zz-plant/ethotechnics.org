@@ -28,6 +28,11 @@ standard versions, and cited revisions relate.
   Tucker and Edmondson on hospital workarounds, Ferreras on labor's share in governing a firm, and
   Ponce de León Solís on unpaid work in Chile's digital welfare system. It says what the essay adds.
 
+### Fixed
+
+- **The workload modeler's points match its index:** each hotspot gives the drop in the burden index
+  when that driver is rated zero. The old formula ran 3 to 7 points high.
+
 ### Removed
 
 - **Repository MCP server and agent skills:** `bun run mcp`, `.agent/skills/`, and
