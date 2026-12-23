@@ -155,8 +155,13 @@ describe("casebook", () => {
       const counts = tally[variable.id];
       expect(counts.held + counts.drifted + counts.failed).toBe(cases.length);
     }
-    // The casebook's own claim on the hub: standing has never held.
-    expect(tally.standing.held).toBe(0);
+    // The hub's own claim: evidence and standing held in none of the five.
+    expect(cases.length).toBe(5);
+    expect(
+      stateVariables
+        .map((variable) => variable.id)
+        .filter((id) => tally[id].held === 0),
+    ).toEqual(["evidence", "standing"]);
   });
 
   it("names who carried the errors, with every number from the case's own record", () => {

@@ -2,7 +2,7 @@
    page. The verdict mark is shared with anything else that scores a state
    variable, so it lives here rather than with either. */
 @layer components {
-  /* One verdict. Three glyphs that read in grayscale; colour is secondary. */
+  /* One verdict. Three marks that read in grayscale; colour is secondary. */
   .verdict {
     display: inline-flex;
     align-items: baseline;
@@ -16,8 +16,10 @@
   }
 
   .verdict__mark {
-    font-size: 0.95em;
-    line-height: 1;
+    flex: none;
+    align-self: center;
+    width: 0.8em;
+    height: 0.8em;
   }
 
   .verdict--held {
@@ -51,7 +53,7 @@
     margin-top: var(--space-4);
   }
 
-  /* The case list on the hub. Its row of marks is styled on the page. */
+  /* The case list on the hub. */
   .casebook-list {
     list-style: none;
     margin: 0;

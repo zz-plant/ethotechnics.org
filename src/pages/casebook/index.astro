@@ -2,9 +2,8 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageIntro from "../../components/PageIntro.astro";
 import SectionBlock from "../../components/SectionBlock.astro";
-import StateVariableGlyph from "../../components/StateVariableGlyph.astro";
 import VerdictMark from "../../components/VerdictMark.astro";
-import CasebookFailureChart from "../../components/CasebookFailureChart.astro";
+import CasebookGrid from "../../components/CasebookGrid.astro";
 import CitationBlock from "../../components/CitationBlock.astro";
 import EditorialFigure from "../../components/EditorialFigure.astro";
 import TimeToHaltBars from "../../components/TimeToHaltBars.astro";
@@ -12,7 +11,6 @@ import {
   casebookContent,
   cases,
   learningVerdictLabels,
-  stateVariables,
 } from "../../content/casebook";
 import { derivePublicationMetadata } from "../../utils/publication";
 
@@ -29,11 +27,8 @@ const publication = derivePublicationMetadata({
   updated: caseDates.at(-1),
 });
 
-// The scores and the record were two sections over the same five cases: a
-// matrix of six marks, the halt time, and the after-the-failure verdict, then
-// a list that gave each case's record and repeated its failed safeguards.
-// Each case now appears once, its record above its row of marks. The failure
-// chart below carries the per-safeguard counts the matrix footer gave.
+// Every score sits in one grid, so a safeguard can be read down the five
+// cases. The list under it gives each case's record and repeats no score.
 ---
 
 <BaseLayout title={pageTitle} description={pageDescription}>
@@ -70,6 +65,9 @@ const publication = derivePublicationMetadata({
       <VerdictMark verdict="failed" labelled /> absent, or its absence is what the
       inquiry found
     </p>
+
+    <CasebookGrid />
+
     <p class="small muted">
       <strong>After the failure</strong>: did the institution change?
       <strong>{learningVerdictLabels.learned}</strong> = it changed the rule, category,
@@ -96,45 +94,6 @@ const publication = derivePublicationMetadata({
               </p>
             </div>
             <p class="casebook-list__system">{entry.system}</p>
-            <dl class="casebook-scores">
-              {stateVariables.map((variable) => {
-                const finding = entry.findings.find(
-                  (item) => item.variable === variable.id,
-                );
-                return (
-                  <div class="casebook-scores__cell">
-                    <dt title={variable.question}>
-                      <StateVariableGlyph
-                        variable={variable.id}
-                        label={variable.label}
-                      />
-                    </dt>
-                    <dd>
-                      {finding && (
-                        <a
-                          href={`/casebook/${entry.slug}#${variable.id}`}
-                          class="casebook-scores__link"
-                          aria-label={`${entry.title}, ${variable.label}: ${finding.verdict}`}
-                        >
-                          <VerdictMark verdict={finding.verdict} labelled />
-                        </a>
-                      )}
-                    </dd>
-                  </div>
-                );
-              })}
-              <div class="casebook-scores__cell casebook-scores__cell--after">
-                <dt>After the failure</dt>
-                <dd>
-                  <a
-                    href={`/casebook/${entry.slug}#learning`}
-                    class="casebook-scores__link"
-                  >
-                    {learningVerdictLabels[entry.learningOutcome.verdict]}
-                  </a>
-                </dd>
-              </div>
-            </dl>
             <dl class="casebook-list__facts">
               <div>
                 <dt>Scale</dt>
@@ -160,8 +119,6 @@ const publication = derivePublicationMetadata({
 
     <TimeToHaltBars />
     <p><a href="/casebook/how-long-to-stop">See the dates and sources</a></p>
-
-    <CasebookFailureChart />
   </SectionBlock>
 
   <SectionBlock
@@ -233,83 +190,3 @@ const publication = derivePublicationMetadata({
     />
   </SectionBlock>
 </BaseLayout>
-
-<style>
-  /* A case's six marks and its after-the-failure verdict share one grid, so
-     a safeguard sits in the same place from case to case. Two columns on a
-     phone, three on a tablet, one row on a wide screen. */
-  .casebook-scores {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-3) var(--space-4);
-    max-width: 60rem;
-    margin: 0;
-    padding: var(--space-3) var(--space-4);
-    border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
-    border-radius: var(--radius-md);
-    background: var(--surface);
-  }
-
-  .casebook-scores__cell {
-    display: grid;
-    gap: var(--space-1);
-    align-content: start;
-  }
-
-  .casebook-scores dt {
-    font-family: var(--sans);
-    font-size: var(--text-eyebrow);
-    letter-spacing: var(--tracking-label-wide);
-    text-transform: uppercase;
-    color: var(--muted);
-    font-weight: 650;
-  }
-
-  .casebook-scores dd {
-    margin: 0;
-  }
-
-  .casebook-scores__link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 1.75rem;
-    font-family: var(--sans);
-    font-size: var(--text-sm);
-    font-weight: 600;
-    color: var(--text);
-    text-decoration: none;
-  }
-
-  /* The verdict is inline-flex, so the link's underline does not reach it. */
-  .casebook-scores__link:hover,
-  .casebook-scores__link:focus-visible,
-  .casebook-scores__link:hover :global(.verdict__label),
-  .casebook-scores__link:focus-visible :global(.verdict__label) {
-    text-decoration: underline;
-  }
-
-  .casebook-scores__cell--after {
-    grid-column: 1 / -1;
-    padding-top: var(--space-3);
-    border-top: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
-  }
-
-  @media (min-width: 560px) {
-    .casebook-scores {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-
-  @media (min-width: 1100px) {
-    .casebook-scores {
-      grid-template-columns: repeat(6, minmax(0, 1fr)) minmax(9rem, 1.4fr);
-    }
-
-    .casebook-scores__cell--after {
-      grid-column: auto;
-      padding: 0 0 0 var(--space-4);
-      border-top: 0;
-      border-left: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
-    }
-  }
-</style>
