@@ -82,7 +82,7 @@ const buildMarkdownMemo = (
       const mitigations = hotspot.mitigations
         .map((item) => `  - ${item}`)
         .join("\n");
-      return `${index + 1}. **${hotspot.label}** — rating ${hotspot.rating}/${MAX_DRIVER_SCORE} (${descriptorForRating(hotspot.rating)} load; -${hotspot.reliefEstimate} index pts if eliminated)\n${mitigations}`;
+      return `${index + 1}. **${hotspot.label}** — rating ${hotspot.rating}/${MAX_DRIVER_SCORE} (${descriptorForRating(hotspot.rating)} load; -${hotspot.reliefEstimate} index ${hotspot.reliefEstimate === 1 ? "pt" : "pts"} if eliminated)\n${mitigations}`;
     })
     .join("\n");
 
@@ -497,8 +497,9 @@ export function BurdenModeler() {
                   </div>
                   <div className="hotspot__relief">
                     <span className="badge badge--ghost">
-                      {hotspot.reliefEstimate} index points if this driver were
-                      zero (a formula, not an observed change)
+                      {hotspot.reliefEstimate} index{" "}
+                      {hotspot.reliefEstimate === 1 ? "point" : "points"} if
+                      this driver were zero (a formula, not an observed change)
                     </span>
                     <span className="muted small">
                       {categoryDescription(hotspot.category)}

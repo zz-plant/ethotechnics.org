@@ -105,7 +105,7 @@ export const diagnosticsContent: DiagnosticsContent = {
     "Self-serve diagnostics that take one workflow, record stream, or set of figures and return a scored readout to file with the decision it informs.",
   permalink: "/diagnostics",
   published: "2025-12-03T00:00:00Z",
-  updated: "2026-10-01T00:00:00Z",
+  updated: "2026-12-23T00:00:00Z",
   publication: {
     authors: [
       {
@@ -116,12 +116,18 @@ export const diagnosticsContent: DiagnosticsContent = {
     ],
     contact: "hello@ethotechnics.org",
     published: "2025-12-03T00:00:00Z",
-    updated: "2026-10-02T00:00:00Z",
-    version: "v1.6.0",
+    updated: "2026-12-23T00:00:00Z",
+    version: "v1.6.1",
     doi: "Pending Zenodo deposit",
     archiveUrl:
       "https://web.archive.org/web/*/https://ethotechnics.org/diagnostics",
     changelog: [
+      {
+        version: "v1.6.1",
+        date: "2026-12-23",
+        summary:
+          "Corrected the points beside each hotspot in the workload modeler. They now equal the drop in the burden index when that driver is rated zero. Earlier versions gave a higher figure, on the page and in copied memos and JSON exports.",
+      },
       {
         version: "v1.6.0",
         date: "2026-10-02",
@@ -526,7 +532,7 @@ export const diagnosticsContent: DiagnosticsContent = {
         scoringLogic: [
           "Burden index = weighted sum of the ratings over the maximum possible, as a score out of 100. Below 35 is Healthy, below 70 is Watch, and 70 or more is Overloaded.",
           "Hotspots are the three drivers with the highest weighted scores.",
-          "Each driver shows a relief estimate, scaled from its rating and weight and capped at 30 points.",
+          "Each hotspot shows a relief estimate: the points the burden index would drop if that driver were rated zero.",
         ],
       },
       validation: {
