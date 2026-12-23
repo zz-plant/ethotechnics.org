@@ -24,6 +24,9 @@ standard versions, and cited revisions relate.
   prediction), what does not convert (Saltzer and Schroeder's least privilege), friction as accidental
   governance (Ohm and Frankle's desirable inefficiency), and the model of a person (Korzybski; Citron;
   Kaminski and Urban). Each credit says in a sentence what the essay adds.
+- **The essay on dependence without standing names the work it builds on:** Pettit on domination,
+  Tucker and Edmondson on hospital workarounds, Ferreras on labor's share in governing a firm, and
+  Ponce de León Solís on unpaid work in Chile's digital welfare system. It says what the essay adds.
 
 ### Removed
 
