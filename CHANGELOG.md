@@ -14,6 +14,10 @@ standard versions, and cited revisions relate.
 
 ### Changed
 
+- **The homepage opens on the Robodebt case:** a headline from the tribunal rulings, a timeline drawn
+  to scale from the case's dates, then the six-question self-test with Robodebt's score on each
+  question. The two lists of starting points are one list, and the requirements and benchmarks follow
+  it.
 - **Seven theory essays name the work they build on:** insulation (Hirschman; Tucker and Edmondson),
   the antihuman metric (Rasmussen's drift), democratic and coercive governability (Adler and Borys's
   enabling and coercive bureaucracy), endogenous authorization (selective labels; performative

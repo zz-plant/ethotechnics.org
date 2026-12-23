@@ -6,7 +6,7 @@ import { libraryContent } from "../../src/content/library";
 // Mirrors the hand-authored hero in src/pages/index.astro. A smoke test should
 // pin the headline: if the front door loses its copy, that is a regression.
 const HERO_HEADING =
-  /Tests for how institutions handle\s*wrong automated decisions\./;
+  /A tribunal kept ruling the debts unlawful\.\s*The system kept billing people\./;
 const PRIMARY_NAV_SECTIONS = navSections.map((section) => section.heading);
 const FIRST_NAV_TARGET = navSections[0]?.links[0];
 const BURDEN_TOOL = diagnosticsContent.tools.find(
@@ -44,11 +44,11 @@ test.describe("Homepage smoke", () => {
 
     // Keep the self-test and urgent triage routes available from the homepage.
     const selfTest = page.getByRole("link", {
-      name: "Answer six questions",
+      name: "Check a system you know",
       exact: true,
     });
     await expect(selfTest).toBeVisible();
-    await expect(selfTest).toHaveAttribute("href", "#self-test");
+    await expect(selfTest).toHaveAttribute("href", "#check");
 
     const triage = page.getByRole("link", {
       name: "Triage a failure in progress",
