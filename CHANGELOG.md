@@ -14,6 +14,10 @@ standard versions, and cited revisions relate.
 
 ### Changed
 
+- **The casebook compares all five cases in one grid:** cases down the side, the six safeguards across
+  the top, and a count of the cases where each held. It replaces the strip of scores under each case
+  and the summary chart. The half circle for "drifted" is now the size of the other two marks on every
+  page that shows a score.
 - **The homepage opens on the Robodebt case:** a headline from the tribunal rulings, a timeline drawn
   to scale from the case's dates, then the six-question self-test with Robodebt's score on each
   question. The two lists of starting points are one list, and the requirements and benchmarks follow
