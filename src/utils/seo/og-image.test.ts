@@ -14,6 +14,7 @@ import {
   resolveOgCard,
   scaleHook,
 } from "./og-cards";
+import { haltChartSvg, svgHash } from "./og-video";
 
 describe("resolveOgTemplate", () => {
   it("maps major content routes to custom templates", () => {
@@ -101,6 +102,15 @@ describe("OG request normalization and validators", () => {
     });
 
     expect(first).toBe(second);
+  });
+
+  it("keeps a card hash whole and gives a redrawn card a new etag", () => {
+    const svg = haltChartSvg();
+    const v = svgHash(svg);
+    expect(normalizeOgRequestInput({ v }).v).toBe(v);
+    expect(buildOgEtag({ title: "Home", path: "/", v })).not.toBe(
+      buildOgEtag({ title: "Home", path: "/", v: svgHash(`${svg} `) }),
+    );
   });
 
   it("matches if-none-match against strong and weak tags", () => {
