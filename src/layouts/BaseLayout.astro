@@ -56,6 +56,10 @@ interface Props {
   mainClass?: string;
   /** Optional class list for the <body>, for a page that replaces the world. */
   bodyClass?: string;
+  /** Optional class list for <html>, for a page that resets shared tokens. */
+  rootClass?: string;
+  /** The browser bar's color, when the page's header has a color of its own. */
+  themeColor?: { light: string; dark: string };
   enableGlossaryHighlights?: boolean;
   breadcrumbItems?: Array<{ name: string; url: string }>;
   /**
@@ -96,6 +100,8 @@ const {
   modifiedTime,
   mainClass = "page container",
   bodyClass,
+  rootClass,
+  themeColor = { light: "#f4f6f8", dark: "#171412" },
   enableGlossaryHighlights = true,
   breadcrumbItems,
   breadcrumbs = true,
@@ -275,7 +281,7 @@ const languageAlternates = buildLanguageAlternates(canonical);
 ---
 
 <!doctype html>
-<html lang="en" id="top" data-pagefind-language="en">
+<html lang="en" id="top" class={rootClass} data-pagefind-language="en">
   <head>
     <meta charset="utf-8" />
     <meta
@@ -369,12 +375,12 @@ const languageAlternates = buildLanguageAlternates(canonical);
           { name: "publisher", content: siteName },
           {
             name: "theme-color",
-            content: "#f4f6f8",
+            content: themeColor.light,
             media: "(prefers-color-scheme: light)",
           },
           {
             name: "theme-color",
-            content: "#171412",
+            content: themeColor.dark,
             media: "(prefers-color-scheme: dark)",
           },
           ...ogVideoMeta,

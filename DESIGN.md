@@ -12,9 +12,11 @@ colors:
   sapphire-strong: "#142842"
   link: "#2a5089"
   rust: "#b5481f"
-  proof-bg: "#163e35"
-  proof-text: "#f5f1e7"
-  proof-muted: "#d0dcd4"
+  signal: "#ff5233"
+  home-ink: "#150705"
+  home-muted: "#5a4a46"
+  home-accent: "#d92d0c"
+  home-band: "#ffe3dc"
   dark-bg: "#171412"
   dark-sheet: "#1f1b18"
   dark-panel: "#282320"
@@ -26,25 +28,32 @@ colors:
   dark-rust: "#e6996e"
   dark-button: "#2e6093"
   dark-button-hover: "#3d72a7"
+  dark-signal: "#ff6a4a"
+  home-dark-field: "#5c1408"
+  home-dark-ground: "#170b08"
+  home-dark-ink: "#ffe9e2"
+  home-dark-muted: "#cfada4"
+  home-dark-accent: "#ff7455"
+  home-dark-band: "#2b130d"
 typography:
   display:
-    fontFamily: '"Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Charter, Georgia, "Times New Roman", serif'
-    fontSize: "clamp(2.5rem, 1rem + 5vw, 5rem)"
-    fontWeight: 400
-    lineHeight: 1.03
-    letterSpacing: "-0.025em"
+    fontFamily: '"Host Grotesk", "Host Grotesk Fallback", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif'
+    fontSize: "clamp(2.1rem, 1.35rem + 4.85vw, 5.5rem)"
+    fontWeight: 600
+    lineHeight: 1.02
+    letterSpacing: "-0.038em"
   headline:
-    fontFamily: '"Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Charter, Georgia, "Times New Roman", serif'
-    fontSize: "clamp(1.85rem, 1.3rem + 1.9vw, 2.75rem)"
-    fontWeight: 400
-    lineHeight: 1.12
+    fontFamily: '"Host Grotesk", "Host Grotesk Fallback", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif'
+    fontSize: "clamp(2rem, 1.45rem + 2.1vw, 3.25rem)"
+    fontWeight: 600
+    lineHeight: 1.08
+    letterSpacing: "-0.03em"
+  row-title:
+    fontFamily: '"Host Grotesk", "Host Grotesk Fallback", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif'
+    fontSize: "clamp(1.4rem, 1.25rem + 0.7vw, 1.8rem)"
+    fontWeight: 600
+    lineHeight: 1.2
     letterSpacing: "-0.018em"
-  reading-title:
-    fontFamily: '"Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Charter, Georgia, "Times New Roman", serif'
-    fontSize: "clamp(1.5rem, 1.25rem + 0.9vw, 2rem)"
-    fontWeight: 400
-    lineHeight: 1.15
-    letterSpacing: "-0.012em"
   body:
     fontFamily: '"Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Charter, Georgia, "Times New Roman", serif'
     fontSize: "clamp(1rem, 0.3vw + 0.95rem, 1.1rem)"
@@ -104,50 +113,56 @@ components:
     rounded: "{rounded.pill}"
     padding: "0.5rem 1rem"
   home-action:
-    backgroundColor: "transparent"
-    textColor: "{colors.ink}"
-    padding: "0.75rem 0"
-  home-concern:
-    textColor: "{colors.ink}"
-    padding: "{spacing.6} 0"
-  home-route:
-    textColor: "{colors.ink}"
-    padding: "{spacing.5} 0"
-  home-evidence:
-    backgroundColor: "{colors.proof-bg}"
-    textColor: "{colors.proof-text}"
+    backgroundColor: "{colors.home-ink}"
+    textColor: "{colors.sheet}"
     rounded: "{rounded.sharp}"
-    padding: "{spacing.8}"
-  self-test-choice:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.xs}"
-    padding: "0.5rem 0.75rem"
+    padding: "0.75rem 1.5rem"
+  home-row:
+    textColor: "{colors.home-ink}"
+    padding: "{spacing.5} 0"
+  home-field:
+    backgroundColor: "{colors.signal}"
+    textColor: "{colors.home-ink}"
+    rounded: "{rounded.sharp}"
+  home-band:
+    backgroundColor: "{colors.home-band}"
+    textColor: "{colors.home-ink}"
+    rounded: "{rounded.sharp}"
+  self-test:
+    backgroundColor: "{colors.home-ink}"
+    textColor: "{colors.sheet}"
+    rounded: "{rounded.sharp}"
 ---
 
 # Design System: Ethotechnics
 
 ## Overview
 
-**Creative North Star: "The Editorial Research Front Page."** Cool paper, readable serif text,
-quiet sans controls, and ruled lists carry the shared system. The homepage adds a large thesis in
-the same serif at regular weight, a rust italic continuation, and a forest green evidence section.
-Its hierarchy comes from type, asymmetric columns, and changes in material.
+**Creative North Star: "The Scorecard."** The home page is a scorecard held up: one orange field, one
+grotesk, and six discs that show how Robodebt did. The disc is the site's own scoring mark at poster
+size, solid for held, half for drifted, open for failed, and it is the page's only picture above the
+benchmarks. The owner chose this look on 2026-12-23. It replaces the editorial front page of cool
+paper, serif display type, a rust italic, and a forest green evidence section.
 
-Shared tokens live in `src/styles/theme.css`; base reading styles live in `src/styles/base.css`.
-The homepage's display sizes and evidence colors are scoped to `src/styles/components/home-revamp.css`
-and its `home-revamp` main element. Other pages retain the incumbent editorial styles. The former
-transit homepage, its stylesheet, and its Public Sans files are removed. Existing shared navigation
-and project branding remain authoritative. The route stylesheet stays unlayered so its rules,
-the self-test's included, outrank the layered base and component styles.
+**The rest of the site is still "The Editorial Research" system:** cool paper, readable serif text,
+quiet sans controls, and ruled lists. The header and footer are the join. They share the home page's
+face and layout on every page, and a line of the home page's orange runs across the top of the
+header wherever the header is not orange itself.
+
+Shared tokens live in `src/styles/theme.css`; base reading styles live in `src/styles/base.css`; the
+webfont is declared in `src/styles/fonts.css`. The home page resets the shared tokens on `:root` in
+`src/styles/components/home-revamp.css`, through the `home-page` class that `index.astro` puts on
+`<html>`, so the header, menus, search, and footer follow it with no copy of their own. The route
+stylesheet stays unlayered so its rules, the self-test's included, outrank the layered base and
+component styles.
 
 **Key Characteristics:**
 
-- Sentence-case serif headings: bold on reading pages, regular weight at display size on the homepage.
-- Cool paper and rust marks, with sapphire links and shared controls.
-- Flat sections, fine rules, and reading rows rather than repeated boxed panels.
+- One face on the home page, Host Grotesk, in weights 400 to 700; serif headings and prose elsewhere.
+- Color in whole fields that run to the window's edges, never in cards, chips, or gradients.
+- The scoring disc in one drawing everywhere a verdict appears.
+- Flat sections, 2px ink rules, and reading rows rather than repeated boxed panels.
 - Clear hierarchy between argument, evidence, source links, and limits.
-- A code-led reading surface with no approved image composition or new raster artwork.
 
 ## Colors
 
@@ -155,16 +170,20 @@ Cool neutrals carry reading in light mode (warm greige until 2026-12-03); sapphi
 shared actions; rust adds a short editorial mark.
 The frontmatter records light-theme values and their observed dark counterparts.
 
-### Primary
+### Home page
+
+- **Signal:** The field behind the home header, headline, and discs. On other pages, only the 4px line
+  across the top of the header. In dark mode the field is a deep oxide and Signal moves to the
+  self-test block and the main button.
+- **Home Accent:** A darker orange for the timeline bar, the score grid, and coverage words on a
+  light ground, where Signal itself would be too pale for text.
+- **Home Band / Home Ink / Home Muted:** The timeline's tint, near-black text and blocks with a red
+  cast, and secondary text.
+
+### Other pages
 
 - **Sapphire / Strong Sapphire / Link:** Shared action grounds, hover treatment, and inline links.
-- **Rust:** The homepage's italic thesis continuation and action hover; shared navigation's active
-  rule uses the same mark token.
-
-### Secondary
-
-- **Forest Proof / Proof Text / Proof Muted:** The homepage's evidence section, its main text, and
-  secondary account. These local colors remain the same in light and dark themes.
+- **Rust:** Shared navigation's active rule and short editorial marks.
 
 ### Neutral
 
@@ -173,38 +192,37 @@ The frontmatter records light-theme values and their observed dark counterparts.
 - **Dark counterparts:** Shared dark mode uses warm obsidian, cream ink, blue sapphire, and pale rust.
   The system preference and stored-choice blocks in the theme stylesheet must stay equivalent.
 
-**The Scoped Evidence Rule.** Forest green identifies the homepage's sustained evidence passage;
-keep it local instead of replacing the shared page or navigation palette.
+**The Field Rule.** Signal is a ground for ink, 6.1:1 with Home Ink. Never set white text on it and
+never use it for text on white. The home palette belongs to `:root.home-page`; another page takes it
+only when that page is redesigned as a whole.
 
 ## Typography
 
-**Display Font:** The body serif stack at weight 400. The site loads no webfont.
-**Body Font:** The shared platform serif stack, beginning with Iowan Old Style.
-**Control Font:** The shared platform sans stack; no new sans webfont is required by this homepage.
-**Data Font:** The platform mono stack remains available for identifiers and code elsewhere.
+**Home, header, and footer font:** Host Grotesk, one variable Latin file of 20 KB under the SIL Open Font
+License, served from the site. Every weight has the same advance width, so bold never reflows a line.
+**Body Font elsewhere:** The shared platform serif stack, beginning with Iowan Old Style.
+**Control Font elsewhere:** The shared platform sans stack.
+**Data Font:** The platform mono stack remains available for identifiers and code.
 
-One serif family carries display, headings, and prose; size, weight, and italic separate the roles.
-Sans distinguishes controls and metadata. Instrument Serif was removed at the owner's request on
-2026-12-01.
+The home page preloads the font. Everywhere it swaps in over a fallback scaled to the same width and
+line, so slow loading moves little. Instrument Serif was removed at the owner's request on 2026-12-01.
 
 ### Hierarchy
 
-- **Display:** The homepage h1 uses the frontmatter display role, with its second block in rust italic.
-  Its measure is 19ch on desktop and 18ch at the stacked breakpoint.
-- **Headline:** Homepage section h2 headings use the headline role and balanced wrapping.
-- **Reading title:** The closing heading uses this size.
-- **Title:** Argument headings and the self-test heading use the platform serif title role. The
-  evidence mechanism heading uses the same size at weight 400 and line-height 1.4.
-- **Body:** Shared reading uses the body role. The homepage lead uses the shared xl size at 1.55,
-  falling to lg on narrow phones. Supporting prose is generally limited to 55–65ch. On every page,
-  paragraphs and plain list items inside `main` stop at `--measure` (68ch, about 72 characters);
-  a component that needs a wider line sets its own width. Body text is never below 1rem; phones
-  keep the base size and tighten line height to 1.55.
+- **Display:** The homepage h1, one sentence after another in one color, no wider than 13em.
+- **Headline:** Homepage section h2 headings, the timeline's title, and the self-test's score.
+- **Row title:** Homepage h3 headings: routes, requirements, benchmarks, and the self-test heading.
+- **Body:** Shared reading uses the body role. The Robodebt account is set one step up. Supporting
+  prose is generally limited to 55–65ch. On every page, paragraphs and plain list items inside
+  `main` stop at `--measure` (68ch, about 72 characters); a component that needs a wider line sets
+  its own width. Body text is never below 1rem; phones keep the base size and tighten line height to
+  1.55.
 - **Control / Label:** Actions and controls use the control role; small metadata and self-test
   variable names use the label role. Homepage labels remain sentence case.
 
-**The Display Boundary Rule.** Use the homepage's three display sizes through the existing theme
-variables; retain platform serif prose and the shared sans controls. Do not add a display webfont.
+**The One Webfont Rule.** Host Grotesk is the only webfont, for the home page and for the shared header
+and footer. Keep platform serif prose and platform sans controls on every other page until that page
+is redesigned, and never load a second display face.
 
 ## Layout
 
@@ -213,38 +231,35 @@ The homepage uses the shared 1180px content container and fluid side gutter
 Small spacing steps are fixed on a 4px grid; large steps remain fluid as recorded in the frontmatter.
 Do not flatten them to their desktop endpoints.
 
-The opening pairs a wide headline from the Robodebt case with a narrow account of it; its lower band
-pairs a lead with a ruled action. Sections use asymmetric two-column introductions, full-width reading rows, and
-horizontal divisions. Most major homepage sections use spacing step 8 for vertical padding. The
-self-test invitation is sticky at 6rem on desktop; in-page destinations have a 6rem scroll margin.
+The opening is the orange field, holding the headline and Robodebt's six discs, then two columns below
+it: the account of the case, and what Ethotechnics scores with the main button. The timeline sits on
+a tinted band and the self-test on a solid block. A band is painted by a border image that reaches the
+window's edges while the content keeps the page's column. The self-test invitation is sticky at 5rem
+on desktop; in-page destinations have a 5rem scroll margin.
 
-At 900px and below, the major columns, route rows, and timeline stack, and the self-test
-invitation becomes static. Each concern row pairs heading/prose with a link in two columns until
-540px, then stacks; it has no separate subject label. At 540px, the evidence
-section uses step 5 padding and an 8px outward margin. Shared navigation has its own 1024px desktop
-breakpoint; do not substitute the homepage breakpoints for chrome behavior.
+The six discs stand in one row, and in two rows of three at 640px and below. At 900px and below the
+major columns and rows stack and the self-test invitation becomes static. The timeline stacks below
+1100px, where a month is too narrow for the text under it. Shared navigation has its own 1024px
+desktop breakpoint; do not substitute the homepage breakpoints for chrome behavior.
 
 ## Elevation & Depth
 
-Homepage content is flat: rules, spacing, and the forest evidence ground provide structure without
-content shadows. Shared floating chrome uses `shadow-float`; ordinary card and panel shadow aliases
-resolve to none. The shared sticky header's translucent background and blur are functional chrome.
+Homepage content is flat: rules, spacing, and color fields provide structure without content shadows. Shared floating chrome uses `shadow-float`; ordinary card and panel shadow aliases
+resolve to none. The shared sticky header's translucent background and blur are functional chrome; on
+the home page the header is solid Signal.
 Focus rings are interaction feedback, not a content-elevation layer.
 
 **The Flat Content Rule.** Preserve flat reading surfaces; reserve the float shadow for menus,
 popovers, dialogs, and other floating chrome.
 
-The opening title has one 650ms arrival using the shared editorial easing, translating 12px and
-removing 2px blur. It runs only at widths of at least 1000px with no reduced-motion preference. It
-never gates reading. Reading-link color changes use the shared 150ms duration.
+Nothing on the home page animates on arrival. Link color changes use the shared 150ms duration.
 
 ## Shapes
 
-Homepage passages and reading rows have square edges and fine rules; major divisions use ink while
-internal divisions use the border token. The evidence section is a square rectangular field.
-Self-test choices use the small radius. Shared buttons and fields use the medium radius; navigation
-Start, menu/search controls, and pills keep their established pill geometry. Square homepage content
-does not impose square corners on shared chrome.
+The homepage has two shapes, the square-cornered field and the circle. Major divisions use a 6px rule
+and rows a 2px rule. Buttons and fields are square there. On other pages shared buttons and fields
+use the medium radius. The header's search, theme, and menu controls are bare icons with 44px targets
+on a phone; hover adds a round tint.
 
 ## Components
 
@@ -252,12 +267,12 @@ does not impose square corners on shared chrome.
 
 Shared primary buttons use sapphire, sheet text, medium corners, and 12px by 24px padding. Ghost
 buttons are transparent, with an understated border; hover adds a panel tint. Shared buttons have a
-44px minimum target, increased for coarse pointers. The navigation Start action retains its pill
-shape and its own compact desktop sizing.
+44px minimum target, increased for coarse pointers. The navigation Start action is an underlined text
+link.
 
-The homepage's primary reading action is a text row with a current-color bottom rule and a trailing
-inline SVG arrow. It is at least 3rem high, uses the sans control role, and turns rust on hover.
-Homepage links receive a visible current-color outline with a 5px offset on keyboard focus.
+The homepage's main action is a solid ink block, orange in dark mode, at least 3.5rem high with a
+trailing inline SVG arrow. It fills the column on a phone. Homepage links are underlined at 2px in the
+text's own color, and get a 3px outline with a 5px offset on keyboard focus.
 
 ### Fields and pills
 
@@ -267,54 +282,54 @@ label-width, rounded controls or tags; their presence does not change the homepa
 
 ### Navigation
 
-Preserve the shared masthead, current branding assets, search, Start action, and menu drawer.
-At desktop widths the section triggers are quiet sans labels with a rust active underline; popover
-surfaces use medium corners, a fine border, and the float shadow. The mobile shell keeps the shared
-menu behavior. Homepage styles do not reskin the header or footer.
+One header serves every page: the mark, the name in Host Grotesk with only its first letter capital,
+an underlined Start here, search, and the menu. At desktop widths the section triggers are quiet
+labels with a rust active underline; popover surfaces use medium corners, a fine border, and the
+float shadow. The home page changes its colors through tokens and never its layout.
 
-### Concern rows
+### Scoring disc
 
-A platform-serif heading and muted explanation share a ruled row with a research link. The two
-columns become one at the phone breakpoint. A trailing Lucide SVG supplies the link arrow; no
-redundant subject label precedes the heading. Homepage arrows use SVG icons rather than text glyphs.
+`VerdictMark.astro` draws the one mark for a verdict: solid held, half drifted, open failed. The home
+page shows it three ways. `RobodebtScore.astro` sets six at column width under the headline, each with
+its safeguard and its verdict in words. `CaseScores.astro` sets every case against the six safeguards,
+marks only, with the words kept for screen readers. The self-test draws the same shapes beside each
+question. All three read `src/data/casebook.json`, and `stateVariablesByScore` and `casesByScore` give
+them the casebook grid's order, so a score is changed in one place.
 
-### Route rows
+### Rows
 
-One list sends a reader to the work in front of them. Each ruled row pairs a serif title link and
-trailing inline SVG arrow with a muted description, and some rows add one secondary link under the
-description. Hover shifts the title to sapphire and underlines it. Titles and descriptions stack at
-900px and below.
+Routes, requirements, and benchmarks are rows under 2px rules, not cards. A row title that is a link
+runs the width of its column with a trailing SVG arrow and gains its underline on hover. Titles and
+descriptions stack at 900px and below.
 
 ### Timeline
 
-The evidence passage opens on what the department was told about Robodebt and how long the scheme
-ran. One grid column is one month, so the rust bar is drawn to scale. What the department was told
-sits above the bar and what the scheme did sits below it. At 900px and below the same list stacks,
-with the bar down its side. `src/components/home/robodebt-run.test.ts` holds the dates and figures to
-the case in `src/data/casebook.json`.
+What the department was told about Robodebt and how long the scheme ran, on the tinted band. One grid
+column is one month, so the bar is drawn to scale, and a short rule marks each event with a known
+month. Below 1100px the same list stacks with a 44px bar down its side for as long as the scheme ran.
+`src/components/home/robodebt-run.test.ts` holds the dates and figures to the case in
+`src/data/casebook.json`.
 
 ### Evidence passage
 
-A forest section contains cream headings and account, muted supporting text, and source links.
-Internal rules mix the proof text at 35% with transparency. Links inherit the section's light color,
-thicken their underline on hover, and retain the homepage focus outline.
+"Fixing one case" stands beside the casebook's scores, with the note on whose scores they are under
+the grid. On a phone the safeguard names stand on end so all six marks fit.
 
 ### Self-test
 
-Six semantic fieldsets form a ruled list. Route-local rules define the fieldsets, cleared legends,
-wrapping flex choices, hidden native radios, and label focus. Choices use small rounded rectangles
-with a minimum 44px height; checked choices take the shared primary button colors. A yes answer changes the
-question's top rule to the accent; no and not-sure use the warning status color. A visible outline
-tracks keyboard focus on the associated label. A rust dot and a short label under each question give
-Robodebt's score on the same variable: filled for failed, open for weak. The result begins beneath a stronger ink rule.
+Six semantic fieldsets form a ruled list on a solid block, ink in light mode and orange in dark.
+Route-local rules define the fieldsets, cleared legends, wrapping flex choices, hidden native radios,
+and label focus. Each choice is a ring beside its word with a 44px target; choosing it fills the ring.
+A visible outline tracks keyboard focus on the associated label. A small disc and a short label under
+each question give Robodebt's score on the same variable. The result sits between two 6px rules.
 
 ## Do's and Don'ts
 
 ### Do:
 
-- **Do** retain cool paper, serif reading, shared sans controls, and the existing navigation.
+- **Do** retain cool paper, serif reading, and platform sans controls on pages other than the home page.
 - **Do** use the shared fluid spacing and type tokens rather than raw one-off sizes.
-- **Do** keep the homepage's forest palette and display sizes scoped to its reading surface.
+- **Do** draw every verdict with the scoring disc, and take the verdict from the casebook's data.
 - **Do** preserve visible keyboard focus, semantic headings, reduced-motion behavior, and source links.
 - **Do** distinguish evidence, interpretation, draft requirements, and self-reported results.
 
@@ -324,4 +339,5 @@ Robodebt's score on the same variable: filled for failed, open for weak. The res
 - **Don't** add decorative kickers or eyebrows above homepage headings.
 - **Don't** replace ruled reading sequences with nested cards or a repeated tile grid.
 - **Don't** set prose in mono, add gradient text, or introduce hard offset shadows.
-- **Don't** turn the homepage's square sections into a ban on shared rounded controls or chrome.
+- **Don't** use the disc or the circle as decoration; on this site a circle is a score or a choice.
+- **Don't** bring back a serif headline with an italic second color, or a dark green evidence panel.

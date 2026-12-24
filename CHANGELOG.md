@@ -14,6 +14,10 @@ standard versions, and cited revisions relate.
 
 ### Changed
 
+- **The homepage has a new look, "Scorecard":** the headline and Robodebt's six scores stand on an orange
+  field, and the casebook's scores for all five cases sit beside "Fixing one case". The words and
+  their order are the same. The header and footer keep one layout on every page, with the name in
+  Host Grotesk, the site's first webfont, served from the site.
 - **The casebook compares all five cases in one grid:** cases down the side, the six safeguards across
   the top, and a count of the cases where each held. It replaces the strip of scores under each case
   and the summary chart. The half circle for "drifted" is now the size of the other two marks on every

@@ -12,29 +12,17 @@
  */
 import {
   cases,
+  casesByScore,
   learningVerdictLabels,
-  stateVariables,
+  stateVariablesByScore,
   verdictTally,
-  type Case,
-  type Verdict,
 } from "../content/casebook";
 import StateVariableGlyph from "./StateVariableGlyph.astro";
 import VerdictMark from "./VerdictMark.astro";
 
 const tally = verdictTally(cases);
-const columns = [...stateVariables].sort(
-  (a, b) =>
-    tally[b.id].held - tally[a.id].held ||
-    tally[a.id].failed - tally[b.id].failed,
-);
-
-const count = (entry: Case, verdict: Verdict) =>
-  entry.findings.filter((finding) => finding.verdict === verdict).length;
-const rows = [...cases].sort(
-  (a, b) =>
-    count(b, "held") - count(a, "held") ||
-    count(a, "failed") - count(b, "failed"),
-);
+const columns = stateVariablesByScore();
+const rows = casesByScore();
 ---
 
 <figure class="casebook-grid" aria-labelledby="casebook-grid-title">

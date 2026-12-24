@@ -2,8 +2,11 @@
 import { Icon } from "astro-icon/components";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import EditorialFigure from "../components/EditorialFigure.astro";
+import CaseScores from "../components/home/CaseScores.astro";
+import RobodebtScore from "../components/home/RobodebtScore.astro";
 import RobodebtTimeline from "../components/home/RobodebtTimeline.astro";
 import SelfTest from "../components/home/SelfTest.astro";
+import displayFont from "../assets/fonts/host-grotesk-latin.woff2?url";
 import { cases } from "../content/casebook";
 import { evalsContent } from "../content/evals";
 import { institutionalBenchmarksContent } from "../content/institutional-benchmarks";
@@ -110,15 +113,28 @@ function statusTone(status: string): string {
   titleSuffix={false}
   description="Runnable Inspect AI benchmarks, draft standards, scored public failures, and decision-record checks for automated decision systems."
   mainClass="page container home-revamp"
+  rootClass="home-page"
+  themeColor={{ light: "#ff5233", dark: "#5c1408" }}
   enableGlossaryHighlights={false}
   footerOmit={["/about", "/participate#feedback", "/governance", "/record"]}
 >
+  <link
+    slot="head"
+    rel="preload"
+    href={displayFont}
+    as="font"
+    type="font/woff2"
+    crossorigin
+  />
   <section class="home-opening" aria-labelledby="home-heading">
-    <div class="home-opening__composition">
+    <div class="home-opening__field">
       <h1 id="home-heading" class="home-opening__title">
-        A tribunal kept ruling the debts unlawful.
-        <span class="home-opening__turn">The system kept billing people.</span>
+        A tribunal kept ruling the debts unlawful. The system kept billing
+        people.
       </h1>
+      <RobodebtScore />
+    </div>
+    <div class="home-opening__body">
       <div class="home-account">
         <p>
           From 2015 to 2019, Australia’s Robodebt scheme raised about 470,000
@@ -135,8 +151,6 @@ function statusTone(status: string): string {
           /></a
         >
       </div>
-    </div>
-    <div class="home-opening__bottom">
       <p class="home-opening__intro">
         <strong>Ethotechnics</strong> scores automated systems and AI agents on two
         things: how much cleanup work they push onto staff, claimants, and patients,
@@ -205,6 +219,7 @@ function statusTone(status: string): string {
       </div>
     </div>
     <div id="casebook" class="home-evidence__sources">
+      <CaseScores />
       <p>
         The casebook examines {cases.length} public failures across welfare, policing,
         credit, and public administration, alongside healthcare AI cases. Courts,

@@ -1,0 +1,22 @@
+/* Host Grotesk, by Element Type, under the SIL Open Font License 1.1 (see
+   src/assets/fonts/README.md). One variable file covers every weight used.
+   The home page is set in it; every other page uses it for the header and
+   footer. Swap keeps text on screen while it loads, and the fallback below is
+   Arial or Roboto scaled to Host Grotesk's width and line, so little moves
+   when the file arrives. */
+@font-face {
+  font-family: "Host Grotesk";
+  src: url("../assets/fonts/host-grotesk-latin.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Host Grotesk Fallback";
+  src: local("Arial"), local("Roboto");
+  size-adjust: 106%;
+  ascent-override: 95.8%;
+  descent-override: 29.7%;
+  line-gap-override: 0%;
+}

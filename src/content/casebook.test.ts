@@ -2,9 +2,11 @@ import { describe, expect, it } from "bun:test";
 
 import {
   cases,
+  casesByScore,
   clauseHref,
   haltSpanDays,
   stateVariables,
+  stateVariablesByScore,
   verdictTally,
 } from "./casebook";
 import { standardClauses, standardsContent } from "./standards";
@@ -378,6 +380,25 @@ describe("casebook timeline voices", () => {
           expect(voice.answered, label).toBeUndefined();
         }
       }
+    }
+  });
+});
+
+describe("the order the score figures share", () => {
+  it("runs from the safeguard that held most often to the least", () => {
+    const tally = verdictTally();
+    const columns = stateVariablesByScore();
+    expect(columns).toHaveLength(stateVariables.length);
+    const held = columns.map(({ id }) => tally[id].held);
+    expect(held).toEqual([...held].sort((a, b) => b - a));
+  });
+
+  it("gives every case one score per safeguard, so no mark goes missing", () => {
+    expect(casesByScore()).toHaveLength(cases.length);
+    for (const entry of casesByScore()) {
+      const scored = entry.findings.map((finding) => finding.variable).sort();
+      const expected = stateVariables.map((variable) => variable.id).sort();
+      expect(scored, entry.slug).toEqual(expected);
     }
   });
 });

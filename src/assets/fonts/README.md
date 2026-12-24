@@ -1,4 +1,15 @@
-# OG card fonts
+# Fonts
+
+Two sets live here for two jobs: the faces drawn into share cards, and the one webfont.
+
+## Webfont
+
+`host-grotesk-latin.woff2` is the Latin subset of [Host Grotesk][host] as Google Fonts serves it
+(version 5): one variable file, weights 300 to 800. `src/styles/fonts.css` declares it and Vite
+serves it from the site under a hashed name. SIL Open Font License 1.1, copyright 2023 The Host
+Grotesk Project Authors; the license text is in `OFL.txt`.
+
+## OG card fonts
 
 `/api/og.png` is rendered by resvg compiled to WebAssembly. That build has no
 access to system fonts, so any text in the card is dropped unless a font buffer
@@ -28,3 +39,4 @@ to be "Source Sans 3 ExtraLight".
 
 [serif]: https://github.com/google/fonts/tree/main/ofl/sourceserif4
 [sans]: https://github.com/google/fonts/tree/main/ofl/sourcesans3
+[host]: https://github.com/Element-Type/HostGrotesk
