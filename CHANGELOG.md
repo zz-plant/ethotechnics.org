@@ -35,6 +35,10 @@ standard versions, and cited revisions relate.
 - **The essay on dependence without standing names the work it builds on:** Pettit on domination,
   Tucker and Edmondson on hospital workarounds, Ferreras on labor's share in governing a firm, and
   Ponce de León Solís on unpaid work in Chile's digital welfare system. It says what the essay adds.
+- **The essay on dependence without standing gives standing the same ground as Law VII:** people are owed
+  a way to challenge a system because its errors can land on them. How far the institution relies on
+  hidden correction now sets how much it has to prove and change. The section "Standing proportional to
+  reliance" is now "Proof proportional to reliance".
 
 ### Fixed
 
