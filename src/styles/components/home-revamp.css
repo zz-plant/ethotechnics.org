@@ -918,11 +918,13 @@
   }
 }
 
-/* Forced colors drops the bands; rules keep the parts apart. */
+/* Forced colors keeps a border image, so the bands are dropped by hand and
+   rules keep the parts apart. */
 @media (forced-colors: active) {
   .home-opening__field,
   .robodebt-run,
   .home-check {
+    border-image: none;
     border-block-end: 2px solid CanvasText;
   }
   .robodebt-run .robodebt-run__bar::after,
