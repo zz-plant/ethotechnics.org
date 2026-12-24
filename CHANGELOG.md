@@ -42,6 +42,9 @@ standard versions, and cited revisions relate.
 - **The core axioms (v2.0.6) and the essay on dependence running both ways say the same:** exposure
   decides who has standing, and reliance on hidden correction sets how much the institution has to
   prove. No axiom or requirement changed.
+- **The error-bearing parties explainer (v1.0.2) counts staff on the same ground:** the system's errors
+  land on them, as hours spent putting decisions right. It used to count them because the system
+  depends on their work.
 
 ### Fixed
 
