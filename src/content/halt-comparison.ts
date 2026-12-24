@@ -51,7 +51,7 @@ export const haltRows: HaltRow[] = cases
       entry,
       started: formatPartialDate(from),
       stopped: entry.haltedBy.startsWith("Nobody")
-        ? `Not stopped. Regulator reported ${formatPartialDate(to)}`
+        ? `Not stopped. Policy change announced ${formatPartialDate(to)}`
         : formatPartialDate(to),
       days: exact ? days : `About ${days}`,
       exact,
@@ -82,7 +82,7 @@ export const haltComparison = {
     "Robodebt is counted from July 1, 2015, the start the Federal Court gives, with the word about. The online version that sent 20,000 notices a week came in July 2016, and counting from there gives about 1,230 days. The government said on November 19, 2019 that it would stop raising debts on averaging alone, eight days before the court orders used here.",
     "The Dutch case is counted from April 2013, when the tax office began scoring claims with a risk model. The rule that reclaimed a whole year's benefit is older: the parliamentary inquiry traces it to 2009. The 2019 ruling ended that rule. The risk model was last used a month later and shut down in July 2020.",
     "Horizon is counted from about September 1999, when the public inquiry says the rollout began. The court judgment says 2000. The stop is that judgment, in December 2019, on Horizon's reliability. The Post Office's own prosecutions had ended by 2015, and the software stayed in use after the ruling.",
-    "Apple Card is counted from the first public complaints to the regulator's report, because the model was never withdrawn. The bank had dropped the six-month wait within days of the complaints, and Apple announced joint accounts four weeks after the report.",
+    "Apple Card is counted from the first public complaints to the day Apple announced joint accounts for spouses, because the model was never withdrawn. The regulator had reported four weeks earlier, and counting to its report gives 502 days. The bank had dropped the six-month wait within days of the complaints.",
     "The exam grades are counted from results day to the public announcement. Ofqual's chair told Parliament that its board had decided the evening before.",
   ],
   earlierWork: {

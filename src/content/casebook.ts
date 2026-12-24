@@ -401,9 +401,9 @@ const dataSchema = z.object({
 // - ofqual-2020-grades: results issued 13 Aug 2020; teachers' grades restored
 //   17 Aug 2020, on a decision Ofqual's board took the evening before.
 // - apple-card: the first public complaints (7 Nov 2019, regulator's report) to
-//   the regulator's report (23 Mar 2021). The model was never halted; the last
-//   policy change was announced on 20 Apr 2021, which is the prose's seventeen
-//   months, so the bar runs about a month short of it.
+//   the last policy change, joint accounts for spouses (announced 20 Apr 2021),
+//   which is the prose's seventeen months. The model was never halted. The
+//   regulator had reported four weeks earlier (23 Mar 2021).
 const parsed = dataSchema.parse(data);
 
 export const stateVariables: StateVariable[] = parsed.stateVariables;
