@@ -26,9 +26,10 @@ describe("the time-to-stop comparison", () => {
       days: "About 2,382",
     });
     // The Apple Card model kept running, so the row must not claim a stop.
-    expect(row("apple-card")?.stopped).toBe(
-      "Not stopped. Regulator reported Mar 23, 2021",
-    );
+    expect(row("apple-card")).toMatchObject({
+      stopped: "Not stopped. Policy change announced Apr 20, 2021",
+      days: "530",
+    });
     // Both ends are dated to the day, so the count is not approximate.
     expect(row("ofqual-2020-grades")).toMatchObject({ days: "4", exact: true });
   });

@@ -34,6 +34,9 @@ standard versions, and cited revisions relate.
 
 ### Fixed
 
+- **The Apple Card bar runs to the policy change its label names:** 530 days, to April 20, 2021, when
+  Apple announced joint accounts. It had stopped at the regulator's report four weeks earlier. The
+  page on how long each system took to stop uses the same date.
 - **The workload modeler's points match its index:** each hotspot gives the drop in the burden index
   when that driver is rated zero. The old formula ran 3 to 7 points high.
 
