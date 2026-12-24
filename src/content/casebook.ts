@@ -448,6 +448,32 @@ export function verdictTally(
   return tally;
 }
 
+/**
+ * The casebook's one order, shared by every figure that sets the scores side by
+ * side: safeguards and cases with the most "held" first, then the fewest
+ * "failed". A new case finds its own place.
+ */
+export function stateVariablesByScore(
+  entries: Case[] = cases,
+): StateVariable[] {
+  const tally = verdictTally(entries);
+  return [...stateVariables].sort(
+    (a, b) =>
+      tally[b.id].held - tally[a.id].held ||
+      tally[a.id].failed - tally[b.id].failed,
+  );
+}
+
+export function casesByScore(entries: Case[] = cases): Case[] {
+  const count = (entry: Case, verdict: Verdict) =>
+    entry.findings.filter((finding) => finding.verdict === verdict).length;
+  return [...entries].sort(
+    (a, b) =>
+      count(b, "held") - count(a, "held") ||
+      count(a, "failed") - count(b, "failed"),
+  );
+}
+
 /** STD-02 publishes articles; the other cited standards expose a clause register. */
 export function clauseHref(ref: ClauseRef): string {
   const standard = standardsContent.standards.find(

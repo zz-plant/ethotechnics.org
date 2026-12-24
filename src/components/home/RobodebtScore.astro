@@ -1,0 +1,30 @@
+---
+/**
+ * Robodebt's six scores under the home page headline, one mark each. The
+ * verdicts and their order come from src/data/casebook.json, as the case page's
+ * and the casebook grid's do, so a rescored case redraws all three.
+ */
+import { casesBySlug, stateVariablesByScore } from "../../content/casebook";
+import VerdictMark from "../VerdictMark.astro";
+
+const verdicts = new Map(
+  casesBySlug
+    .get("robodebt")
+    ?.findings.map((finding) => [finding.variable, finding.verdict]),
+);
+const scores = stateVariablesByScore().flatMap(({ id, label }) => {
+  const verdict = verdicts.get(id);
+  return verdict ? [{ label, verdict }] : [];
+});
+---
+
+<ul class="home-score" aria-label="How Robodebt scored">
+  {
+    scores.map(({ label, verdict }) => (
+      <li>
+        <strong>{label}</strong>
+        <VerdictMark verdict={verdict} labelled />
+      </li>
+    ))
+  }
+</ul>

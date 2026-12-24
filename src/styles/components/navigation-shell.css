@@ -14,11 +14,19 @@
   }
 
   /* --- Site Header Bar --- */
+  /* The header, its menu and the footer are set in the home page's face on
+     every page, and the line across the top is the home page's orange. */
+  .nav,
+  .nav-drawer {
+    --sans: var(--grotesk);
+  }
+
   .nav {
     position: sticky;
     top: 0;
     z-index: var(--z-overlay);
     background: var(--glass-bg);
+    border-top: 4px solid var(--signal);
     border-bottom: 1px solid var(--glass-border);
     backdrop-filter: var(--glass-blur);
     -webkit-backdrop-filter: var(--glass-blur);
@@ -169,27 +177,27 @@
   }
 
   .nav__wordmark {
-    inline-size: 5.5rem;
+    inline-size: 6rem;
     block-size: auto;
     display: block;
     flex-shrink: 0;
   }
 
-  @media (min-width: 400px) {
+  @media (min-width: 375px) {
     .nav__wordmark {
-      inline-size: 6.5rem;
+      inline-size: 6.75rem;
     }
   }
 
-  @media (min-width: 520px) {
+  @media (min-width: 400px) {
     .nav__wordmark {
       inline-size: 7.5rem;
     }
   }
 
-  @media (min-width: 1024px) {
+  @media (min-width: 1200px) {
     .nav__wordmark {
-      inline-size: clamp(7.25rem, 8.2vw, 8.75rem);
+      inline-size: 9rem;
     }
   }
 
@@ -219,38 +227,32 @@
   .nav__start-btn {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    padding: var(--space-2) var(--space-3);
+    padding: var(--space-2) var(--space-1);
     white-space: nowrap;
     min-block-size: 44px;
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-xs);
     font-size: var(--text-sm);
     font-family: var(--sans);
-    font-weight: 650;
+    font-weight: 600;
     line-height: 1;
-    text-decoration: none;
-    color: var(--btn-primary-text);
-    background: var(--btn-primary-bg);
-    border: 1px solid var(--btn-primary-border);
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
     touch-action: manipulation;
-    transition:
-      background-color var(--motion-fast) ease,
-      border-color var(--motion-fast) ease,
-      color var(--motion-fast) ease;
   }
 
   @media (min-width: 1024px) {
     .nav__start-btn {
       min-block-size: 38px;
-      padding: var(--space-2) var(--space-4);
+      padding-inline: var(--space-2);
     }
   }
 
   .nav__start-btn:hover {
-    background: var(--btn-primary-hover-bg);
-    border-color: var(--btn-primary-border);
-    color: var(--btn-primary-hover-text);
-    text-decoration: none;
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
   }
 
   .nav__start-btn:focus-visible {
@@ -259,7 +261,34 @@
   }
 
   .nav__start-btn--active {
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--mark) 65%, transparent);
+    text-decoration-color: var(--mark);
+    text-decoration-thickness: 4px;
+  }
+
+  /* The three controls after it are bare icons, so the name leads the bar.
+     Both class names beat the pills in search.css and shell.css. */
+  .nav__search .search-trigger,
+  .theme-toggle.nav__theme-desktop {
+    border-color: transparent;
+    background: transparent;
+  }
+
+  .nav__search .search-trigger:hover,
+  .theme-toggle.nav__theme-desktop:hover {
+    border-color: transparent;
+    background: color-mix(in srgb, var(--text) 9%, transparent);
+    transform: none;
+  }
+
+  .nav__search .search-icon {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+  }
+
+  .nav__search .search-kbd {
+    background: transparent;
+    border-color: currentColor;
+    color: inherit;
   }
 
   /* --- Unified Search Trigger Sizing Across Viewports --- */
@@ -327,7 +356,6 @@
   @media (min-width: 1200px) {
     .nav__search .search-container {
       inline-size: auto;
-      min-inline-size: 8.75rem;
     }
 
     .nav__search .search-trigger {
@@ -368,19 +396,16 @@
     min-block-size: 44px;
     padding: var(--space-2);
     border-radius: var(--radius-pill);
-    border: 1px solid color-mix(in srgb, var(--border) 90%, transparent);
-    background: var(--surface);
+    border: 0;
+    background: transparent;
     color: var(--text);
     font-family: var(--sans);
     font-size: var(--text-sm);
-    font-weight: 650;
+    font-weight: 600;
     line-height: 1;
     cursor: pointer;
     touch-action: manipulation;
-    transition:
-      background-color var(--motion-fast) ease,
-      border-color var(--motion-fast) ease,
-      color var(--motion-fast) ease;
+    transition: background-color var(--motion-fast) ease;
   }
 
   @media (min-width: 520px) {
@@ -397,9 +422,7 @@
 
   .nav__menu-btn:hover,
   .nav__menu-btn[aria-expanded="true"] {
-    background: color-mix(in srgb, var(--accent) 10%, var(--surface));
-    border-color: color-mix(in srgb, var(--accent) 38%, var(--border));
-    color: var(--accent-strong);
+    background: color-mix(in srgb, var(--text) 9%, transparent);
   }
 
   .nav__menu-btn:focus-visible {
@@ -408,8 +431,8 @@
   }
 
   .nav__menu-icon {
-    inline-size: 1.15rem;
-    block-size: 1.15rem;
+    inline-size: 1.4rem;
+    block-size: 1.4rem;
     flex-shrink: 0;
   }
 
