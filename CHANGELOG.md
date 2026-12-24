@@ -39,6 +39,9 @@ standard versions, and cited revisions relate.
   a way to challenge a system because its errors can land on them. How far the institution relies on
   hidden correction now sets how much it has to prove and change. The section "Standing proportional to
   reliance" is now "Proof proportional to reliance".
+- **The core axioms (v2.0.6) and the essay on dependence running both ways say the same:** exposure
+  decides who has standing, and reliance on hidden correction sets how much the institution has to
+  prove. No axiom or requirement changed.
 
 ### Fixed
 
