@@ -171,9 +171,13 @@ const watermark = (colour: string, opacity: number) =>
     </g>
   </g>`;
 
-/** Brand row: mark, "ETHOTECHNICS" and a section word after a thin bar. */
+/**
+ * Brand row: mark, "ETHOTECHNICS" and, on a page inside a section, the section
+ * word after a thin bar. The home page is in no section, so its row is the
+ * brand alone.
+ */
 const brandRow = (options: {
-  section: string;
+  section?: string;
   tile: string;
   tileInk: string;
   brandInk: string;
@@ -182,8 +186,10 @@ const brandRow = (options: {
   const brand = "ETHOTECHNICS";
   const brandWidth = estimateTextWidth(brand, 20, 3.4);
   const barX = MARGIN + 56 + brandWidth + 14;
-  return `${mark(MARGIN, 64, 40, options.tile, options.tileInk)}
-  <text x="${MARGIN + 56}" y="92" font-family="${SANS}" font-size="20" font-weight="600" letter-spacing="3.4" fill="${options.brandInk}">${brand}</text>
+  const brandName = `${mark(MARGIN, 64, 40, options.tile, options.tileInk)}
+  <text x="${MARGIN + 56}" y="92" font-family="${SANS}" font-size="20" font-weight="600" letter-spacing="3.4" fill="${options.brandInk}">${brand}</text>`;
+  if (!options.section) return brandName;
+  return `${brandName}
   <rect x="${barX}" y="74" width="2" height="22" fill="${options.brandInk}" opacity="0.45"/>
   <text x="${barX + 16}" y="92" font-family="${SANS}" font-size="20" font-weight="600" letter-spacing="3.4" fill="${options.sectionInk}">${escapeXml(options.section.toUpperCase())}</text>`;
 };
@@ -440,7 +446,7 @@ const buildCaseSvg = (entry: CaseRecord) => {
 /* Home and casebook index: time to halt, charted                             */
 /* -------------------------------------------------------------------------- */
 
-const buildHaltChartSvg = (section: string) => {
+const buildHaltChartSvg = (section?: string) => {
   const rows = [...cases].sort((a, b) => b.timeToHaltDays - a.timeToHaltDays);
   const longest = rows[0]?.timeToHaltDays ?? 1;
 
@@ -686,7 +692,7 @@ export const buildOgCardSvg = (
       return buildCaseSvg(casesBySlug.get(card.slug ?? "") as CaseRecord);
     case "halt-chart":
       return buildHaltChartSvg(
-        card.template === "home" ? "Ethotechnics" : "Casebook",
+        card.template === "home" ? undefined : "Casebook",
       );
     case "glossary":
       return buildGlossarySvg(title, description);

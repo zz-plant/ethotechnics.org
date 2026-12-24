@@ -34,6 +34,8 @@ standard versions, and cited revisions relate.
 
 ### Fixed
 
+- **The home page's share card and clip print the name Ethotechnics once.** It stood twice, side by
+  side, at the top. The clip is refilmed to match.
 - **The Apple Card bar runs to the policy change its label names:** 530 days, to April 20, 2021, when
   Apple announced joint accounts. It had stopped at the regulator's report four weeks earlier. The
   page on how long each system took to stop uses the same date.
