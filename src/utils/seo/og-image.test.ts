@@ -183,6 +183,26 @@ describe("share cards", () => {
     expect(svg).toContain("How long until someone stepped in?");
   });
 
+  it("names the site once in every card's brand row", () => {
+    const names = (path: string) =>
+      buildOgSvg("Page", "Page", { path }).match(/>ETHOTECHNICS</g)?.length;
+    for (const path of [
+      "/",
+      "/casebook",
+      "/casebook/robodebt",
+      "/glossary/authority-lease",
+      "/standards",
+      "/mechanisms",
+      "/research",
+      "/about",
+    ]) {
+      expect({ path, names: names(path) }).toEqual({ path, names: 1 });
+    }
+    expect(buildOgSvg("Page", "Page", { path: "/casebook" })).toContain(
+      ">CASEBOOK<",
+    );
+  });
+
   it("sets a glossary entry as a defined term", () => {
     const svg = buildOgSvg(
       "Authority lease — Ethotechnics glossary",
