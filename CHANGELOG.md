@@ -34,6 +34,9 @@ standard versions, and cited revisions relate.
 
 ### Fixed
 
+- **A redrawn share card gets a new address,** so the site and the apps that saved the old picture
+  fetch the new one. The address held a number changed by hand, and the home card's last two changes
+  had left it alone.
 - **The home page's share card and clip print the name Ethotechnics once.** It stood twice, side by
   side, at the top. The clip is refilmed to match.
 - **The Apple Card bar runs to the policy change its label names:** 530 days, to April 20, 2021, when
