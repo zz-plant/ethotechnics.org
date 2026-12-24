@@ -1,11 +1,12 @@
 #!/usr/bin/env sh
 set -eu
 
-STAGED_LINT=$(git diff --cached --name-only --diff-filter=ACMR -- 'src/*.ts' 'src/*.tsx' 'src/*.astro' 'src/**/*.ts' 'src/**/*.tsx' 'src/**/*.astro')
-if [ -n "$STAGED_LINT" ]; then
-  printf '%s\n' "$STAGED_LINT" | xargs ./node_modules/.bin/eslint --fix
-  printf '%s\n' "$STAGED_LINT" | xargs git add
+if [ ! -x ./node_modules/.bin/prettier ]; then
+  echo "This checkout's packages are missing, so nothing was committed. Run \`bun install --frozen-lockfile\`, then commit again." >&2
+  exit 1
 fi
+
+bun run scripts/format-staged.ts
 
 printf '%s\n' '[pre-commit] Running staged review guardrails...'
 bun run check:review-guardrails:staged

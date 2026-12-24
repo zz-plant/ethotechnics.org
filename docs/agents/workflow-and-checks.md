@@ -48,7 +48,9 @@ in the page frontmatter area so the automation can track staleness in agentic fl
 
 Run `bun run check:review-guardrails:staged` for a fast pre-commit pass on staged `src/` and `docs/` files.
 
-Install local pre-commit automation once per clone with `bun run hooks:install`.
+`bun install` turns on the git hooks. Before each commit they format the files in it and run the
+staged guardrails. A file with changes you haven't staged is left as it is, and the hook names it.
+If the clone already has its own hooks path, `bun run hooks:install` replaces it.
 
 `bun run check:full` adds the SEO audit and coverage unit test run.
 

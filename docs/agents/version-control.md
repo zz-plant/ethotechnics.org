@@ -74,8 +74,8 @@ Leave out "This PR…", checkboxes, and a list of the branch's commits.
 
 ## What checks the subject
 
-- `bun run hooks:install` adds a `commit-msg` hook that runs `bun run check:commit-message` on
-  every commit.
+- `bun install` turns on a `commit-msg` hook that runs `bun run check:commit-message` on every
+  commit.
 - `.github/workflows/pr-title.yml` runs the same script on each PR title, since the title becomes
   the subject on `main`.
 - Subjects Git writes itself (merge, revert, `fixup!`) are left alone.

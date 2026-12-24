@@ -38,8 +38,7 @@ From the latest 100 PR review comments, recurring themes were:
   both external-link safety checks and heading-hierarchy checks.
 - Contributors can run `bun run check:review-guardrails:staged` for fast staged-file
   feedback before committing.
-- Git pre-commit hooks can run these staged checks automatically after
-  `bun run hooks:install`.
+- Git pre-commit hooks run these staged checks automatically once `bun install` has run.
 - The pull request template includes a pre-review guardrail checklist for:
   - external link safety,
   - heading hierarchy,
