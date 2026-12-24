@@ -15,7 +15,7 @@ Reference for contributor-safe commands and formatting expectations.
 - Lint: `bun run lint`.
 - Type check: `bun run typecheck`.
 - Unit tests: `bun run test:unit`.
-- Install git hooks: `bun run hooks:install`.
+- Git hooks: `bun install` turns them on, and they format the files in each commit.
 - Check a commit subject or PR title: `bun run check:commit-message --message "<subject>"`.
 - Format write: `bun run format`.
 - Format verify: `bun run format:check`.
