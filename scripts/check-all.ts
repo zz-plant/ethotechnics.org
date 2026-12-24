@@ -17,6 +17,8 @@
  * step's full output, or run the step on its own: `bun run <step>`.
  */
 
+import { existsSync } from "node:fs";
+
 const STEPS = [
   "format:check",
   "assets:check",
@@ -36,7 +38,14 @@ const STEPS = [
 
 type StepResult = { name: string; exitCode: number };
 
-export {};
+// Without this, every step fails in its own way in a fresh clone, and none of
+// them says that the packages are not installed.
+if (!existsSync("node_modules/.bin/tsc")) {
+  console.error(
+    "This checkout's packages are missing, so nothing was checked. Run `bun install --frozen-lockfile`, then run this again.",
+  );
+  process.exit(1);
+}
 
 const VERBOSE = process.argv.includes("--verbose");
 const SKIP_FORMAT = process.argv.includes("--skip-format");
