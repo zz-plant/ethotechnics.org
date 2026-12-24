@@ -333,6 +333,13 @@
     max-width: 46ch;
   }
 
+  .footer__subscribe .eyebrow {
+    color: var(--text);
+    font-size: var(--text-sm);
+    letter-spacing: normal;
+    text-transform: none;
+  }
+
   .footer__subscribe .newsletter-signup__row {
     grid-column: 2;
     grid-row: 1 / span 2;

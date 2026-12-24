@@ -155,9 +155,12 @@
     outline-offset: 2px;
   }
 
+  /* The mark sits in a square with space at its sides; the pull sets its edge
+     on the page's margin. */
   .nav__brand-logo {
     inline-size: 1.75rem;
     block-size: 1.75rem;
+    margin-inline-start: calc(var(--space-2) * -1);
     display: block;
     flex-shrink: 0;
   }

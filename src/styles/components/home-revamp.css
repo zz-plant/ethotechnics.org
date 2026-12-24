@@ -234,10 +234,12 @@
   font: inherit;
   letter-spacing: inherit;
 }
+/* The drawing stops short of its box, so it is let out to meet the margin. */
 .home-score .verdict__mark {
   order: -1;
   align-self: auto;
-  width: 100%;
+  width: 104.8%;
+  margin: -2.4%;
   height: auto;
 }
 .home-opening__body {
@@ -431,7 +433,7 @@
   vertical-align: bottom;
 }
 .case-scores__case {
-  width: 38%;
+  width: 34%;
 }
 .case-scores .verdict {
   display: block;
