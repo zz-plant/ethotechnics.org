@@ -27,6 +27,10 @@ enabled = true
 head_sampling_rate = 1
 invocation_logs = true
 
+[[analytics_engine_datasets]]
+binding = "EVENTS"
+dataset = "ethotechnics_events"
+
 [[ratelimits]]
 name = "NEWSLETTER_RATE_LIMITER"
 namespace_id = "1001"

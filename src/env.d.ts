@@ -15,6 +15,14 @@ declare namespace App {
 }
 
 interface Env {
+  EVENTS?: {
+    writeDataPoint(point: {
+      indexes?: string[];
+      blobs?: string[];
+      doubles?: number[];
+    }): void;
+  };
+  RETRIEVAL_PROVIDER_CIDRS?: string;
   NEWSLETTER_WEBHOOK_URL?: string;
   NEWSLETTER_WEBHOOK_TOKEN?: string;
   NEWSLETTER_RATE_LIMITER?: {

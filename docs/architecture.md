@@ -86,6 +86,17 @@ Rules that follow:
   disables camera, geolocation, microphone, and payment.
 - The Content-Security-Policy is set by the `csp` option in `astro.config.mjs`, not the middleware.
 
+## Retrieval telemetry
+
+- `src/utils/retrieval-telemetry.ts` classifies public taxonomy paths by family and label kind
+  (`failure-name`, `operational-problem`, or `framework-label`), keeps live user fetchers separate
+  from search-index, training, and monitor bots, and writes a closed `retrieval` event to the
+  `EVENTS` Analytics Engine dataset when it is bound.
+- `src/middleware.ts` records one event after the page response for GET/HEAD taxonomy requests. No
+  query string, prompt, raw IP, or raw User-Agent is stored. `EVENTS` is declared in `wrangler.toml`.
+  Provider claims are trusted only when the address matches `RETRIEVAL_PROVIDER_CIDRS` or Cloudflare
+  marks the bot verified.
+
 ## Build outputs and assets
 
 - Static assets from `public/` copy into the build output unchanged; Astro builds page HTML and
