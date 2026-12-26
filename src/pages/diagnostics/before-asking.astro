@@ -1,0 +1,224 @@
+---
+import "../../styles/components/diagnostics.css";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageIntro from "../../components/PageIntro.astro";
+import SectionBlock from "../../components/SectionBlock.astro";
+
+const pageTitle = "What a website can observe before asking";
+const pageDescription =
+  "A local-only browser demonstration of passive signals, scoped interaction exercises, and the gap between browser permissions and inference. No analytics, no storage, and no transmission.";
+const anchorLinks = [
+  { href: "#controls", label: "Controls & guarantees" },
+  { href: "#passive-signals", label: "Passive signals" },
+  { href: "#scoped-exercises", label: "Scoped exercises" },
+  { href: "#motion-opt-in", label: "Opt-in motion" },
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  publishedTime="2026-12-25T00:00:00.000Z"
+>
+  <PageIntro
+    eyebrow="Diagnostics · Local browser demonstration"
+    title={pageTitle}
+    description="Inspect the gap between what a browser asks permission for and what a page can observe or infer locally. Every reading below stays in memory on this tab."
+    anchorLinks={anchorLinks}
+  />
+
+  <div data-observation-demo>
+    <SectionBlock
+      id="controls"
+      eyebrow="Local-only guarantee"
+      title="Nothing leaves this tab"
+      description="This page loads no analytics and no third-party scripts. It creates no fingerprint, no durable ID, no browser storage entries, and sends zero readings over the network."
+    >
+      <div class="panel stack-sm">
+        <div class="actions">
+          <button
+            type="button"
+            class="button primary"
+            data-observation-stop
+            aria-pressed="false"
+          >
+            Stop observing
+          </button>
+          <button type="button" class="button ghost" data-observation-reset>
+            Reset readings
+          </button>
+        </div>
+        <p
+          class="small muted"
+          data-demo-status
+          role="status"
+          aria-live="polite"
+        >
+          Observing passive browser signals locally in memory.
+        </p>
+      </div>
+    </SectionBlock>
+
+    <SectionBlock
+      id="passive-signals"
+      eyebrow="No prompt required"
+      title="Passive signals available on page load"
+      description="Browsers expose these properties before asking for permission. Unavailable or privacy-coarsened values are marked honestly."
+      variant="alt"
+    >
+      <div class="table-wrap">
+        <table class="observation-table">
+          <thead>
+            <tr>
+              <th scope="col">Signal</th>
+              <th scope="col">Observation</th>
+              <th scope="col">Possible interpretation</th>
+              <th scope="col">What remains unknown</th>
+              <th scope="col">Prompt required?</th>
+            </tr>
+          </thead>
+          <tbody data-passive-body>
+            <tr>
+              <td colspan="5" class="muted small">
+                Enable JavaScript to inspect local browser signals in memory.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </SectionBlock>
+
+    <SectionBlock
+      id="scoped-exercises"
+      eyebrow="Scoped interaction"
+      title="Exercises confined to dedicated controls"
+      description="Input listeners attach only to the two exercise controls below. This page never captures typed text or listens to typing outside these exercises."
+    >
+      <div class="grid grid--two">
+        <div class="panel stack-sm">
+          <h3>Contact geometry pad</h3>
+          <p class="small muted">
+            Touch, press with a stylus, click, or focus and press Enter or Space
+            inside this pad to inspect reported pointer type, contact area, and
+            fallback pressure.
+          </p>
+          <div
+            class="observation-pad"
+            tabindex="0"
+            role="button"
+            aria-label="Contact geometry pad. Touch, click, or press Enter or Space to test."
+            data-observation-pad
+          >
+            Touch, click, or press Enter / Space here
+          </div>
+        </div>
+
+        <div class="panel stack-sm">
+          <h3>Tap rhythm exercise</h3>
+          <p class="small muted">
+            Tap or press this button a few times to see how spacing between
+            presses is computed locally without capturing any typed text.
+          </p>
+          <div>
+            <button type="button" class="button primary" data-tap-button>
+              Tap to measure rhythm
+            </button>
+          </div>
+          <p class="small muted">
+            Switch to another tab and come back to trigger the visibility-change
+            indicator below.
+          </p>
+        </div>
+      </div>
+
+      <div id="motion-opt-in" class="panel stack-sm observation-motion">
+        <h3>Optional device motion (separate opt-in)</h3>
+        <p class="small muted">
+          Device motion is never started automatically. Clicking the button
+          below requests browser permission only when the browser requires it,
+          and reports denial or missing hardware honestly.
+        </p>
+        <div>
+          <button type="button" class="button ghost" data-motion-opt-in>
+            Enable optional motion check
+          </button>
+        </div>
+      </div>
+
+      <div class="table-wrap observation-table-wrap">
+        <table class="observation-table">
+          <thead>
+            <tr>
+              <th scope="col">Signal</th>
+              <th scope="col">Observation</th>
+              <th scope="col">Possible interpretation</th>
+              <th scope="col">What remains unknown</th>
+              <th scope="col">Prompt required?</th>
+            </tr>
+          </thead>
+          <tbody data-interactive-body>
+            <tr>
+              <td colspan="5" class="muted small">
+                Interact with the exercises above to populate local readings.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </SectionBlock>
+  </div>
+
+  <script>
+    import "../../client/browser-observation-demo.ts";
+  </script>
+</BaseLayout>
+
+<style>
+  .observation-pad {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 9rem;
+    padding: var(--space-4);
+    border: 2px dashed var(--border-strong, var(--border));
+    border-radius: var(--radius-md, 0.5rem);
+    background: var(--surface-subtle, transparent);
+    text-align: center;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .observation-pad:focus-visible {
+    outline: 3px solid var(--focus-ring, currentColor);
+    outline-offset: 2px;
+  }
+
+  .observation-pad[aria-disabled="true"] {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .observation-motion,
+  .observation-table-wrap {
+    margin-top: var(--space-5);
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+  }
+
+  .observation-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm, 0.92rem);
+  }
+
+  .observation-table th,
+  .observation-table td {
+    padding: var(--space-3);
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+</style>
