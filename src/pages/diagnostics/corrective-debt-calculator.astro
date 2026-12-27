@@ -49,7 +49,14 @@ const anchorLinks = [
     title={tool.title}
     description={tool.description}
     anchorLinks={anchorLinks}
-  />
+  >
+    <p slot="actions" class="muted small">
+      Part of <a href="/method">Ethotechnics</a>: draft standards, record
+      formats, and test instruments for one question. When an automated decision
+      system is wrong, does evidence of the harm reach someone who has to change
+      it? Estimated time: {tool.estimatedTime}.
+    </p>
+  </PageIntro>
 
   <SectionBlock
     id="run-tool"
