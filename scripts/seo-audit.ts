@@ -1,27 +1,15 @@
-import { readdir, readFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import path from "node:path";
 
 import { formatDocumentTitle } from "../src/utils/seo/document-title";
 import { resolveRouteProfile } from "../src/utils/seo/route-type";
+import { walkFiles } from "./lib/walk";
 
 const repoRoot = process.cwd();
 const srcRoot = path.join(repoRoot, "src");
 const pagesRoot = path.join(srcRoot, "pages");
 
-const walk = async (dir: string): Promise<string[]> => {
-  const entries = await readdir(dir, { withFileTypes: true });
-  const files = await Promise.all(
-    entries.map(async (entry) => {
-      const fullPath = path.join(dir, entry.name);
-      if (entry.isDirectory()) return walk(fullPath);
-      return fullPath;
-    }),
-  );
-
-  return files.flat();
-};
-
-const allAstroFiles = (await walk(srcRoot)).filter((file) =>
+const allAstroFiles = (await walkFiles(srcRoot)).filter((file) =>
   file.endsWith(".astro"),
 );
 const pageAstroFiles = allAstroFiles.filter((file) =>

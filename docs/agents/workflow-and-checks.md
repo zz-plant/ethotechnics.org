@@ -23,7 +23,6 @@ The unit command covers tests colocated under `src/` and `packages/`, plus top-l
 
 - `bun run content:generate` after editing canonical `src/content/*.json` domains.
 - `bun run content:check` to catch stale generated content wrappers.
-- `bun run validate:json` when JSON/content schemas change.
 - `bun run validate:glossary` for glossary updates.
 
 ## 3) Before commit

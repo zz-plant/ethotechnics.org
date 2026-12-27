@@ -94,22 +94,23 @@ Source: Ethotechnics Evidence Packs (https://ethotechnics.org/evidence-packs)`;
 </BaseLayout>
 
 <script>
+  import { copyText } from "../../utils/clipboard";
+
   const copyBtn = document.getElementById("copy-rfp-checklist");
   const bodyEl = document.getElementById("rfp-checklist-body");
   copyBtn?.addEventListener("click", async () => {
     if (!bodyEl) return;
-    try {
-      await navigator.clipboard.writeText(bodyEl.textContent ?? "");
-      const label = copyBtn.querySelector("span");
-      if (label) {
-        const prev = label.textContent;
-        label.textContent = "Copied";
-        setTimeout(() => {
-          label.textContent = prev;
-        }, 2000);
-      }
-    } catch {
+    if (!(await copyText(bodyEl.textContent ?? ""))) {
       // Clipboard unavailable; leave text selectable.
+      return;
+    }
+    const label = copyBtn.querySelector("span");
+    if (label) {
+      const prev = label.textContent;
+      label.textContent = "Copied";
+      setTimeout(() => {
+        label.textContent = prev;
+      }, 2000);
     }
   });
 </script>

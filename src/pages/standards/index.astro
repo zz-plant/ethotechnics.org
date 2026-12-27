@@ -10,7 +10,7 @@ import CardGrid from "../../components/CardGrid.astro";
 import CardItem from "../../components/CardItem.astro";
 import { cases, type Case } from "../../content/casebook";
 import { getCollection } from "astro:content";
-import { standardsContent } from "../../content/standards";
+import { getListedStandards, standardsContent } from "../../content/standards";
 import { documentClauseIds } from "../../utils/clause-registry";
 import { formatVersion } from "../../utils/versions";
 import {
@@ -68,9 +68,7 @@ const grantLines = JSON.stringify(authorityGrantExample, null, 2)
 
 const { pageTitle, pageDescription, anchorLinks, standards, doctrine } =
   standardsContent;
-const listedStandards = standards.filter(
-  (standard) => standard.listedOnSite !== false,
-);
+const listedStandards = getListedStandards(standards);
 const { adoptedStandards } = buildStandardsCardViewModels({
   standards,
   doctrine,

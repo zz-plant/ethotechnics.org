@@ -1,6 +1,7 @@
 import type { GlossaryTerm } from "./glossary";
 import { glossaryContent, glossaryTerms } from "./glossary";
 import { libraryContentData } from "./generated/library.generated";
+import type { SafeguardId } from "./safeguards";
 import type {
   PageWithPermalink,
   PublicationMetadata,
@@ -8,13 +9,7 @@ import type {
 } from "./types";
 
 export type PatternFilter = {
-  slug:
-    | "capability"
-    | "authority"
-    | "evidence"
-    | "dependency"
-    | "standing"
-    | "correction";
+  slug: SafeguardId;
   label: string;
   description: string;
 };

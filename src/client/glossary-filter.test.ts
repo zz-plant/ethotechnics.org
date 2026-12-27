@@ -8,9 +8,9 @@ import {
   mock,
 } from "bun:test";
 
-let importId = 0;
+import { createFilterHarness } from "../test/filter-harness";
+
 const BASE = "https://ethotechnics.org/glossary";
-const origReplaceState = history.replaceState;
 
 const fixture = () => `
   <div>
@@ -34,16 +34,12 @@ const fixture = () => `
     <label class="glossary-filter__chip"><input type="checkbox" data-glossary-filter="phases" value="research" data-glossary-label="Research" /><span data-glossary-count></span></label>
   </div>`;
 
-async function init(url?: string) {
-  history.replaceState = origReplaceState;
-  window.location.href = url ?? BASE;
-  const rs = mock(() => {});
-  history.replaceState = rs;
-  document.body.innerHTML = fixture();
-  importId += 1;
-  await import(`./glossary-filter.ts?v=${importId}`);
-  return { rs };
-}
+const harness = createFilterHarness({
+  base: BASE,
+  fixture,
+  load: (version) => import(`./glossary-filter.ts?v=${version}`),
+});
+const init = (url?: string) => harness.loadFresh(undefined, url);
 
 function raf() {
   return new Promise<void>((r) => requestAnimationFrame(() => r()));
@@ -51,8 +47,7 @@ function raf() {
 
 describe("glossary-filter", () => {
   afterAll(() => {
-    history.replaceState = origReplaceState;
-    window.location.href = "about:blank";
+    harness.cleanup();
   });
   beforeEach(() => {
     document.body.innerHTML = "";
@@ -291,11 +286,9 @@ describe("glossary-filter", () => {
 
   describe("edge cases", () => {
     it("empty items list", async () => {
-      history.replaceState = origReplaceState;
-      window.location.href = BASE;
-      document.body.innerHTML = `<div><input id="glossary-filter" type="text" /><div class="glossary-index__empty"></div><div class="glossary-filter__count" data-total="0">0</div><button data-clear-filter type="button"></button></div>`;
-      importId += 1;
-      await import(`./glossary-filter.ts?v=e-${importId}`);
+      await harness.loadFresh(
+        `<div><input id="glossary-filter" type="text" /><div class="glossary-index__empty"></div><div class="glossary-filter__count" data-total="0">0</div><button data-clear-filter type="button"></button></div>`,
+      );
       expect(document.body.innerHTML).toContain("glossary-filter");
     });
     it("Escape clears input", async () => {
@@ -367,14 +360,9 @@ describe("glossary-filter", () => {
       respond: () => Promise<Response>,
       url?: string,
     ): Promise<ReturnType<typeof mock>> {
-      history.replaceState = origReplaceState;
-      window.location.href = url ?? BASE;
-      history.replaceState = mock(() => {});
       const fetchMock = mock(respond);
       globalThis.fetch = fetchMock as unknown as typeof fetch;
-      document.body.innerHTML = lazyFixture();
-      importId += 1;
-      await import(`./glossary-filter.ts?v=${importId}`);
+      await harness.loadFresh(lazyFixture(), url);
       return fetchMock;
     }
 

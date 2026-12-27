@@ -1,4 +1,5 @@
 import casebookData from "../../data/casebook.json" with { type: "json" };
+import { escapeXml } from "../xml";
 import { normalizePath } from "./route-type";
 import { resolveOgTemplate, type OgTemplate } from "./og-template";
 
@@ -46,14 +47,6 @@ const SANS =
 const MARGIN = 80;
 const RIGHT = WIDTH - MARGIN;
 const CONTENT_WIDTH = RIGHT - MARGIN;
-
-export const escapeXml = (value: string) =>
-  value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
 
 /**
  * Per-character advance estimates as a fraction of font size. SVG has no text

@@ -57,8 +57,6 @@ export const buildClauseObject = (
     related_validators: clause.relatedValidators,
     href,
     refs,
-    deprecated_by: null,
-    supersedes: [],
   };
 };
 
@@ -89,8 +87,6 @@ export const getStandardsForApi = () =>
       clauses,
       clause_ids: clauseIds,
       refs: clauseIds,
-      deprecated_by: null,
-      supersedes: [],
     };
   });
 
@@ -132,8 +128,6 @@ export const getMechanismsForApi = () => {
       },
       href,
       refs: pattern.glossaryRefs,
-      deprecated_by: null,
-      supersedes: [],
     };
   });
 };
@@ -156,8 +150,6 @@ export const getValidatorsForApi = () =>
       ...validator.clauseRefs,
       ...validator.mechanismRefs,
     ],
-    deprecated_by: null,
-    supersedes: [],
   }));
 
 export const getGlossaryEntriesForApi = () =>
@@ -200,8 +192,6 @@ export const getGlossaryEntriesForApi = () =>
         },
         href: glossaryEntryPermalink(entry.id),
         refs,
-        deprecated_by: null,
-        supersedes: [],
       };
     }),
   );
@@ -222,8 +212,6 @@ export const getAntiPatternsForApi = () =>
       mechanism_href: mechanismHref,
       related_mechanisms: [mechanismId],
       refs: [mechanismId],
-      deprecated_by: null,
-      supersedes: [],
     }));
   });
 
@@ -237,8 +225,6 @@ export const getEvidencePacksForApi = () =>
     minimum_bundle: clause.evidence_required,
     href: clause.href,
     refs: [clause.clause_id, clause.standard_id],
-    deprecated_by: null,
-    supersedes: [],
   }));
 
 export const getCrosswalksForApi = () =>
@@ -255,8 +241,6 @@ export const getCrosswalksForApi = () =>
     operational_surface: control.operationalSurface,
     href: "/standards/enforceable-governance-crosswalks",
     refs: ["EU-AI-ACT", "NIST-AI-RMF", "ISO-IEC-42001"],
-    deprecated_by: null,
-    supersedes: [],
   }));
 
 export const getPostMarketMonitoringForApi = () =>
@@ -267,8 +251,6 @@ export const getPostMarketMonitoringForApi = () =>
     outcome: step.outcome,
     href: "/standards/enforceable-governance-crosswalks#post-market",
     refs: ["EU-AI-ACT-ART-72", "EU-AI-ACT-ART-73", "ISO-IEC-42001-9.1"],
-    deprecated_by: null,
-    supersedes: [],
   }));
 
 export const findingsCatalog = [
@@ -284,8 +266,6 @@ export const findingsCatalog = [
     confidence: 0.82,
     recommended_mechanisms: ["MEC-02"],
     refs: ["STD-01.2.3", "MEC-02"],
-    deprecated_by: null,
-    supersedes: [],
   },
   {
     id: "FND-2026-002",
@@ -299,8 +279,6 @@ export const findingsCatalog = [
     confidence: 0.7,
     recommended_mechanisms: ["MEC-04"],
     refs: ["STD-01.5.1", "MEC-04"],
-    deprecated_by: null,
-    supersedes: [],
   },
 ];
 

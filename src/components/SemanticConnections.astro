@@ -51,7 +51,9 @@ const showLabels = kinds.length > 1;
       context.diagnostics.length > 0 && (
         <div class="semantic-connections__column">
           {showLabels && (
-            <span class="semantic-connections__label">Tools to run</span>
+            <span class="figure-label semantic-connections__label">
+              Tools to run
+            </span>
           )}
           <div class="semantic-connections__list">
             {context.diagnostics.slice(0, 3).map((diag) => (
@@ -79,7 +81,7 @@ const showLabels = kinds.length > 1;
       context.failureModes.length > 0 && (
         <div class="semantic-connections__column">
           {showLabels && (
-            <span class="semantic-connections__label">
+            <span class="figure-label semantic-connections__label">
               Failure modes it addresses
             </span>
           )}
@@ -107,7 +109,9 @@ const showLabels = kinds.length > 1;
       context.standards.length > 0 && (
         <div class="semantic-connections__column">
           {showLabels && (
-            <span class="semantic-connections__label">Standards</span>
+            <span class="figure-label semantic-connections__label">
+              Standards
+            </span>
           )}
           <div class="semantic-connections__list">
             {context.standards.slice(0, 3).map((std) => (
@@ -168,15 +172,6 @@ const showLabels = kinds.length > 1;
     display: grid;
     gap: var(--space-2);
     align-content: start;
-  }
-
-  .semantic-connections__label {
-    font-size: var(--text-xs);
-    font-family: var(--sans);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: var(--tracking-label);
-    color: var(--muted);
   }
 
   .semantic-connections__list {

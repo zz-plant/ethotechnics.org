@@ -7,9 +7,10 @@
  * same history.
  */
 import type { Case } from "../content/casebook";
-import type { StandardEntry } from "../content/standards";
+import { getListedStandards, type StandardEntry } from "../content/standards";
 import type { PublicationMetadata } from "../content/types";
 import { formatVersion } from "./versions";
+import { escapeXml } from "./xml";
 
 export interface ChangeEntry {
   /** What changed: a standard id, "Glossary", "Mechanisms", or "Casebook". */
@@ -56,19 +57,17 @@ export const collectChanges = ({
   library,
   cases,
 }: ChangeSources): ChangeEntry[] => [
-  ...standards
-    .filter((standard) => standard.listedOnSite !== false)
-    .flatMap((standard) =>
-      (standard.changelogEntries ?? []).map((entry) => ({
-        source: standard.id,
-        title: `${standard.id} ${formatVersion(entry.version)}: ${standard.title}`,
-        date: day(entry.date),
-        summary: entry.summary,
-        href:
-          entry.href ?? standard.changelogHref ?? `/standards/${standard.slug}`,
-        id: `${standard.id}:${formatVersion(entry.version)}:${day(entry.date)}`,
-      })),
-    ),
+  ...getListedStandards(standards).flatMap((standard) =>
+    (standard.changelogEntries ?? []).map((entry) => ({
+      source: standard.id,
+      title: `${standard.id} ${formatVersion(entry.version)}: ${standard.title}`,
+      date: day(entry.date),
+      summary: entry.summary,
+      href:
+        entry.href ?? standard.changelogHref ?? `/standards/${standard.slug}`,
+      id: `${standard.id}:${formatVersion(entry.version)}:${day(entry.date)}`,
+    })),
+  ),
   ...fromPublication("Glossary", "Glossary", glossary),
   ...fromPublication("Mechanisms", "Mechanisms library", library),
   ...cases.flatMap((entry) => {
@@ -108,14 +107,6 @@ export const latestChanges = (
   sources: ChangeSources,
   limit = CHANGES_FEED_LIMIT,
 ): ChangeEntry[] => sortChanges(collectChanges(sources)).slice(0, limit);
-
-const escapeXml = (value: string): string =>
-  value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&apos;");
 
 const rssDate = (date: string): string =>
   new Date(`${date}T00:00:00Z`).toUTCString();

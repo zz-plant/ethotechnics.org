@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { downloadFile, isoDateStamp } from "../../utils/download";
 import { ActionIcon } from "../action-icon/ActionIcon";
 import {
   suiteOptions,
@@ -178,16 +179,12 @@ export function EvalRunner() {
 
   const handleExport = useCallback(() => {
     if (!summary) return;
-    const blob = new Blob([JSON.stringify(summary, null, 2)], {
-      type: "application/json",
-    });
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement("a");
     const slug = selectedSuiteSlug || "eval";
-    anchor.href = url;
-    anchor.download = `eval-run-${slug}-${new Date().toISOString().slice(0, 10)}.json`;
-    anchor.click();
-    URL.revokeObjectURL(url);
+    downloadFile(
+      `eval-run-${slug}-${isoDateStamp()}.json`,
+      JSON.stringify(summary, null, 2),
+      "application/json",
+    );
   }, [summary, selectedSuiteSlug]);
 
   // The server renders the suite picker, the default state, so the page has

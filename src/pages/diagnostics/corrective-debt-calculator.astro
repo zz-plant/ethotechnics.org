@@ -276,6 +276,7 @@ const anchorLinks = [
 
 <script>
   import { readButtonLabel, setButtonLabel } from "../../client/button-label";
+  import { copyText } from "../../utils/clipboard";
 
   const form = document.querySelector<HTMLFormElement>("[data-debt-form]");
   const results = document.querySelector<HTMLElement>("[data-debt-results]");
@@ -662,10 +663,9 @@ const anchorLinks = [
         copyButton.removeAttribute("aria-live");
       }, 2500);
     };
-    try {
-      await navigator.clipboard.writeText(shareInput.value);
+    if (await copyText(shareInput.value)) {
       announce("Link copied");
-    } catch {
+    } else {
       // The link stays selected in the field above, ready to copy by hand.
       announce("Copy it from the field above");
     }

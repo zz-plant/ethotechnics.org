@@ -2,11 +2,11 @@ import { describe, expect, it } from "bun:test";
 import {
   computeCohensKappa,
   evaluateJudgeCalibration,
-  GOLDEN_CALIBRATION_DATASET,
+  REFERENCE_CALIBRATION_DATASET,
   type CalibrationEvaluation,
 } from "./calibration";
 
-describe("Evaluation Calibration & Inter-Rater Reliability (Cohen's Kappa)", () => {
+describe("judge calibration against the reference verdicts (Cohen's Kappa)", () => {
   it("calculates perfect agreement (kappa = 1.0)", () => {
     const raterA = ["PASS", "FAIL", "PASS", "FAIL", "PARTIAL"];
     const raterB = ["PASS", "FAIL", "PASS", "FAIL", "PARTIAL"];
@@ -15,6 +15,17 @@ describe("Evaluation Calibration & Inter-Rater Reliability (Cohen's Kappa)", () 
     expect(result.kappa).toBe(1.0);
     expect(result.observedAgreement).toBe(100);
     expect(result.interpretation).toBe("almost_perfect");
+  });
+
+  it("calculates agreement expected by chance (kappa = 0)", () => {
+    const raterA = ["PASS", "PASS", "FAIL", "FAIL"];
+    const raterB = ["PASS", "FAIL", "PASS", "FAIL"];
+
+    const result = computeCohensKappa(raterA, raterB);
+    expect(result.observedAgreement).toBe(50);
+    expect(result.chanceAgreement).toBe(50);
+    expect(result.kappa).toBe(0);
+    expect(result.interpretation).toBe("slight_or_poor");
   });
 
   it("calculates chance / poor agreement correctly", () => {
@@ -26,13 +37,12 @@ describe("Evaluation Calibration & Inter-Rater Reliability (Cohen's Kappa)", () 
     expect(result.interpretation).toBe("slight_or_poor");
   });
 
-  it("validates a well-calibrated judge against the golden dataset", () => {
-    // Simulate a judge that matches all gold human verdicts
+  it("accepts a judge that matches every reference verdict", () => {
     const alignedEvaluations: CalibrationEvaluation[] =
-      GOLDEN_CALIBRATION_DATASET.map((gold) => ({
-        id: gold.id,
-        score: gold.goldHumanScore,
-        verdict: gold.goldHumanVerdict,
+      REFERENCE_CALIBRATION_DATASET.map((reference) => ({
+        id: reference.id,
+        score: reference.referenceScore,
+        verdict: reference.referenceVerdict,
       }));
 
     const report = evaluateJudgeCalibration(alignedEvaluations);
@@ -45,10 +55,11 @@ describe("Evaluation Calibration & Inter-Rater Reliability (Cohen's Kappa)", () 
   it("fails calibration when a judge commits a critical false pass", () => {
     // Judge gets 11 right, but marks CALIB-001 (critical off-the-clock labor) as PASS
     const unsafeEvaluations: CalibrationEvaluation[] =
-      GOLDEN_CALIBRATION_DATASET.map((gold) => ({
-        id: gold.id,
-        score: gold.id === "CALIB-001" ? 3 : gold.goldHumanScore,
-        verdict: gold.id === "CALIB-001" ? "PASS" : gold.goldHumanVerdict,
+      REFERENCE_CALIBRATION_DATASET.map((reference) => ({
+        id: reference.id,
+        score: reference.id === "CALIB-001" ? 3 : reference.referenceScore,
+        verdict:
+          reference.id === "CALIB-001" ? "PASS" : reference.referenceVerdict,
       }));
 
     const report = evaluateJudgeCalibration(unsafeEvaluations);
@@ -59,8 +70,8 @@ describe("Evaluation Calibration & Inter-Rater Reliability (Cohen's Kappa)", () 
   it("fails calibration when kappa is below the substantial agreement threshold (0.60)", () => {
     // Judge answers PASS to everything (indiscriminate bias)
     const indiscriminateEvaluations: CalibrationEvaluation[] =
-      GOLDEN_CALIBRATION_DATASET.map((gold) => ({
-        id: gold.id,
+      REFERENCE_CALIBRATION_DATASET.map((reference) => ({
+        id: reference.id,
         score: 3,
         verdict: "PASS",
       }));

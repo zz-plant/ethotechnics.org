@@ -31,15 +31,10 @@ import {
   CONFORMANCE_FINDING_IDS,
   type ConformanceFindingId,
 } from "../features/record-conformance/conformance";
+import type { SafeguardId } from "./safeguards";
 
 /** The six state variables the laws are written over. */
-export type StateVariable =
-  | "capability"
-  | "authority"
-  | "evidence"
-  | "dependency"
-  | "standing"
-  | "correction";
+export type StateVariable = SafeguardId;
 
 /**
  * A way of observing whether a property holds.

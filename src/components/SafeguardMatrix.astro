@@ -380,7 +380,7 @@ const resolvedMatrix = matrix.map((row) => ({
   <div class="safeguard-matrix__grid">
     {
       resolvedMatrix.map((row) => (
-        <article class="matrix-card" data-matrix-card={row.id}>
+        <article class="figure-card matrix-card" data-matrix-card={row.id}>
           <header class="matrix-card__header">
             <div class="matrix-card__title-row">
               <h3>
@@ -553,11 +553,6 @@ const resolvedMatrix = matrix.map((row) => ({
 
   .matrix-card {
     background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    padding: var(--space-5);
-    display: grid;
-    gap: var(--space-4);
   }
 
   .matrix-card__header {

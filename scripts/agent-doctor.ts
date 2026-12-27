@@ -3,6 +3,8 @@ import { join } from "node:path";
 import { z } from "zod";
 import { existsSync } from "node:fs";
 
+import { escapeRegExp } from "../src/utils/escape-regexp";
+
 const ResearchWatchItem = z.object({
   name: z.string().min(1),
   file: z.string().min(1),
@@ -31,9 +33,6 @@ const PackageJson = z.object({
   dependencies: z.record(z.string(), z.string()).optional(),
   devDependencies: z.record(z.string(), z.string()).optional(),
 });
-
-const escapeRegExp = (value: string) =>
-  value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /**
  * Compares each direct dependency's installed version with the version

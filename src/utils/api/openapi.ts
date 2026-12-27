@@ -13,7 +13,6 @@ import { releaseInfo } from "./api";
 
 export const OPENAPI_PATH = "/api/openapi.json";
 export const API_DOC_PATH = "/api";
-export const API_CATALOG_PATH = "/.well-known/api-catalog";
 
 const operationId = (path: string) =>
   `get${path

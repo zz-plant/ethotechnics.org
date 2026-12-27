@@ -1,17 +1,13 @@
 import { describe, expect, it } from "bun:test";
-import { readdirSync, readFileSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { readFileSync } from "node:fs";
+
+import { walkFilesSync } from "../test/fs";
 
 const CONTENT_ROOT = "src/content";
-const EXTENSIONS = new Set([".json", ".ts", ".mdx"]);
+const EXTENSIONS = [".json", ".ts", ".mdx"];
 const TRAILING_SLASH_URL = /"(\/[a-z0-9][a-z0-9/-]*)\/"/g;
 
-const walk = (dir: string): string[] =>
-  readdirSync(dir).flatMap((entry) => {
-    const path = join(dir, entry);
-    if (statSync(path).isDirectory()) return walk(path);
-    return EXTENSIONS.has(path.slice(path.lastIndexOf("."))) ? [path] : [];
-  });
+const walk = (dir: string): string[] => walkFilesSync(dir, EXTENSIONS);
 
 describe("stored internal links", () => {
   // Every page answers to one URL. A stored link with a trailing slash sends

@@ -1,4 +1,5 @@
 import { itemList, type PageSchema } from "../../utils/seo/schema";
+import { getListedStandards } from "../standards";
 import type {
   DoctrineEntry,
   StandardEntry,
@@ -152,9 +153,7 @@ export const buildStandardsCardViewModels = (input: {
 export const buildStandardsGroupingAndFilters = (
   standards: StandardEntry[],
 ): StandardsGroupingModel => {
-  const listedStandards = standards.filter(
-    (standard) => standard.listedOnSite !== false,
-  );
+  const listedStandards = getListedStandards(standards);
   const mostCitedStandardIds = ["STD-01", "STD-02", "MVC-01"];
   const activeStandards = listedStandards.filter(
     (standard) => standard.status !== "Deprecated",
@@ -237,9 +236,8 @@ export const buildStandardsSchema = (input: {
   return {
     page: {
       mainEntity: itemList([
-        ...input.standardsContent.standards
-          .filter((standard) => standard.listedOnSite !== false)
-          .map((standard) => ({
+        ...getListedStandards(input.standardsContent.standards).map(
+          (standard) => ({
             "@type": "TechArticle",
             "@id": `${absolute(`/standards/${standard.slug}`)}#article`,
             name: `${standard.id}: ${standard.title}`,
@@ -248,7 +246,8 @@ export const buildStandardsSchema = (input: {
             identifier: standard.id,
             version: standard.version,
             datePublished: standard.published,
-          })),
+          }),
+        ),
         ...[...input.standardsContent.doctrine, ...input.adoptedStandards].map(
           (item) => ({
             "@type": "CreativeWork",

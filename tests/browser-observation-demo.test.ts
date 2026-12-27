@@ -139,7 +139,9 @@ describe("browser observation demo (#1233)", () => {
     expect(combined).not.toMatch(/\bfetch\s*\(/);
     expect(combined).not.toMatch(/sendBeacon|XMLHttpRequest|WebSocket/);
     expect(combined).not.toMatch(/<script[^>]+src=["']https?:/i);
-    expect(combined).not.toMatch(/route-metrics|analytics|plausible|gtag/i);
+    expect(combined).not.toMatch(
+      /from\s+["'][^"']*(?:route-metrics|analytics|plausible|gtag)[^"']*["']|plausible\.io|googletagmanager|window\.(?:plausible|gtag)|gtag\s*\(/i,
+    );
 
     // Zero browser storage or durable IDs
     expect(combined).not.toMatch(

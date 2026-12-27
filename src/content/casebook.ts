@@ -1,5 +1,6 @@
 import data from "../data/casebook.json" with { type: "json" };
 import { standardClauses, standardsContent } from "./standards";
+import type { SafeguardId } from "./safeguards";
 import type { PageWithPermalink, PublishedContent } from "./types";
 import { z } from "zod";
 
@@ -15,13 +16,7 @@ import { z } from "zod";
  * that finds every deployment guilty discriminates nothing.
  */
 
-export type StateVariableId =
-  | "capability"
-  | "authority"
-  | "evidence"
-  | "dependency"
-  | "standing"
-  | "correction";
+export type StateVariableId = SafeguardId;
 
 export type LawId =
   | "I"

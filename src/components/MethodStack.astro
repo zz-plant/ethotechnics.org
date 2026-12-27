@@ -11,7 +11,7 @@ import { cases } from "../content/casebook";
 import { diagnosticsContent } from "../content/diagnostics";
 import { evalsContent } from "../content/evals";
 import { methodContent } from "../content/method";
-import { standardsContent } from "../content/standards";
+import { getListedStandards } from "../content/standards";
 
 const essays = (await getCollection("theory")).length;
 const words = [
@@ -30,9 +30,7 @@ const words = [
   "twelve",
 ];
 const inWords = (count: number) => words[count] ?? String(count);
-const listedStandards = standardsContent.standards.filter(
-  (standard) => standard.listedOnSite !== false,
-).length;
+const listedStandards = getListedStandards().length;
 const safeguards = methodContent.stateVariables
   .map((variable) => variable.state.toLowerCase())
   .join(", ");

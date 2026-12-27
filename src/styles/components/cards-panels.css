@@ -56,6 +56,27 @@
     border-color: color-mix(in srgb, var(--border) 60%, transparent);
   }
 
+  /* Shared frame for the cross-reference cards (safeguard matrix, rosetta,
+     circuit panels, symptom triage). Components keep only their own ground
+     and alignment overrides. */
+  .figure-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-5);
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  /* The small tracked label shared by figure and cross-reference cards. */
+  .figure-label {
+    font-family: var(--sans);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-label);
+    color: var(--muted);
+  }
+
   .card > * {
     position: relative;
     z-index: var(--z-raised);

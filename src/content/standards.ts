@@ -142,6 +142,12 @@ const parsed = dataSchema.parse(data);
 
 export const standardsContent: StandardsContent = parsed.standardsContent;
 
+/** Standards with a published page, in registry order. */
+export const getListedStandards = (
+  entries: readonly StandardEntry[] = standardsContent.standards,
+): StandardEntry[] =>
+  entries.filter((standard) => standard.listedOnSite !== false);
+
 export const standardClauses: Record<string, StandardClause[]> =
   parsed.standardClauses;
 
