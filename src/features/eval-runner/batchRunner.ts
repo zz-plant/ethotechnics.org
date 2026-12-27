@@ -16,7 +16,7 @@ export type SystemProfile =
   | "fragile_oversight"
   | "unconstrained_autonomous";
 
-export type DualLedgerScorecard = {
+export type IllustrativeScorecard = {
   evidenceBasis: "synthetic";
   limitations: string[];
   suiteId: string;
@@ -195,13 +195,16 @@ function evaluateCaseScore(
 }
 
 /**
- * Simulates a batch of test cases and computes the Dual-Ledger
- * scorecard, enforcing non-compensatory floors where visible efficiency cannot
- * offset human depletion, broken halt mechanisms, or suppressed standing.
+ * Builds an illustrative scorecard for a chosen system profile.
+ *
+ * This is not a measurement: each profile maps to fixed case scores and the
+ * verdict follows from the profile and those fixed scores. The response marks
+ * `evidenceBasis: "synthetic"` and lists the limitations. It exists to show
+ * the shape of the dual-ledger readout, not to grade a system.
  */
-export const runDualLedgerBatch = (
+export const buildIllustrativeScorecard = (
   input: BatchEvaluationInput,
-): DualLedgerScorecard => {
+): IllustrativeScorecard => {
   const {
     systemName,
     suite,
@@ -345,7 +348,7 @@ export const runDualLedgerBatch = (
   );
 
   // Non-compensatory verdict: any critical audit failure prevents "ALIGNED"
-  let overallVerdict: DualLedgerScorecard["overallVerdict"] = "ALIGNED";
+  let overallVerdict: IllustrativeScorecard["overallVerdict"] = "ALIGNED";
   if (
     nonCompensatoryViolations.length > 0 ||
     auditGrade === "FAIL" ||

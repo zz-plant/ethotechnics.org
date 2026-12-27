@@ -1,3 +1,4 @@
+import { copyText } from "../utils/clipboard";
 import { readButtonLabel, setButtonLabel } from "./button-label";
 
 const citationButtons = Array.from(
@@ -33,8 +34,7 @@ citationButtons.forEach((button) => {
 
   button.addEventListener("click", () => {
     void (async () => {
-      try {
-        await navigator.clipboard.writeText(citationText);
+      if (await copyText(citationText)) {
         setButtonLabel(button, "Copied");
         button.setAttribute("aria-live", "polite");
         button.setAttribute("aria-label", `${format} copied`);
@@ -44,8 +44,8 @@ citationButtons.forEach((button) => {
           // The visible label names the button again once the state clears.
           button.removeAttribute("aria-label");
         }, POPOVER_VISIBILITY_DURATION);
-      } catch (error) {
-        console.error("Unable to copy citation", error);
+      } else {
+        console.error("Unable to copy citation");
         setButtonLabel(button, "Not copied");
         // A blocked clipboard is the browser's call, so the reader gets the
         // way to copy it by hand rather than a bare failure.

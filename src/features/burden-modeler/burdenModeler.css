@@ -29,7 +29,6 @@
   gap: var(--space-4);
 }
 
-.input-card,
 .result-card {
   background: var(--surface-raised);
   border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
@@ -57,31 +56,6 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-}
-
-.input-card__label {
-  font-weight: 600;
-}
-
-.badge {
-  background: var(--accent);
-  border-radius: var(--radius-pill);
-  padding: var(--space-1) var(--space-3);
-  font-size: var(--text-sm);
-  color: white;
-  font-weight: 600;
-}
-
-.badge--ghost {
-  background: transparent;
-  border: 1px solid var(--border);
-  color: var(--text);
-}
-
-.badge--warning {
-  background: color-mix(in srgb, var(--status-warning) 14%, var(--surface));
-  border: 1px solid color-mix(in srgb, var(--status-warning) 45%, var(--border));
-  color: var(--status-warning-deep);
 }
 
 .slider {

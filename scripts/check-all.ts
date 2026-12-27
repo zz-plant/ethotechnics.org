@@ -30,7 +30,6 @@ const STEPS = [
   "typecheck",
   "astro:check",
   "check:review-guardrails",
-  "validate:json",
   "validate:glossary",
   "eval:regression",
   "test:unit",

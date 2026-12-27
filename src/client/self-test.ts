@@ -6,6 +6,7 @@ import {
   verdictLine,
   type SelfTestAnswer,
 } from "../utils/self-test";
+import { copyText } from "../utils/clipboard";
 import { readButtonLabel, setButtonLabel } from "./button-label";
 
 const HASH_PREFIX = "#self-test=";
@@ -294,13 +295,12 @@ function init(): void {
       window.setTimeout(() => {
         setButtonLabel(shareButton, original);
       }, 2000);
-    navigator.clipboard
-      .writeText(location.href)
-      .then(() => {
-        setButtonLabel(shareButton, "Link copied");
-      })
-      .catch(() => {
-        setButtonLabel(shareButton, "Copy the address bar");
+    void copyText(location.href)
+      .then((copied) => {
+        setButtonLabel(
+          shareButton,
+          copied ? "Link copied" : "Copy the address bar",
+        );
       })
       .finally(reset);
   });

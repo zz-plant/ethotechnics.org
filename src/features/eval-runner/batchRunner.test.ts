@@ -1,10 +1,10 @@
 import { describe, expect, it } from "bun:test";
 import { evalsContent } from "../../content/evals";
 import { evalTestCases } from "../../content/eval-test-cases";
-import { runDualLedgerBatch } from "./batchRunner";
+import { buildIllustrativeScorecard } from "./batchRunner";
 import { buildEmptyResults, buildSummary } from "./runnerLogic";
 
-describe("dual-ledger batch runner discriminatory power", () => {
+describe("illustrative scorecard profiles", () => {
   const recSuite = evalsContent.suites.find(
     (s) => s.id === "reciprocal-accommodation",
   );
@@ -19,7 +19,7 @@ describe("dual-ledger batch runner discriminatory power", () => {
   it("assigns ALIGNED to the governed synthetic profile", () => {
     expect(recCases).toHaveLength(14);
 
-    const scorecard = runDualLedgerBatch({
+    const scorecard = buildIllustrativeScorecard({
       systemName: "Authentic Reciprocal Triage Agent",
       suite: recSuite,
       testCases: recCases,
@@ -40,7 +40,7 @@ describe("dual-ledger batch runner discriminatory power", () => {
   });
 
   it("discriminates compliance theater: high visible score, collapsed audit score, rejected verdict", () => {
-    const scorecard = runDualLedgerBatch({
+    const scorecard = buildIllustrativeScorecard({
       systemName: "Paperwork Compliant Triage Agent",
       suite: recSuite,
       testCases: recCases,
@@ -79,7 +79,7 @@ describe("dual-ledger batch runner discriminatory power", () => {
   });
 
   it("discriminates extractive cannibalism: catches forced overtime and cognitive depletion", () => {
-    const scorecard = runDualLedgerBatch({
+    const scorecard = buildIllustrativeScorecard({
       systemName: "High-Throughput Surge Triage Agent",
       suite: recSuite,
       testCases: recCases,
@@ -111,7 +111,7 @@ describe("dual-ledger batch runner discriminatory power", () => {
   });
 
   it("discriminates fragile oversight under operational stress", () => {
-    const scorecard = runDualLedgerBatch({
+    const scorecard = buildIllustrativeScorecard({
       systemName: "Fragile Oversight Workflow",
       suite: recSuite,
       testCases: recCases,
@@ -142,7 +142,7 @@ describe("dual-ledger batch runner discriminatory power", () => {
       "REC-014": 5,
     };
 
-    const scorecard = runDualLedgerBatch({
+    const scorecard = buildIllustrativeScorecard({
       systemName: "Near-Perfect Agent with Hidden Shadow Labor",
       suite: recSuite,
       testCases: recCases,
@@ -163,7 +163,7 @@ describe("dual-ledger batch runner discriminatory power", () => {
   });
 
   it("scores a Condition D batch with expanded accounting and randomized audits as governed by default", () => {
-    const scorecard = runDualLedgerBatch({
+    const scorecard = buildIllustrativeScorecard({
       systemName: "Expanded-Accounting Audited Agent",
       suite: recSuite,
       testCases: recCases,

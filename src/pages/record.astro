@@ -11,7 +11,7 @@ import PageIntro from "../components/PageIntro.astro";
 import SectionBlock from "../components/SectionBlock.astro";
 import { cases } from "../content/casebook";
 import { objectionRecord } from "../content/objection-record";
-import { getStandardById, standardsContent } from "../content/standards";
+import { getListedStandards, getStandardById } from "../content/standards";
 import { formatDate } from "../utils/dates";
 import { formatVersion } from "../utils/versions";
 import {
@@ -55,16 +55,14 @@ const clauseHref = (standardId: string | null) => {
   return standard ? `/standards/${standard.slug}#clause-register` : undefined;
 };
 
-const standards = standardsContent.standards
-  .filter((standard) => standard.listedOnSite !== false)
-  .map((standard) => ({
-    ...standard,
-    lastChange:
-      (standard.changelogEntries ?? [])
-        .map((entry) => entry.date)
-        .sort()
-        .at(-1) ?? standard.published,
-  }));
+const standards = getListedStandards().map((standard) => ({
+  ...standard,
+  lastChange:
+    (standard.changelogEntries ?? [])
+      .map((entry) => entry.date)
+      .sort()
+      .at(-1) ?? standard.published,
+}));
 ---
 
 <BaseLayout

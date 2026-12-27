@@ -78,6 +78,18 @@
     color: var(--text);
   }
 
+  .button.ghost.button--warning {
+    color: var(--status-danger);
+    border-color: color-mix(in srgb, var(--status-danger) 45%, var(--border));
+  }
+
+  .button.ghost.button--warning:hover,
+  .button.ghost.button--warning:focus-visible {
+    background: color-mix(in srgb, var(--status-danger) 8%, transparent);
+    border-color: var(--status-danger);
+    color: var(--status-danger);
+  }
+
   .button:focus-visible {
     outline: var(--focus-outline);
     outline-offset: var(--focus-outline-offset);

@@ -15,6 +15,7 @@ import { roles } from "../../content/roles";
 import { researchContent } from "../../content/research";
 import { standardsContent } from "../../content/standards";
 import { glossaryEntryPermalink } from "../glossary";
+import { escapeXml } from "../xml";
 import { loadPageDates, pageDateKey } from "./page-dates";
 import {
   resolveRouteProfile,
@@ -123,14 +124,6 @@ const normalizeLastmod = (value?: string) => {
   if (Number.isNaN(date.getTime())) return undefined;
   return date.toISOString();
 };
-
-const escapeXml = (value: string) =>
-  value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&apos;");
 
 const hasEntryData = <TData>(
   value: unknown,

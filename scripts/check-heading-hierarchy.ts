@@ -1,5 +1,6 @@
-import { readdirSync, readFileSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { readFileSync } from "node:fs";
+
+import { walkFiles } from "./lib/walk";
 
 type Finding = {
   file: string;
@@ -9,31 +10,9 @@ type Finding = {
 };
 
 const ROOTS = ["src", "docs"];
-const FILE_EXTENSIONS = new Set([".md", ".mdx", ".astro", ".html"]);
+const FILE_EXTENSIONS = [".md", ".mdx", ".astro", ".html"];
 const HEADING_REGEX = /^(#{1,6})\s+(.+)$/gm;
 const HTML_HEADING_REGEX = /<h([1-6])\b[^>]*>(.*?)<\/h\1>/gims;
-
-function walk(dir: string): string[] {
-  const entries = readdirSync(dir);
-  const files: string[] = [];
-
-  for (const entry of entries) {
-    const fullPath = join(dir, entry);
-    const stats = statSync(fullPath);
-
-    if (stats.isDirectory()) {
-      files.push(...walk(fullPath));
-      continue;
-    }
-
-    const extension = entry.slice(entry.lastIndexOf("."));
-    if (FILE_EXTENSIONS.has(extension)) {
-      files.push(fullPath);
-    }
-  }
-
-  return files;
-}
 
 function parseFileArgs(): string[] | null {
   const fileArgs = process.argv.slice(2).filter((arg) => !arg.startsWith("--"));
@@ -41,10 +20,9 @@ function parseFileArgs(): string[] | null {
     return null;
   }
 
-  return fileArgs.filter((file) => {
-    const extension = file.slice(file.lastIndexOf("."));
-    return FILE_EXTENSIONS.has(extension);
-  });
+  return fileArgs.filter((file) =>
+    FILE_EXTENSIONS.some((extension) => file.endsWith(extension)),
+  );
 }
 
 function getLine(content: string, index: number): number {
@@ -132,7 +110,11 @@ function checkFile(file: string): Finding[] {
 }
 
 const candidateFiles = parseFileArgs();
-const sourceFiles = candidateFiles ?? ROOTS.flatMap((root) => walk(root));
+const sourceFiles =
+  candidateFiles ??
+  (
+    await Promise.all(ROOTS.map((root) => walkFiles(root, FILE_EXTENSIONS)))
+  ).flat();
 const findings = sourceFiles.flatMap((file) => checkFile(file));
 
 if (findings.length > 0) {

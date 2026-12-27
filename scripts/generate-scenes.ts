@@ -39,6 +39,8 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
+import { escapeXml } from "../src/utils/xml";
+
 const ROOT = join(import.meta.dirname, "..");
 const ASSETS_DIR = join(ROOT, "docs", "assets");
 const FONTS_DIR = join(ROOT, "src", "assets", "fonts");
@@ -192,13 +194,6 @@ function renderer(svg: string, width?: number) {
     ...(width ? { fitTo: { mode: "width" as const, value: width } } : {}),
   });
 }
-
-const escapeXml = (value: string) =>
-  value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
 
 const fontAttrs = (face: Face, size: number, tracking = 0) =>
   `font-family="${face.family}" font-weight="${face.weight}" font-size="${size}"${

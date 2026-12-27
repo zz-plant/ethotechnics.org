@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 import { evalsContent, type EvalSuiteId } from "../../../content/evals";
 import { evalTestCases } from "../../../content/eval-test-cases";
-import { runDualLedgerBatch } from "../../../features/eval-runner/batchRunner";
+import { buildIllustrativeScorecard } from "../../../features/eval-runner/batchRunner";
 
 const json = (body: object, status: number) =>
   new Response(JSON.stringify(body, null, 2), {
@@ -73,7 +73,7 @@ export const POST: APIRoute = async ({ request }) => {
   }
 
   try {
-    const scorecard = runDualLedgerBatch({
+    const scorecard = buildIllustrativeScorecard({
       systemName,
       suite,
       testCases,

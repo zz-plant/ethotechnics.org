@@ -5,12 +5,11 @@ import {
   describe,
   expect,
   it,
-  mock,
 } from "bun:test";
 
-let importId = 0;
+import { createFilterHarness } from "../test/filter-harness";
+
 const BASE = "https://ethotechnics.org/mechanisms";
-const origReplaceState = history.replaceState;
 
 const fixture = () => `
   <div data-pattern-filter data-filters="all,privacy,accountability,bias" data-filter-labels='{"privacy":"Privacy","accountability":"Accountability","bias":"Bias"}'>
@@ -28,24 +27,13 @@ const fixture = () => `
     <span data-filter-status></span>
   </div>`;
 
-async function init(url?: string) {
-  history.replaceState = origReplaceState;
-  window.location.href = url ?? BASE;
-  const rs = mock(() => {});
-  history.replaceState = rs;
-  const io = (window as unknown as Record<string, unknown>)
-    .IntersectionObserver;
-  delete (window as unknown as Record<string, unknown>).IntersectionObserver;
-  document.body.innerHTML = fixture();
-  importId += 1;
-  try {
-    await import(`./pattern-filter.ts?v=${importId}`);
-  } finally {
-    if (io !== undefined)
-      (window as unknown as Record<string, unknown>).IntersectionObserver = io;
-  }
-  return { rs };
-}
+const harness = createFilterHarness({
+  base: BASE,
+  fixture,
+  load: (version) => import(`./pattern-filter.ts?v=${version}`),
+  stashIntersectionObserver: true,
+});
+const init = (url?: string) => harness.loadFresh(undefined, url);
 
 function raf() {
   return new Promise<void>((r) => requestAnimationFrame(() => r()));
@@ -53,8 +41,7 @@ function raf() {
 
 describe("pattern-filter", () => {
   afterAll(() => {
-    history.replaceState = origReplaceState;
-    window.location.href = "about:blank";
+    harness.cleanup();
   });
   beforeEach(() => {
     document.body.innerHTML = "";

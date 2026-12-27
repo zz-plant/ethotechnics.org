@@ -66,7 +66,12 @@ const anchorLinks = [
       description="Browsers expose these properties before asking for permission. Unavailable or privacy-coarsened values are marked honestly."
       variant="alt"
     >
-      <div class="table-wrap">
+      <div
+        class="table-wrap"
+        tabindex="0"
+        role="region"
+        aria-label="Passive signals available on page load"
+      >
         <table class="observation-table">
           <thead>
             <tr>
@@ -145,7 +150,12 @@ const anchorLinks = [
         </div>
       </div>
 
-      <div class="table-wrap observation-table-wrap">
+      <div
+        class="table-wrap observation-table-wrap"
+        tabindex="0"
+        role="region"
+        aria-label="Scoped interaction observations"
+      >
         <table class="observation-table">
           <thead>
             <tr>
@@ -181,7 +191,7 @@ const anchorLinks = [
     min-height: 9rem;
     padding: var(--space-4);
     border: 2px dashed var(--border-strong, var(--border));
-    border-radius: var(--radius-md, 0.5rem);
+    border-radius: var(--radius-md);
     background: var(--surface-subtle, transparent);
     text-align: center;
     cursor: pointer;

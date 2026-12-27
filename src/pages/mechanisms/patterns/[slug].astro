@@ -320,6 +320,7 @@ const breadcrumbItems = [
     readButtonLabel,
     setButtonLabel,
   } from "../../../client/button-label";
+  import { copyText } from "../../../utils/clipboard";
 
   const copyButtons = Array.from(document.querySelectorAll("[data-copy-link]"));
 
@@ -338,19 +339,12 @@ const breadcrumbItems = [
     button.addEventListener("click", async () => {
       const link = new URL(target, window.location.origin).toString();
 
-      try {
-        await navigator.clipboard.writeText(link);
-        setButtonLabel(button, "Copied");
-        window.setTimeout(() => {
-          setButtonLabel(button, defaultLabel);
-        }, 1500);
-      } catch (error) {
-        console.error("Copy failed", error);
-        setButtonLabel(button, "Copy failed");
-        window.setTimeout(() => {
-          setButtonLabel(button, defaultLabel);
-        }, 1500);
-      }
+      const copied = await copyText(link);
+      if (!copied) console.error("Copy failed");
+      setButtonLabel(button, copied ? "Copied" : "Copy failed");
+      window.setTimeout(() => {
+        setButtonLabel(button, defaultLabel);
+      }, 1500);
     });
   });
 

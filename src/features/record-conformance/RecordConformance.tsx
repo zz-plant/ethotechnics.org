@@ -1,4 +1,6 @@
 import { useCallback, useRef, useState } from "react";
+import { copyText } from "../../utils/clipboard";
+import { downloadFile, isoDateStamp } from "../../utils/download";
 import { ActionIcon } from "../action-icon/ActionIcon";
 
 import {
@@ -40,7 +42,9 @@ function RecordConformance() {
   const [asOf, setAsOf] = useState("");
   const [report, setReport] = useState<ConformanceReport | null>(null);
   const [running, setRunning] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">(
+    "idle",
+  );
   const fileInput = useRef<HTMLInputElement>(null);
 
   const run = useCallback(
@@ -99,12 +103,18 @@ function RecordConformance() {
           `[${SEVERITY_LABEL[finding.severity]}] ${finding.title}${finding.clause ? ` (${finding.clause})` : ""}\n  ${finding.detail}${finding.records.length ? `\n  ${finding.records.join(", ")}` : ""}`,
       ),
     ];
-    try {
-      await navigator.clipboard.writeText(lines.join("\n"));
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    } catch {
-      setCopied(false);
+    const text = lines.join("\n");
+    if (await copyText(text)) {
+      setCopyStatus("copied");
+      window.setTimeout(() => setCopyStatus("idle"), 2000);
+    } else {
+      downloadFile(
+        `record-conformance-readout-${isoDateStamp()}.txt`,
+        text,
+        "text/plain;charset=utf-8",
+      );
+      setCopyStatus("failed");
+      window.setTimeout(() => setCopyStatus("idle"), 4000);
     }
   }, [report]);
 
@@ -353,10 +363,15 @@ function RecordConformance() {
                 <button
                   type="button"
                   className="record-conformance__button"
+                  aria-live="polite"
                   onClick={() => void copyReadout()}
                 >
                   <ActionIcon action="copy" />
-                  {copied ? "Copied" : "Copy the readout"}
+                  {copyStatus === "copied"
+                    ? "Copied"
+                    : copyStatus === "failed"
+                      ? "Copy failed; downloaded"
+                      : "Copy the readout"}
                 </button>
               </div>
             </>

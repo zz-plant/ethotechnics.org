@@ -1,7 +1,5 @@
 import type { GlossaryHighlightEntry } from "../content/page-data/glossary-highlight-index";
-
-const escapeRegExp = (value: string): string =>
-  value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+import { escapeRegExp } from "../utils/escape-regexp";
 
 const highlightRoots = document.querySelectorAll<HTMLElement>(
   "[data-glossary-highlights]",

@@ -171,7 +171,7 @@ const resolvedSymptoms = symptoms.map((symptom) => {
   <div class="symptom-grid">
     {
       resolvedSymptoms.map((symptom) => (
-        <article class="symptom-card" id={symptom.id}>
+        <article class="figure-card symptom-card" id={symptom.id}>
           <header class="symptom-card__header">
             <span class="pill pill--ghost small">{symptom.badge}</span>
             <h3 class="symptom-card__title">{symptom.title}</h3>
@@ -191,7 +191,9 @@ const resolvedSymptoms = symptoms.map((symptom) => {
 
           <footer class="symptom-card__remediation">
             <div class="remediation-item">
-              <span class="remediation-label">Run diagnostic:</span>
+              <span class="figure-label remediation-label">
+                Run diagnostic:
+              </span>
               <a href={symptom.diagnostic.href} class="remediation-link">
                 <strong>{symptom.diagnostic.name}</strong>
               </a>
@@ -199,7 +201,9 @@ const resolvedSymptoms = symptoms.map((symptom) => {
             </div>
 
             <div class="remediation-item">
-              <span class="remediation-label">Read the standard:</span>
+              <span class="figure-label remediation-label">
+                Read the standard:
+              </span>
               <a
                 href={`/standards/${symptom.standard.slug}`}
                 class="remediation-link"
@@ -209,7 +213,7 @@ const resolvedSymptoms = symptoms.map((symptom) => {
             </div>
 
             <div class="remediation-item">
-              <span class="remediation-label">Scored case:</span>
+              <span class="figure-label remediation-label">Scored case:</span>
               <a
                 href={`/casebook/${symptom.casebook.slug}`}
                 class="remediation-link"
@@ -220,7 +224,7 @@ const resolvedSymptoms = symptoms.map((symptom) => {
             </div>
 
             <div class="remediation-item">
-              <span class="remediation-label">Related essay:</span>
+              <span class="figure-label remediation-label">Related essay:</span>
               <a href={symptom.theory.href} class="remediation-link">
                 <strong>{symptom.theory.title}</strong>
               </a>
@@ -247,11 +251,6 @@ const resolvedSymptoms = symptoms.map((symptom) => {
 
   .symptom-card {
     background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    padding: var(--space-5);
-    display: grid;
-    gap: var(--space-4);
     align-content: space-between;
   }
 
@@ -290,15 +289,6 @@ const resolvedSymptoms = symptoms.map((symptom) => {
     display: grid;
     gap: 2px;
     font-size: var(--text-sm);
-  }
-
-  .remediation-label {
-    font-family: var(--sans);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: var(--tracking-label);
-    color: var(--muted);
-    font-size: var(--text-xs);
   }
 
   .remediation-link {

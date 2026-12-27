@@ -366,7 +366,7 @@ const openCircuit = circuits.find((c) => c.id === "open-circuit")!;
       id="panel-closed-circuit"
       role="tabpanel"
       aria-labelledby="tab-closed-circuit"
-      class="circuit-card circuit-card--closed"
+      class="figure-card circuit-card circuit-card--closed"
       data-panel="closed"
     >
       <div class="circuit-card__header">
@@ -422,7 +422,7 @@ const openCircuit = circuits.find((c) => c.id === "open-circuit")!;
       id="panel-open-circuit"
       role="tabpanel"
       aria-labelledby="tab-open-circuit"
-      class="circuit-card circuit-card--open circuit-card--hidden"
+      class="figure-card circuit-card circuit-card--open circuit-card--hidden"
       data-panel="open"
     >
       <div class="circuit-card__header">
@@ -744,11 +744,6 @@ const openCircuit = circuits.find((c) => c.id === "open-circuit")!;
   /* Panels */
   .circuit-card {
     background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    padding: var(--space-5);
-    display: grid;
-    gap: var(--space-4);
   }
 
   .circuit-card--hidden {

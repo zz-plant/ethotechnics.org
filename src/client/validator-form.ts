@@ -1,4 +1,5 @@
 import type { ValidatorEntry } from "../content/validators";
+import { downloadFile } from "../utils/download";
 
 export type Level = "red" | "yellow" | "green";
 
@@ -122,15 +123,11 @@ export const initValidatorForm = <Inputs>(
     .querySelector<HTMLButtonElement>("[data-validator-download]")
     ?.addEventListener("click", () => {
       if (!latestResult) return;
-      const blob = new Blob([JSON.stringify(latestResult, null, 2)], {
-        type: "application/json",
-      });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = `${validator.id.toLowerCase()}-result.json`;
-      link.click();
-      URL.revokeObjectURL(url);
+      downloadFile(
+        `${validator.id.toLowerCase()}-result.json`,
+        JSON.stringify(latestResult, null, 2),
+        "application/json",
+      );
     });
 
   restoreDraft();

@@ -1,3 +1,5 @@
+import { copyText } from "../utils/clipboard";
+
 (() => {
   /* theme toggle & dynamic meta theme-color */
   // The page sets the two colors (BaseLayout's themeColor); a stored choice
@@ -122,7 +124,9 @@
         const onCopy = async () => {
           try {
             const text = codeEl.innerText || codeEl.textContent || "";
-            await navigator.clipboard.writeText(text.trim());
+            if (!(await copyText(text.trim()))) {
+              throw new Error("Clipboard unavailable");
+            }
             btn.classList.add("code-copy-btn--copied");
             btn.innerHTML = `
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

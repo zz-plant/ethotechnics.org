@@ -299,7 +299,3 @@ export const frontierDoctrineScan: FrontierDoctrineScan = {
   sourcesNote:
     "No score has a source attached yet. When sources are added, each score will cite the public document or product surface it was read from. Until then, read the scan as this project's structured reading, not as a sourced dataset.",
 };
-
-export const getLawAverage = (numeral: LawNumeral): number | undefined =>
-  frontierDoctrineScan.lawAverages.find((entry) => entry.numeral === numeral)
-    ?.average;

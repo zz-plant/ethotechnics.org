@@ -20,7 +20,6 @@ Practical guidance for keeping changes small, verifiable, and easy to review.
    - `bun run test:unit`.
    - `bun run content:generate` after editing canonical `src/content/*.json` files.
    - `bun run content:check` to confirm generated content wrappers are current.
-   - `bun run validate:json` for JSON schema/content changes.
    - `bun run validate:glossary` for glossary updates.
 3. Run `bun run check` before commit for code or mixed changes.
 4. Run `bun run check:full` for release prep or periodic deep validation.

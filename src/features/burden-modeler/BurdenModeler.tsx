@@ -1,5 +1,11 @@
 import { useMemo, useState } from "react";
 import { commissionedWork } from "../../content/commissioned-work";
+import { copyText } from "../../utils/clipboard";
+import {
+  downloadFile,
+  isoDateStamp,
+  slugifyFilename,
+} from "../../utils/download";
 import { ActionIcon } from "../action-icon/ActionIcon";
 import {
   burdenCategories,
@@ -144,43 +150,28 @@ export function BurdenModeler() {
   };
   const exportSnapshot = () => {
     const snapshot = buildSnapshot(scenario || "Scenario", ratings, results);
-    const fileSafeScenario = (scenario || "scenario")
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-");
-    const timestamp = new Date().toISOString().slice(0, 10);
-    const blob = new Blob([JSON.stringify(snapshot, null, 2)], {
-      type: "application/json",
-    });
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement("a");
-    anchor.href = url;
-    anchor.download = `burden-snapshot-${fileSafeScenario}-${timestamp}.json`;
-    anchor.click();
-    URL.revokeObjectURL(url);
+    downloadFile(
+      `burden-snapshot-${slugifyFilename(scenario || "scenario")}-${isoDateStamp()}.json`,
+      JSON.stringify(snapshot, null, 2),
+      "application/json",
+    );
   };
   const copyMarkdownMemo = async () => {
     const memo = buildMarkdownMemo(scenario, results);
-    try {
-      await navigator.clipboard.writeText(memo);
+    if (await copyText(memo)) {
       setCopiedMemo(true);
       setTimeout(() => setCopiedMemo(false), 2500);
-    } catch {
+    } else {
       downloadMarkdownMemo();
     }
   };
   const downloadMarkdownMemo = () => {
     const memo = buildMarkdownMemo(scenario, results);
-    const fileSafeScenario = (scenario || "scenario")
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-");
-    const timestamp = new Date().toISOString().slice(0, 10);
-    const blob = new Blob([memo], { type: "text/markdown;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement("a");
-    anchor.href = url;
-    anchor.download = `burden-memo-${fileSafeScenario}-${timestamp}.md`;
-    anchor.click();
-    URL.revokeObjectURL(url);
+    downloadFile(
+      `burden-memo-${slugifyFilename(scenario || "scenario")}-${isoDateStamp()}.md`,
+      memo,
+      "text/markdown;charset=utf-8",
+    );
   };
 
   return (
@@ -227,11 +218,6 @@ export function BurdenModeler() {
                 type="button"
                 className={`button ghost button--compact ${confirmReset ? "button--warning" : ""}`}
                 onClick={handleResetClick}
-                style={
-                  confirmReset
-                    ? { borderColor: "var(--accent)", color: "var(--accent)" }
-                    : {}
-                }
               >
                 {confirmReset ? "Confirm reset" : "Reset inputs"}
               </button>
@@ -398,6 +384,7 @@ export function BurdenModeler() {
               <button
                 type="button"
                 className="button ghost button--compact"
+                aria-live="polite"
                 onClick={() => {
                   void copyMarkdownMemo();
                 }}

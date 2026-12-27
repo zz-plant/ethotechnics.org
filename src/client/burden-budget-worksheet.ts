@@ -1,3 +1,5 @@
+import { downloadFile } from "../utils/download";
+
 const ARTIFACT_ID = "BB-01";
 const DEFAULT_VERSION = "1.1.0";
 const form = document.querySelector<HTMLFormElement>("[data-burden-form]");
@@ -388,16 +390,6 @@ const buildWorksheet = (): Worksheet | null => {
   };
 };
 
-const downloadFile = (content: string, filename: string, type: string) => {
-  const blob = new Blob([content], { type });
-  const url = URL.createObjectURL(blob);
-  const anchor = document.createElement("a");
-  anchor.href = url;
-  anchor.download = filename;
-  anchor.click();
-  URL.revokeObjectURL(url);
-};
-
 const toMarkdown = (worksheet: Worksheet) => {
   return `---\nartifact_id: "${worksheet.artifact_id}"\nartifact_version: "${worksheet.artifact_version}"\nworksheet_id: "${worksheet.worksheet_id}"\ntimestamp: "${worksheet.timestamp}"\nsystem_name: "${worksheet.system_name}"\n---\n\n# Burden budget worksheet\n\n## 1) System action\n${worksheet.system_action || ""}\n\n## 2) Worst-case error\n${worksheet.worst_case_error || ""}\n\n## 3) Who experiences harm\n${worksheet.harm_roles
     .map(
@@ -683,21 +675,21 @@ const handleExport = (format: string) => {
   const baseName = `burden-budget-worksheet-${worksheet.worksheet_id}`;
 
   if (format === "md") {
-    downloadFile(toMarkdown(worksheet), `${baseName}.md`, "text/markdown");
+    downloadFile(`${baseName}.md`, toMarkdown(worksheet), "text/markdown");
     updateStatus("Markdown file downloaded.");
     return;
   }
 
   if (format === "csv") {
-    downloadFile(toCsv(worksheet), `${baseName}.csv`, "text/csv");
+    downloadFile(`${baseName}.csv`, toCsv(worksheet), "text/csv");
     updateStatus("CSV file downloaded.");
     return;
   }
 
   if (format === "json") {
     downloadFile(
-      JSON.stringify(worksheet, null, 2),
       `${baseName}.json`,
+      JSON.stringify(worksheet, null, 2),
       "application/json",
     );
     updateStatus("JSON file downloaded.");
