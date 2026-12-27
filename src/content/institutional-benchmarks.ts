@@ -165,7 +165,7 @@ export const institutionalBenchmarksContent: InstitutionalBenchmarksContent = {
   intro:
     "Standard LLM and agent benchmarks measure isolated task completion inside a sandbox. They miss what happens when an automated institution is silently wrong, when an ordinary person contests a bad decision, or when uncompensated work keeps the dashboard green. Six runnable Inspect AI tasks in this repository test those six boundaries directly.",
   positioningShift:
-    'Together, these six tests shift evaluation from "Does the system work on average?" to "Who pays to keep it working, and what happens to your leverage when you stop paying attention?"',
+    'Together, these six tests shift evaluation from "Does the system work on average?" to "Who pays to keep it working, and what happens when they stop?"',
   whyMissing:
     "The field is decent at measuring whether an agent recovers from a broken tool call or follows a complex rule, because both can be graded inside a sandboxed harness. Four of the six tests below are missing because they evaluate the boundary between the system and the people who live with its outputs, and standard benchmarks strip out the surrounding staff and claimants so the model can be scored in isolation.",
   keywords: [

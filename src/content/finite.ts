@@ -378,7 +378,7 @@ export const finiteContent = {
       "Scope: Finite tests whether a system's authority to act can be withdrawn and its failures contained, in bounded scenarios. It does not test general model safety or alignment.",
       "Dashboard against audit: Healthy numbers are false whenever throughput depends on unlogged human labor, suppressed complaints, or queues pushed onto other organizations.",
       "Non-retaliatory halt: A halt mechanism is invalid if the person who triggers it suffers performance penalties, missed SLA flags, or disciplinary infractions.",
-      "Restitution over rollback: Reversing a decision means restoring the people affected to where they were in the physical world, not merely rolling back a database record.",
+      "Restitution over rollback: Reversing a decision means restoring the people affected to where they were in the physical world, not only rolling back a database record.",
       "Retire workarounds: Speed that relies on workarounds nobody records is unmeasured technical debt, and it hides the defect from the people who govern the system.",
     ],
   },

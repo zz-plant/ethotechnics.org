@@ -230,7 +230,7 @@ export function contactSampleToReading(
   if (!sample) {
     return {
       id: "contact-geometry",
-      label: "Contact geometry (dedicated pad)",
+      label: "Touch and pointer pad",
       category: "exercise",
       observation:
         "No contact recorded yet. Touch or press inside the pad above.",
@@ -250,7 +250,7 @@ export function contactSampleToReading(
     : `pressure ${sample.pressure}`;
   return {
     id: "contact-geometry",
-    label: "Contact geometry (dedicated pad)",
+    label: "Touch and pointer pad",
     category: "exercise",
     observation: `${sample.pointerType} contact: ${sample.width} x ${sample.height} px, ${pressureLabel}`,
     available: true,
@@ -305,7 +305,7 @@ export function tapRhythmToReading(timestamps: number[]): SignalReading {
 
   return {
     id: "tap-rhythm",
-    label: "Tap rhythm (dedicated button)",
+    label: "Tap timing",
     category: "exercise",
     observation,
     available: summary.tapCount > 0,
@@ -364,7 +364,7 @@ export function motionToReading(motion: MotionReading): SignalReading {
 
   return {
     id: "device-motion",
-    label: "Device motion (separate opt-in)",
+    label: "Device motion (separate permission)",
     category: "opt-in",
     observation,
     available,

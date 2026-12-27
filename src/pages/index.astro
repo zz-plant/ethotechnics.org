@@ -109,9 +109,9 @@ function statusTone(status: string): string {
 ---
 
 <BaseLayout
-  title="Ethotechnics: institutional benchmarks and standards for automated decisions"
+  title="Ethotechnics: standards and tests for answerable decisions"
   titleSuffix={false}
-  description="Runnable Inspect AI benchmarks, draft standards, scored public failures, and decision-record checks for automated decision systems."
+  description="Draft standards, record formats, and tests for one question: when an automated decision is wrong, does evidence of harm reach someone who has to change it?"
   mainClass="page container home-revamp"
   rootClass="home-page"
   themeColor={{ light: "#ff5233", dark: "#5c1408" }}
@@ -140,7 +140,8 @@ function statusTone(status: string): string {
           From 2015 to 2019, Australia’s Robodebt scheme raised about 470,000
           welfare debts that were not lawfully made. It averaged a year’s income
           across two-week periods and billed people for the gap. Each ruling
-          fixed one debt. The rule stayed.
+          fixed one debt. The rule stayed. Without a record that reaches the
+          rule, every correction stays one case.
         </p>
         <a href="/casebook/robodebt"
           >Read the Robodebt case <Icon
@@ -152,10 +153,12 @@ function statusTone(status: string): string {
         >
       </div>
       <p class="home-opening__intro">
-        <strong>Ethotechnics</strong> scores automated systems and AI agents on two
-        things: how much cleanup work they push onto staff, claimants, and patients,
-        and whether someone harmed by a wrong decision can get it reversed and the
-        underlying rule changed.
+        <strong>Ethotechnics</strong> publishes draft standards, record formats, and
+        test instruments for one question: when an automated decision system is wrong,
+        does evidence of the harm reach someone who has to change it? It scores automated
+        systems and AI agents on how much cleanup work they push onto staff, claimants,
+        and patients, and whether someone harmed by a wrong decision can get it reversed
+        and the rule behind it changed.
       </p>
       <div class="home-opening__actions">
         <a class="home-action" href="#check"
@@ -325,12 +328,20 @@ function statusTone(status: string): string {
       }
     </div>
     <p class="home-contribution__lineage">
-      This work builds on research in administrative burden, contestability,
-      resilience, and the distribution of power. Its proposals are open to
-      challenge.
+      The EU AI Act, NIST AI RMF, and ISO/IEC 42001 name the values and leave
+      the operational layer to the operator: what a reviewer can do, what record
+      shows it, and who can escalate a rule the local decision-maker cannot
+      change. Ethotechnics specifies that layer. It builds on research in
+      administrative burden, contestability, resilience, and the distribution of
+      power.
       <a href="/research/scholarly-crossings"
         >Where it meets existing scholarship</a
       >
+    </p>
+    <p class="home-contribution__lineage">
+      The instruments are public and checkable: five scored failures, six draft
+      standards with citable clauses, a record format with a working checker,
+      and six Inspect AI tasks with published runs.
     </p>
   </section>
 

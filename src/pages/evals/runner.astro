@@ -4,7 +4,7 @@ import EvalRunnerWidget from "../../features/eval-runner/EvalRunner";
 
 const pageTitle = "Governance eval runner — Ethotechnics";
 const pageDescription =
-  "Step through governance eval test cases, capture evidence, and generate a scored report.";
+  "Score a deployed system against the governance eval suites: work through each case, record the evidence and a score, and export the graded report.";
 ---
 
 <BaseLayout
@@ -17,14 +17,19 @@ const pageDescription =
     <p class="eyebrow">Eval runner</p>
     <h1>Governance eval runner</h1>
     <p class="section-lead">
-      Step through test cases one at a time. Score each one, capture evidence,
-      and generate a report with an aggregate score and a grade.
+      Score a deployed system against one of the governance eval suites. Pick a
+      suite, work through its cases one at a time, record the evidence and a
+      score for each, and get an aggregate score and a grade.
     </p>
     <p class="muted">
-      Scoring is manual. Each test case includes a prompt, system context, pass
-      criteria, fail indicators, and a scoring rubric. The runner does not call
-      any AI. It structures the review process and computes results from your
-      manual scores.
+      For reviewers and auditors who have the system's outputs or logs at hand.
+      Scoring is manual; the runner does not call an AI. Each case shows its
+      title, description, scoring rubric, and pass and fail criteria, and saves
+      your place in this browser. The full suites and the evaluation stack are
+      on <a href="/evals">Evals</a>. Part of
+      <a href="/method">Ethotechnics</a>: draft standards, record formats, and
+      test instruments for one question. When an automated decision system is
+      wrong, does evidence of the harm reach someone who has to change it?
     </p>
   </section>
 

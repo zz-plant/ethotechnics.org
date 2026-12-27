@@ -102,7 +102,7 @@ export type DiagnosticsContent = PageWithPermalink &
 export const diagnosticsContent: DiagnosticsContent = {
   pageTitle: "Diagnostic tools for automated decisions — Ethotechnics",
   pageDescription:
-    "Self-serve diagnostics that take one workflow, record stream, or set of figures and return a scored readout to file with the decision it informs.",
+    "Self-serve diagnostics for people running an automated system, the auditors who check it, and the people it decides about: scored readouts you can file.",
   permalink: "/diagnostics",
   published: "2025-12-03T00:00:00Z",
   updated: "2026-12-23T00:00:00Z",

@@ -26,7 +26,7 @@ them. Each one rates six safeguards: what the system can do, what it is permitte
 evidence behind the permission, how hard it would be to do without, who can challenge it, and who
 can halt it.
 
-![The casebook's entry for Robodebt: drifted or failed on all six safeguards, process unchanged afterward, three years and four months to halt.](docs/assets/ethotechnics.org-casebook.png)
+![The casebook's entry for Robodebt: drifted or failed on all six safeguards, process unchanged afterward, four years and five months to halt.](docs/assets/ethotechnics.org-casebook.png)
 
 | Case                                                                                 | Scale                                                               | Time to halt                              |
 | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------- | ----------------------------------------- |

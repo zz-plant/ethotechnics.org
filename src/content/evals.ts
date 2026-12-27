@@ -129,7 +129,7 @@ export type EvalsContent = PageWithPermalink &
 export const evalsContent: EvalsContent = {
   pageTitle: "Governance eval suites — Ethotechnics",
   pageDescription:
-    "Eval suites that check whether a deployed AI system's decisions can be challenged, halted, and reversed, and who absorbs its errors, not model capability.",
+    "Eval suites and Inspect AI benchmarks for deployed AI systems: can decisions be challenged, halted, and reversed, and who absorbs the errors?",
   permalink: "/evals",
   published: "2026-07-27T00:00:00Z",
   updated: "2026-09-25T00:00:00Z",

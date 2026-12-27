@@ -6,12 +6,12 @@ import SectionBlock from "../../components/SectionBlock.astro";
 
 const pageTitle = "What a website can observe before asking";
 const pageDescription =
-  "A local-only browser demonstration of passive signals, scoped interaction exercises, and the gap between browser permissions and inference. No analytics, no storage, and no transmission.";
+  "A local-only demonstration of what a website can observe before asking permission, and what it cannot tell. No analytics, no storage, and no transmission.";
 const anchorLinks = [
-  { href: "#controls", label: "Controls & guarantees" },
-  { href: "#passive-signals", label: "Passive signals" },
-  { href: "#scoped-exercises", label: "Scoped exercises" },
-  { href: "#motion-opt-in", label: "Opt-in motion" },
+  { href: "#controls", label: "Controls and guarantees" },
+  { href: "#passive-signals", label: "What a page can read" },
+  { href: "#scoped-exercises", label: "Try the controls" },
+  { href: "#motion-opt-in", label: "Device motion" },
 ];
 ---
 
@@ -23,7 +23,7 @@ const anchorLinks = [
   <PageIntro
     eyebrow="Diagnostics · Local browser demonstration"
     title={pageTitle}
-    description="Inspect the gap between what a browser asks permission for and what a page can observe or infer locally. Every reading below stays in memory on this tab."
+    description="See what a browser lets a page observe before asking permission, and what a page can only guess at. Every reading stays in memory on this tab."
     anchorLinks={anchorLinks}
   />
 
@@ -62,24 +62,24 @@ const anchorLinks = [
     <SectionBlock
       id="passive-signals"
       eyebrow="No prompt required"
-      title="Passive signals available on page load"
-      description="Browsers expose these properties before asking for permission. Unavailable or privacy-coarsened values are marked honestly."
+      title="What a page can read before asking"
+      description="Browsers expose these properties to any page without a permission prompt. Values the browser hides or rounds are marked as unavailable."
       variant="alt"
     >
       <div
         class="table-wrap"
         tabindex="0"
         role="region"
-        aria-label="Passive signals available on page load"
+        aria-label="What a page can read before asking"
       >
         <table class="observation-table">
           <thead>
             <tr>
-              <th scope="col">Signal</th>
-              <th scope="col">Observation</th>
-              <th scope="col">Possible interpretation</th>
-              <th scope="col">What remains unknown</th>
-              <th scope="col">Prompt required?</th>
+              <th scope="col">What it reads</th>
+              <th scope="col">What the page sees</th>
+              <th scope="col">What it could mean</th>
+              <th scope="col">What it cannot tell</th>
+              <th scope="col">Needs permission?</th>
             </tr>
           </thead>
           <tbody data-passive-body>
@@ -95,23 +95,22 @@ const anchorLinks = [
 
     <SectionBlock
       id="scoped-exercises"
-      eyebrow="Scoped interaction"
-      title="Exercises confined to dedicated controls"
-      description="Input listeners attach only to the two exercise controls below. This page never captures typed text or listens to typing outside these exercises."
+      eyebrow="Try the controls"
+      title="Two controls you can try"
+      description="Input listeners attach only to the two controls below. The page never captures text typed anywhere else."
     >
       <div class="grid grid--two">
         <div class="panel stack-sm">
-          <h3>Contact geometry pad</h3>
+          <h3>Touch and pointer pad</h3>
           <p class="small muted">
-            Touch, press with a stylus, click, or focus and press Enter or Space
-            inside this pad to inspect reported pointer type, contact area, and
-            fallback pressure.
+            Touch, click, or press Enter or Space inside this pad to see the
+            pointer type, contact size, and pressure your browser reports.
           </p>
           <div
             class="observation-pad"
             tabindex="0"
             role="button"
-            aria-label="Contact geometry pad. Touch, click, or press Enter or Space to test."
+            aria-label="Touch and pointer pad. Touch, click, or press Enter or Space to test."
             data-observation-pad
           >
             Touch, click, or press Enter / Space here
@@ -119,33 +118,33 @@ const anchorLinks = [
         </div>
 
         <div class="panel stack-sm">
-          <h3>Tap rhythm exercise</h3>
+          <h3>Tap timing</h3>
           <p class="small muted">
-            Tap or press this button a few times to see how spacing between
-            presses is computed locally without capturing any typed text.
+            Tap or press this button a few times to see the spacing between
+            taps, computed on this page.
           </p>
           <div>
             <button type="button" class="button primary" data-tap-button>
-              Tap to measure rhythm
+              Tap to measure timing
             </button>
           </div>
           <p class="small muted">
-            Switch to another tab and come back to trigger the visibility-change
-            indicator below.
+            Switch to another tab and come back to see the visibility indicator
+            below update.
           </p>
         </div>
       </div>
 
       <div id="motion-opt-in" class="panel stack-sm observation-motion">
-        <h3>Optional device motion (separate opt-in)</h3>
+        <h3>Device motion (separate permission)</h3>
         <p class="small muted">
-          Device motion is never started automatically. Clicking the button
-          below requests browser permission only when the browser requires it,
-          and reports denial or missing hardware honestly.
+          Device motion never starts on its own. The button below asks the
+          browser for permission only when the browser requires it, and says so
+          if permission is denied or the device has no motion sensor.
         </p>
         <div>
           <button type="button" class="button ghost" data-motion-opt-in>
-            Enable optional motion check
+            Enable motion check
           </button>
         </div>
       </div>
@@ -154,16 +153,16 @@ const anchorLinks = [
         class="table-wrap observation-table-wrap"
         tabindex="0"
         role="region"
-        aria-label="Scoped interaction observations"
+        aria-label="Observations from the two controls"
       >
         <table class="observation-table">
           <thead>
             <tr>
-              <th scope="col">Signal</th>
-              <th scope="col">Observation</th>
-              <th scope="col">Possible interpretation</th>
-              <th scope="col">What remains unknown</th>
-              <th scope="col">Prompt required?</th>
+              <th scope="col">What it reads</th>
+              <th scope="col">What the page sees</th>
+              <th scope="col">What it could mean</th>
+              <th scope="col">What it cannot tell</th>
+              <th scope="col">Needs permission?</th>
             </tr>
           </thead>
           <tbody data-interactive-body>
