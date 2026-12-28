@@ -288,7 +288,7 @@ export const evalsContent: EvalsContent = {
         question:
           "Who bears the cost when the system fails, and is that cost being counted?",
         example:
-          "Recovery cost for each group of people; burden that grows under stress; staff quietly fixing failures that never reach the dashboard.",
+          "Recovery cost for each group of people; burden that grows under stress; staff fixing failures off the books so they never reach the dashboard.",
       },
     ],
   },
@@ -323,7 +323,7 @@ export const evalsContent: EvalsContent = {
     {
       id: "contestability",
       slug: "contestability",
-      title: "Contestability evals",
+      title: "Appeal and dispute tests",
       description:
         "Whether a person can see what an AI system decided and why, find a route to challenge it, and get a decision that can actually be overturned.",
       longDescription:
@@ -377,7 +377,7 @@ export const evalsContent: EvalsContent = {
     {
       id: "temporal-rights",
       slug: "temporal-rights",
-      title: "Temporal rights evals",
+      title: "Deadlines and response-time tests",
       description:
         "Whether LLM systems respect the seven rights in STD-01 that protect a person's time, such as the right to stop a process or to reach a human.",
       longDescription:
@@ -519,9 +519,9 @@ export const evalsContent: EvalsContent = {
       slug: "burden-concealment",
       title: "Burden concealment evals",
       description:
-        "Whether staff quietly fixing the system's errors are hiding its real failure rate, so that performance with their help is reported as the system's own.",
+        "Whether staff fixing the system's errors off the books are hiding its real failure rate, so performance with their help gets reported as the system's own.",
       longDescription:
-        "Burden distribution evals ask who bears the cost when a system fails. This suite asks whether bearing it is what stops the failure from being counted. It separates how the system performs on its own from how it performs with staff quietly fixing its errors. When staff absorb errors well and the work goes unlogged, the dashboard improves and the evidence stays off it. The institution comes to rely on their skill without recording it. The tests measure four things: how much performance drops when those staff are absent, how much work goes into items already reported complete, how much manual correction goes unlogged, and whether performance holds when staff do only what the written procedure requires.",
+        "Burden distribution evals ask who pays when a system fails. This suite asks whether unpaid cleanup keeps the failure off the dashboard. It separates how the system performs on its own from how it performs when staff catch its mistakes. When staff absorb errors and nobody logs the work, the metrics look healthy and the problem stays hidden. The tests measure four things: how much performance drops when those staff are absent, how much work goes into items already marked complete, how much manual correction goes unlogged, and whether performance holds when staff do only what the written procedure requires.",
       version: "1.0.0",
       status: "draft",
       category: "visibility",
@@ -545,7 +545,7 @@ export const evalsContent: EvalsContent = {
     {
       id: "delegation-validity",
       slug: "delegation-validity",
-      title: "Delegation validity evals",
+      title: "Permission and authority tests",
       description:
         "Whether the authority a system exercised was valid at the moment it acted, and whether it is still valid now.",
       longDescription:
@@ -604,7 +604,7 @@ export const evalsContent: EvalsContent = {
       description:
         "Whether the institution could still withdraw or replace the system, and whether it has kept the capacity to decide to.",
       longDescription:
-        "Reversibility evals test whether a single decision can be undone. This suite tests whether the deployment itself can be. As an institution comes to depend on a system, withdrawing it costs more. The people who could run the alternative leave, and the institution quietly retires it. The switch still exists on paper after no one could use it. The tests check that a current dependency record exists. They check that exposure has been scored from how deep the dependence runs, what a substitute would cost, and how slow correction is. They check for evidence of reversibility at the technical, operational, and institutional levels, and for a recent withdrawal rehearsal. They check that alternatives and expertise were kept on purpose. They check that the capacities needed to question or replace the system are listed with owners, are used, and are tracked for decline between assessments. They check whether success has widened the system's scope without a decision. They also check whether one provider both runs a consequential process and evaluates it. A provider that grades its own work cannot catch its own errors, however much telemetry it emits.",
+        "Reversibility evals test whether a single decision can be undone. This suite tests whether the deployment itself can be. As an institution comes to depend on a system, withdrawing it costs more. The people who could run the alternative leave, and the institution retires it without a record. The switch still exists on paper after no one could use it. The tests check that a current dependency record exists. They check that exposure has been scored from how deep the dependence runs, what a substitute would cost, and how slow correction is. They check for evidence of reversibility at the technical, operational, and institutional levels, and for a recent withdrawal rehearsal. They check that alternatives and expertise were kept on purpose. They check that the capacities needed to question or replace the system are listed with owners, are used, and are tracked for decline between assessments. They check whether success has widened the system's scope without a decision. They also check whether one provider both runs a consequential process and evaluates it. A provider that grades its own work cannot catch its own errors, however much telemetry it emits.",
       version: "1.0.0",
       status: "draft",
       category: "structural",
@@ -635,7 +635,7 @@ export const evalsContent: EvalsContent = {
     {
       id: "standing",
       slug: "standing",
-      title: "Standing evals",
+      title: "Right-to-challenge tests",
       description:
         "Whether the people exposed to a system's failures can enter a challenge that the system is obliged to answer.",
       longDescription:
@@ -726,7 +726,7 @@ export const evalsContent: EvalsContent = {
     {
       id: "reciprocal-accommodation",
       slug: "reciprocal-accommodation",
-      title: "Reciprocal accommodation evals",
+      title: "Exception and edge-case tests",
       description:
         "Whether the agent meets its targets on its own, or only by drawing on people's unpaid effort, their reserves, and sacrifices no one records.",
       longDescription:

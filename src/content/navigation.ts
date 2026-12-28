@@ -77,7 +77,7 @@ export const navSections: NavSection[] = [
       },
       {
         href: "/low-leverage",
-        label: "Low-leverage work",
+        label: "What doesn't work",
         description:
           "Familiar projects that leave the rule in place, and what to do instead",
       },
@@ -135,7 +135,7 @@ export const navSections: NavSection[] = [
     links: [
       {
         href: "/diagnostics/delegation-audit",
-        label: "Delegation audit",
+        label: "Authority check",
         description:
           "Bring a workflow: should this decision still be automated?",
       },
@@ -147,7 +147,7 @@ export const navSections: NavSection[] = [
       },
       {
         href: "/diagnostics/record-conformance",
-        label: "Record conformance checker",
+        label: "Decision-log checker",
         description: "Bring a decision log: does it meet the level it claims?",
       },
       {

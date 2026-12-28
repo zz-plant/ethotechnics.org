@@ -22,7 +22,7 @@ export const theoryTaxonomy: TheoryQuestionEntry[] = [
     title: "Workarounds can make a failing system’s metrics look better",
     href: "/research/theory/absorption-as-concealment",
     question:
-      "How do people who quietly work around a system's errors keep those errors out of its metrics?",
+      "How do unlogged workarounds keep a system's errors out of its metrics?",
     safeguard: "Evidence",
     mechanism: "Epistemic erasure via unrecorded human error correction",
     domain: "Assurance",

@@ -206,7 +206,7 @@ export const researchContent: ResearchContent = {
   bridgeArtifacts: [
     {
       slug: "scholarly-crossings",
-      title: "Scholarly crossings (Oct 2026)",
+      title: "How this relates to existing research (Oct 2026)",
       type: "Dated research note",
       summary:
         "Nine pairings that match a scholar's concept to the instrument here that measures it, eight mechanisms the framework does not replace with the question each leaves unasked, and five counterpositions with the empirical question that would settle each. Six worked examples follow.",
@@ -215,7 +215,8 @@ export const researchContent: ResearchContent = {
     },
     {
       slug: "frontier-doctrine-scan",
-      title: "Frontier doctrine scan (Sep 2026, preliminary worksheet)",
+      title:
+        "What major AI labs promise on paper (Sep 2026, preliminary worksheet)",
       type: "Dated preliminary worksheet",
       summary:
         "A dated worksheet, not a result: ten labs’ public doctrine scored 0 to 4 against the twelve laws. It measures what the documents say, not what the labs do, and no score has a per-source trail yet.",
@@ -284,7 +285,7 @@ export const researchContent: ResearchContent = {
       title: "What can people still do after years of automation?",
       timeframe: "Open question",
       goals: [
-        "Ask the two-sided empirical question: when do technical advances expand ordinary freedom and legitimate institutional competence, and when do they quietly raise mandatory burdens on individuals?",
+        "Ask the two-sided empirical question: when do new tools expand ordinary freedom and reliable service, and when do they raise mandatory burdens on individuals?",
         "Measure task performance as accuracy and reliability on expert-adjudicated cases.",
         "Measure governability as whether a challenge can halt or reverse a decision.",
         "Measure long-term effects as independent clinical judgment, the availability of a fallback, and who can change the workflow.",

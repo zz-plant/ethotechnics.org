@@ -10,8 +10,8 @@ From 2016 to 2019, Robodebt's automated rule raised about 470,000 Australian wel
 were not lawfully made. A tribunal found individual debts unlawful dozens of times. The rule kept
 running.
 
-Institutions can absorb the evidence that their systems are wrong: a worker quietly fixes the
-error, an appeal settles one case, and the rule goes unexamined. This repository publishes what
+Institutions can absorb the evidence that their systems are wrong: a worker fixes the
+error off the books, an appeal settles one case, and the rule goes unexamined. This repository publishes what
 would carry that evidence back to the rule: draft standards, JSON Schemas for the records, a
 checker that grades decision logs, and five public failures scored on the same six safeguards.
 Its quantitative test of error propagation and repair time in healthcare AI workflows is
