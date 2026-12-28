@@ -132,10 +132,10 @@ export const healthcareCases: PillarCase[] = [
       note: "No record found that the model was withdrawn.",
     },
     errorsCarriedBy:
-      "Hospitalized patients with sepsis, a time-critical and often fatal condition, whom the model missed (1,709 of 2,552 in the study), and ward clinicians absorbing alarm fatigue from alerts on 6,971 hospitalizations.",
+      "Patients with sepsis the model did not flag (1,709 of 2,552 in the study) and the clinicians paged by alerts on 6,971 hospitalizations.",
     published: "2026-11-10T00:00:00Z",
     summary:
-      "A sepsis alert deployed across hundreds of US hospitals without adequate external validation. When Michigan Medicine checked, the model missed two-thirds of patients with a life-threatening condition while firing alerts on nearly a fifth of all hospitalizations.",
+      "A sepsis alert in use at hundreds of US hospitals. The study says it had not been adequately evaluated. When one hospital checked, the model missed 67% of sepsis cases and alerted on 18% of hospitalizations.",
     metaDescription:
       "Michigan Medicine found Epic's sepsis model missed 67% of sepsis cases and alerted on 18% of hospitalizations (AUC 0.63, 2021). Draft scores.",
     narrative: [
@@ -282,10 +282,10 @@ export const healthcareCases: PillarCase[] = [
       note: "No record found that the score was withdrawn or that New York's inquiry reached a finding. The authors reported an unpaid collaboration with the manufacturer on a better label; no record found that a revised version was deployed.",
     },
     errorsCarriedBy:
-      "Black patients with complex chronic illness, who generated $1,801 less in annual health care spending at the same level of sickness and were systematically passed over for high-risk care management and nurse coordination.",
+      "Black patients, who at the same level of illness generated $1,801 less in health care costs a year. They scored as healthier and were selected less often for extra care.",
     published: "2026-11-10T00:00:00Z",
     summary:
-      "A commercial risk score built to predict spending was used to allocate high-risk care management. Because unequal access lowers spending on Black patients, sicker Black patients scored as healthier and were passed over for proactive care. The manufacturer confirmed the disparity on 3.7 million patients.",
+      "A commercial risk score built to predict spending was used to allocate high-risk care management. Because unequal access lowers spending on Black patients, sicker Black patients scored as healthier and were selected less often for extra care. The manufacturer confirmed the disparity on 3.7 million patients.",
     metaDescription:
       "A risk score used cost as a proxy for need, so Black patients had to be sicker to be picked for extra care (Science, 2019). Draft scores on six safeguards.",
     narrative: [
@@ -443,10 +443,10 @@ export const healthcareCases: PillarCase[] = [
       note: "No record found that naviHealth stopped reviewing skilled-nursing requests.",
     },
     errorsCarriedBy:
-      "Older Medicare patients leaving the hospital mid-recovery who were denied skilled-nursing rehab and never appealed (82% of denials), the 1,520 who had to fight appeals to get denials reversed, and nursing home residents denied at 40% versus 11% for other enrollees.",
+      "Enrollees denied admission who did not appeal, which the report puts at 82% of denials, and the 1,520 whose appeals reversed a naviHealth denial. Nursing home residents, denied 40% of the time against 11% for other enrollees.",
     published: "2026-12-09T00:00:00Z",
     summary:
-      "A prior-authorization contractor reviewed half the skilled-nursing admission requests for 19 Medicare Advantage plans and denied 14.3% of them. When recovering patients or their providers appealed, plans reversed 96.6% of naviHealth's denials, while 82% of denials were never appealed.",
+      "A prior-authorization contractor reviewed half the skilled-nursing admission requests for 19 Medicare Advantage plans and denied 14.3% of them. The plans reversed 96.6% of naviHealth's denials when enrollees appealed; 82% of denials were not appealed.",
     metaDescription:
       "naviHealth denied 14.3% of skilled-nursing requests for 19 Medicare Advantage plans; plans reversed 96.6% of appealed denials (HHS OIG, 2026).",
     narrative: [
