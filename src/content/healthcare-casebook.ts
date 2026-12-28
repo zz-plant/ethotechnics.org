@@ -132,7 +132,7 @@ export const healthcareCases: PillarCase[] = [
       note: "No record found that the model was withdrawn.",
     },
     errorsCarriedBy:
-      "Patients with sepsis the model did not flag (1,709 of 2,552 in the study) and the clinicians paged by alerts on 6,971 hospitalizations.",
+      "Patients with sepsis the model did not flag (1,709 of 2,552 in the study) and the clinicians who received alerts on 6,971 hospitalizations.",
     published: "2026-11-10T00:00:00Z",
     summary:
       "A sepsis alert in use at hundreds of US hospitals. The study says it had not been adequately evaluated. When one hospital checked, the model missed 67% of sepsis cases and alerted on 18% of hospitalizations.",
@@ -353,7 +353,7 @@ export const healthcareCases: PillarCase[] = [
         variable: "standing",
         verdict: "failed",
         finding:
-          "For patients passed over for care management, the record found shows no notice that a score had been used and no route to question it. The disparity was found by outside researchers with access to the data, not by any challenge from the people it fell on.",
+          "For patients selected less often for care management, the record shows no notice that a score had been used and no route to question it. The disparity was found by outside researchers with access to the data, not by any challenge from the people affected.",
         clauses: [
           { standard: "STD-02", clause: "§8.1" },
           { standard: "STD-06", clause: "§2.4" },
