@@ -12,8 +12,7 @@ related_targets:
 
 `/` — Read. A code-led editorial research front page. The owner authorized a substantial homepage
 revamp, explicitly overriding maintenance; the completion request carries that authorization.
-Product truth remains in `PRODUCT.md`. The design spec is
-`docs/superpowers/specs/2026-11-21-home-revamp-design.md`; this brief records the implemented surface.
+Product truth remains in `PRODUCT.md`; this brief records the implemented surface.
 
 ## Audience, job, action
 
@@ -67,9 +66,7 @@ is promised; what fits depends on viewport and text sizing.
 FORM: Editorial reading surface. The session seed was `3a4638e4` (`direction`, `read`);
 its terminal output assigned index 3 to the implementer's grounded directions. The local roll file
 at `output/playwright/design-roll.json` corroborates the key and catalog challengers, not a
-user-approved composition. The implemented editorial direction is recorded in
-`docs/superpowers/specs/2026-11-21-home-revamp-design.md`; the owner delegated the substantial
-revamp. No separate concept lock, approved comp, or quality-card approval is claimed.
+user-approved composition. The owner delegated the substantial revamp; this brief records the implemented editorial direction. No separate concept lock, approved comp, or quality-card approval is claimed.
 
 Concern rows use two columns on desktop and tablet, then stack at
 540px; reading descriptions also sit beneath titles at that width. The desktop self-test invitation becomes static below 900px. Evidence retains its forest

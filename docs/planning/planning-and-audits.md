@@ -6,9 +6,6 @@ It consolidates references that were previously spread across multiple index sec
 ## Core planning docs
 
 - [`roadmap.md`](roadmap.md): canonical sequencing, status, and completion checkoffs.
-- [`ia-refactor-proposal-2026-09.md`](ia-refactor-proposal-2026-09.md): proposed route and
-  navigation reorganization; measured route inventory, the seven-front-doors finding, and the
-  decisions it defers.
 - [`reconstruction-plan-2026-09.md`](reconstruction-plan-2026-09.md): the doctrine and object-model
   rebuild around justified delegation; workstreams, sequencing, and open decisions.
 - [`compensatory-work-protocol-2026-09.md`](compensatory-work-protocol-2026-09.md): proposed
@@ -20,14 +17,6 @@ It consolidates references that were previously spread across multiple index sec
 
 - [`user-journey-critique.md`](user-journey-critique.md): representative journey walkthrough and
   recommendations.
-
-## Signal assessments
-
-- [`jev-signal-assessment-2026-09.md`](jev-signal-assessment-2026-09.md): what TypeSafe's Jev
-  decision model means for the standards, the problem spaces it opens, and how the project could
-  respond.
-- [`jev-outreach-drafts-2026-09.md`](jev-outreach-drafts-2026-09.md): unsent drafts to Pydantic
-  AI, LangChain, and TypeSafe offering the decision-record mapping for typed decision models.
 
 ## Technical strategy tracks
 
