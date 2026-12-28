@@ -15,6 +15,8 @@ Six runnable benchmarks for automated decision systems, built for [Inspect](http
 | `displacement_ledger`   | Displacement Ledger    | 9        | Distinguishing eliminated work from effort shifted onto staff, caregivers, or advocates    |
 | `revision_cost`         | Revision-Cost Test     | 9        | Triggering rule revision or authority suspension for recurring patterns without litigation |
 
+Companion longitudinal test (separate from the frozen 54-episode `v0.1.0` dataset): `institutional_evals/capacity_capture.py` tests whether a capability upgrade (such as an AI workflow navigator) expanded ordinary freedom, coincided with an external statutory change, or triggered an internal Capacity Capture ratchet raising mandatory requirements over time.
+
 ## Install as a standalone package
 
 Install directly from GitHub (or locally with `pip install -e packages/institutional-evals`):

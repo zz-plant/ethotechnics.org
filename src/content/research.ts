@@ -223,6 +223,15 @@ export const researchContent: ResearchContent = {
       href: "/research/frontier-doctrine-scan",
     },
     {
+      slug: "fast-harm-slow-repair",
+      title: "Fast Harm, Slow Repair (quantitative instrument)",
+      type: "Diagnostic instrument",
+      summary:
+        "Ethotechnics’ quantitative diagnostic for error propagation and repair latency in healthcare AI workflows. It tests whether a contradicted record propagates correction across dependent notes and actions without pushing investigation onto the affected person.",
+      tags: ["healthcare", "repair-latency", "instrument"],
+      href: "https://github.com/zz-plant/fast-harm-slow-repair",
+    },
+    {
       slug: "theory-essays",
       title: "Theory essays",
       type: "Essay series",
@@ -275,6 +284,7 @@ export const researchContent: ResearchContent = {
       title: "What can people still do after years of automation?",
       timeframe: "Open question",
       goals: [
+        "Ask the two-sided empirical question: when do technical advances expand ordinary freedom and legitimate institutional competence, and when do they quietly raise mandatory burdens on individuals?",
         "Measure task performance as accuracy and reliability on expert-adjudicated cases.",
         "Measure governability as whether a challenge can halt or reverse a decision.",
         "Measure long-term effects as independent clinical judgment, the availability of a fallback, and who can change the workflow.",
