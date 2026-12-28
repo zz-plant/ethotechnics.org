@@ -14,15 +14,14 @@ Institutions can absorb the evidence that their systems are wrong: a worker quie
 error, an appeal settles one case, and the rule goes unexamined. This repository publishes what
 would carry that evidence back to the rule: draft standards, JSON Schemas for the records, a
 checker that grades decision logs, and five public failures scored on the same six safeguards.
-Its quantitative diagnostic for error propagation and repair latency in healthcare AI workflows is
-[Fast Harm, Slow Repair](https://github.com/zz-plant/fast-harm-slow-repair), kept as an instrument
-under Ethotechnics rather than a separate theory.
+Its quantitative test of error propagation and repair time in healthcare AI workflows is
+[Fast Harm, Slow Repair](https://github.com/zz-plant/fast-harm-slow-repair), kept as a diagnostic
+instrument under Ethotechnics rather than a separate theory.
 
-If you describe this work as _institutional interpretability_, it means interpreting the
-socio-technical institution itself—its human workarounds, authority distribution, and requirement
-ratchets—rather than explaining an algorithm inside an institution with feature attributions such as
-SHAP. The empirical question is two-sided: when do technical advances expand ordinary freedom and
-legitimate institutional competence, and when do they raise mandatory burdens on individuals?
+The empirical question is two-sided: when do new tools expand ordinary freedom and reliable service,
+and when do they raise mandatory burdens on individuals? (Where notes use the term _institutional
+interpretability_, they mean auditing the organization itself—its workarounds, authority, and
+rising requirements—not explaining a single model with feature attributions such as SHAP.)
 
 All of it can be read at [ethotechnics.org](https://ethotechnics.org) without cloning anything. If
 a system has decided something about you, start with

@@ -18,15 +18,15 @@ the site's material serves all three.
 
 ## Product Purpose
 
-Ethotechnics is an open working project on institutional interpretability—interpreting the
-socio-technical institution itself (its human workarounds, authority distribution, and requirement
-ratchets), not explaining a model inside an institution with feature attributions such as SHAP. It
-asks a two-sided question: when do technical and collective advances expand ordinary freedom and
-legitimate institutional competence, and when do they raise mandatory burdens on individuals? It
-publishes draft standards, record formats, scored public failures, and test instruments, including
-_Fast Harm, Slow Repair_ as a quantitative instrument for healthcare error propagation and repair
-latency. Success is a reader recognizing their own system in the six safeguards and taking one
-concrete next step.
+Ethotechnics is an open working project on auditing how organizations and their automated systems
+actually handle errors, human workarounds, authority, and changing workloads. It asks a two-sided
+question: when do new tools and collective advances expand ordinary freedom and reliable service,
+and when do they raise mandatory burdens on individuals? It publishes draft standards, record
+formats, scored public failures, and test instruments, including _Fast Harm, Slow Repair_ as a
+quantitative test of error propagation and repair time in healthcare AI workflows. (If this work is
+called _institutional interpretability_, it means auditing the organization itself—not explaining a
+model's weights or feature attributions such as SHAP.) Success is a reader recognizing their own
+system in the six safeguards and taking one concrete next step.
 
 ## Positioning
 

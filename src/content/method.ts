@@ -80,9 +80,9 @@ export const methodContent: MethodContent = {
     "Evidence that an automated decision is wrong can be settled case by case while the rule goes unexamined. The method records it, one workflow at a time.",
   permalink: "/method",
   definition:
-    "Ethotechnics is a set of practices for institutional interpretability: interpreting the socio-technical institution itself—its human workarounds, authority distribution, and requirement ratchets—rather than explaining a model inside an institution with feature attributions such as SHAP. It specifies mechanisms for authorization, evidence, challenge, and correction, and records for checking whether they work.",
+    "Ethotechnics is a set of practices for keeping automated decisions answerable by auditing how an organization actually handles errors, human workarounds, who can change rules, and whether workloads creep upward. It specifies mechanisms for authorization, evidence, challenge, and correction, and records for checking whether they work.",
   positiveDefinition:
-    "Ethotechnics asks a two-sided empirical question: when do technical and collective advances expand ordinary freedom and legitimate institutional competence, and when do they raise mandatory burdens on individuals? It keeps capable systems answerable to the people and realities they cannot fully represent.",
+    "It asks a two-sided empirical question: when do new tools and collective advances expand ordinary freedom and reliable service, and when do they raise mandatory burdens on individuals?",
   claim:
     "An institution must reassess the authority it grants as a system acts, learns, expands, and becomes depended upon.",
   unitOfGovernance:
