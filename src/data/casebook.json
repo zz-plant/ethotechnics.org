@@ -318,7 +318,7 @@
       "system": "Risk-scored fraud detection on childcare benefit claims, with an all-or-nothing rule that reclaimed the entire benefit for any irregularity and an intent label that barred repayment arrangements.",
       "jurisdiction": "Netherlands · Belastingdienst/Toeslagen",
       "period": "Apr 2013 to Oct 2019",
-      "scale": "More than 30,000 parents wrongly accused of fraud and made to repay benefits, often tens of thousands of euros; children placed in care; the cabinet resigned.",
+      "scale": "More than 30,000 parents wrongly accused of fraud and made to repay benefits, often tens of thousands of euros; children were placed in care; the cabinet resigned.",
       "timeToHalt": "Six years and six months",
       "haltSpan": {
         "from": "2013-04",
@@ -329,7 +329,7 @@
       "errorsCarriedBy": "Parents, more than 30,000 of them, made to repay benefits, often tens of thousands of euros, without being told why they had been flagged. The people working the review queue saw the pattern first and had no standing to raise it.",
       "published": "2026-09-17T00:00:00Z",
       "updated": "2026-12-22T00:00:00Z",
-      "summary": "A fraud-detection system whose risk score was treated as a finding, whose reasons were withheld from the people it flagged and from the courts that reviewed them, and whose harshest rule was upheld by the highest administrative court for years before that court changed its mind.",
+      "summary": "A fraud-detection system whose risk score was treated as a finding, whose reasons were withheld from the people it flagged and from the courts that reviewed them, and whose all-or-nothing rule was upheld by the highest administrative court for years before that court changed its mind.",
       "metaDescription": "The Dutch tax authority's risk scoring wrongly accused more than 30,000 parents of childcare-benefit fraud, 2013 to 2019. Scored on six safeguards.",
       "narrative": [
         "In 2013, after a fraud case involving Bulgarian nationals, the Dutch tax administration's benefits arm was set aggressive enforcement targets. From April 2013 a risk-classification model scored childcare benefit applications every month, and applications with high scores were pulled for manual review under a presumption of fraud. The rule applied to them was older: the parliamentary inquiry traces it to a 2009 decision to read the law strictly. Reviewers applied a rule under which any irregularity, including a missing signature or a late payment to the childcare provider, could lead to the whole benefit for the year being reclaimed. Parents labeled with intent or gross negligence were denied repayment arrangements.",
@@ -544,7 +544,7 @@
       "system": "A branch accounting system whose reported shortfalls were treated as proof of theft or false accounting, by an operator that was also the investigator and the prosecutor.",
       "jurisdiction": "United Kingdom · Post Office Ltd, Fujitsu",
       "period": "1999 to 2015 (prosecutions); redress continuing",
-      "scale": "More than 900 prosecutions; hundreds imprisoned, bankrupted, or both; the inquiry's first volume links at least thirteen suicides to the scandal and identifies roughly 10,000 eligible for redress.",
+      "scale": "More than 900 prosecutions; hundreds of subpostmasters were imprisoned or bankrupted; the inquiry's first volume links at least thirteen suicides to the scandal and identifies roughly 10,000 people eligible for redress.",
       "timeToHalt": "About twenty years",
       "haltSpan": {
         "from": "1999-09",
@@ -967,11 +967,11 @@
         "to": "2021-04-20"
       },
       "timeToHaltDays": 530,
-      "haltedBy": "Nobody. The bank dropped a six-month wait within days of the first complaints, and Apple announced joint accounts a month after the regulator reported.",
-      "errorsCarriedBy": "Spouses whose finances were shared but whose credit histories were not, offered lower limits with reconsideration gated behind a six-month wait. The bank's customer service staff took the complaints with no explanation to give.",
+      "haltedBy": "Nobody halted the model; it was never withdrawn. The bank dropped a six-month wait within days of the first complaints, and Apple announced joint accounts a month after the regulator reported.",
+      "errorsCarriedBy": "Spouses whose finances were shared but whose credit histories were not were offered lower limits and had to wait six months before asking for an increase. Bank customer service staff received the complaints but could not explain the outcomes.",
       "published": "2026-09-17T00:00:00Z",
       "updated": "2026-12-23T00:00:00Z",
-      "summary": "The case to read the others against. The model was examined and cleared; the failure was that the person on the receiving end had no reasons and no working route, and the people answering the phone had neither either. Four of the six safeguards held. The two that did not, evidence and standing, are the two the contestability standard (STD-02) exists for.",
+      "summary": "The case to read the others against. The model was examined and cleared; the failure was that applicants had no reasons and no working route, and the bank's staff could not explain outcomes either. Four of the six safeguards held. The two that did not, evidence and standing, are the two the contestability standard (STD-02) exists for.",
       "metaDescription": "In 2021, New York's regulator found Apple Card's limits broke no fair lending law. Applicants got no reasons or working appeal. Scored on six safeguards.",
       "narrative": [
         "In November 2019, several applicants reported publicly that they had been offered credit limits many times higher than their spouses', despite shared finances and, in some cases, the spouse's better credit history. Customer service representatives could not explain the outcomes and, by the applicants' accounts, said the algorithm had decided. The New York Department of Financial Services opened an investigation.",
