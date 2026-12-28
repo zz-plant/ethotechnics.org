@@ -1,14 +1,14 @@
 ---
 title: "Workarounds can make a failing system’s metrics look better"
 concept: "Absorption as concealment"
-description: "Errors that people quietly work around never reach a system's metrics. The more an institution relies on the system, the more reliable it can look."
+description: "Errors that people work around off the books never reach a system's metrics. The more an institution relies on the system, the more reliable it can look."
 permalink: "/research/theory/absorption-as-concealment"
 eyebrow: "Theory"
 published: "2026-09-06"
 updated: "2026-12-08"
-question: "How do people who quietly work around a system's errors keep those errors out of its metrics?"
+question: "How do unlogged workarounds keep a system's errors out of its metrics?"
 lawRefs: ["V", "VIII", "X"]
-summary: "A failure someone quietly works around can improve the metric that should have caught it. Reliability that rests on that work is not reliability; it is concealment nobody has measured yet."
+summary: "A failure someone works around before it is logged can improve the metric that should have caught it. Reliability that rests on uncounted fixes is concealment, not reliability."
 ---
 
 import DemoFigure from "../../components/DemoFigure.astro";
@@ -25,17 +25,17 @@ A failure that reaches an instrument has to survive long enough to be seen. Betw
 
 Every one of these acts is competent, and every one can erase the evidence of the failure it handled. The metric that should have captured the failure improves because the failure was caught, and the institution reads the metric and concludes the system is performing well. Anita Tucker and Amy Edmondson (2003) observed this mechanism in nine hospitals, where first-order fixes by nurses kept failures from reaching the managers who could remove their causes. The framework adds the ledger: the absorbed failure is also a cost, booked to the wrong line. J. Bradley Morrison (2015) modeled it from fieldwork at a manufacturer adopting lean production, where workarounds solved the problem in front of a worker, masked the weakness behind it, and let resource shortages persist. This essay adds a later step: the apparent reliability is cited to widen the system's authority.
 
-The result is a fail-silent state: a failure that no indicator registers, kept silent by the people absorbing it. Dependence on correction can conceal itself in a way that dependence on production does not. A factory that runs on unpaid labor at least knows it has a workforce. An institution that runs on unacknowledged correction may sincerely believe its system is healthy, and its dashboards will show the same.
+This creates a fail-silent state: a failure no indicator registers, kept out of view by the people absorbing it. Dependence on correction can conceal itself in a way that dependence on production does not. A factory that runs on unpaid labor at least knows it has a workforce. An institution that runs on unacknowledged correction may sincerely believe its system is healthy, and its dashboards will show the same.
 
 An ordinary measurement error is noise, and more samples reduce it. Absorption is a bias, and it runs in one direction wherever the instruments omit the correction. Every absorbed failure makes the system look better than it is, and the more competent the surrounding people, the larger the bias can be. A system deployed among skilled staff can report a lower error rate than the same system deployed among novices. It errs as often; more of its errors are caught before they are counted. Where overrides and near misses are logged rather than erased, the same work increases visibility instead of hiding it. The concealment is a property of the measurement boundary and the reporting incentives, not of competence itself.
 
 ## Why absorption can grow with importance
 
-Absorption need not stay small. As a system becomes more central to a workflow, more people organize their work around it, and more people are positioned to catch its errors. Their catching becomes routine, and routine catching goes unrecorded: nobody writes an incident report for something they fix ten times a day.
+Absorption need not stay small. As a system becomes more central to a workflow, more people organize their work around it, and more people are positioned to catch its errors. Their catching turns routine, and routine catching goes unrecorded: nobody writes an incident report for something they fix ten times a day.
 
 At the same time, the cost of a visible failure rises. When a system is peripheral, a failure that reaches an instrument is a minor data point. When the system is central, the same failure is an event, with meetings and explanations attached. The incentive to absorb rather than report can grow with the stakes. So the share of failures that never reach an instrument can rise as the system becomes important, which is when the institution most needs to know how it is performing.
 
-The result is a system whose reported health improves as its actual dependence deepens. The two curves are not independent, but the direction is not automatic. Dependence can also bring stronger monitoring, and the improving reading appears where the instruments do not record the corrections. Where they do, the mechanism changes and the curves separate.
+The system's reported health improves as its actual dependence deepens. The two curves are not independent, but the direction is not automatic. Dependence can also bring stronger monitoring, and the improving reading appears where the instruments do not record the corrections. Where they do, the mechanism changes and the curves separate.
 
 Barbara Levitt and James March (1988) named a related trap. In a competency trap, good results with an inferior procedure lead an organization to keep using it, so it never gains enough experience with a better procedure for that one to pay off. Absorption supplies part of those good results, so the trap is entered on an instrument that credits the procedure with the work of the people around it.
 
@@ -47,7 +47,7 @@ Once that argument is accepted, the loop confirms itself:
 
 > bad fit → human adaptation → apparent success → institutional validation → expanded authority
 
-A worker who manages an unstable schedule demonstrates that the schedule is feasible. A caregiver who spends six hours resolving an insurance problem keeps it from appearing as an institutional failure. A frontline worker who quietly bends a bad rule preserves the appearance that the rule works. Their resilience becomes the argument against the change. Observed functioning is therefore no evidence of good design; it may show bad design plus the unpaid labor needed to cope with it.
+A worker who manages an unstable schedule demonstrates that the schedule is feasible. A caregiver who spends six hours resolving an insurance problem keeps it from appearing as an institutional failure. A frontline worker who bends a bad rule on the fly preserves the appearance that the rule works. Their resilience gets cited as the argument against changing it. Observed functioning is therefore no evidence of good design; it may show bad design plus the unpaid labor needed to cope with it.
 
 The institution does not know whether the system is reliable. A claim of reliability that rests on instruments subject to absorption bias is a claim about the combined performance of the system and the people around it, attributed to the system alone. When the institution expands the system's authority on the strength of that claim, it is expanding on the strength of labor it has not counted and cannot see.
 

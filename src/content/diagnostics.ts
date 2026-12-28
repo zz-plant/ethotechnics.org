@@ -189,9 +189,9 @@ export const diagnosticsContent: DiagnosticsContent = {
         "Every tool returns a readout you can keep with the decision it informed.",
     },
     {
-      title: "Findings use the library’s mechanism names",
+      title: "Findings link to named failure patterns",
       description:
-        "Recommendations use the mechanism names from the library, so the team that acts on a finding and the team that reviews it use the same terms.",
+        "Recommendations cite named failure patterns from the library, so the team fixing an issue and the team reviewing it speak the same terms.",
     },
   ],
   facilitation: {
@@ -352,7 +352,7 @@ export const diagnosticsContent: DiagnosticsContent = {
     },
     {
       slug: "record-conformance",
-      title: "Record conformance checker",
+      title: "Decision-log checker",
       tier: "Checks exported records",
       description:
         "Reads the decision records a system exports in STD-07, this project's draft record format for work delegated to machines. It checks them against the schema, recomputes the hashes, and compares the conformance level the records earn with the level the system claims. Use it when a system already produces records; use the delegation audit when it does not.",
@@ -550,7 +550,7 @@ export const diagnosticsContent: DiagnosticsContent = {
         respondentLabor:
           "Ten to fifteen minutes for a group rating together. If rating runs past fifteen minutes, record the scenario as unscored; the tool does not stop the group.",
         inputSource:
-          "Respondent-supplied. The cost falls on the people who do the workflow, which is where the burden already sits.",
+          "Respondent-supplied. The cost falls on the people doing the workflow, on top of the burden they already carry.",
         answeredFromRecords: [
           "Handoff counts and task volume come from ticketing and workflow logs where they exist.",
           "Escalation frequency comes from the escalation and appeal record.",
@@ -598,7 +598,7 @@ export const diagnosticsContent: DiagnosticsContent = {
     },
     {
       slug: "corrective-debt-calculator",
-      title: "Corrective capacity self-assessment",
+      title: "Can your team fix mistakes?",
       tier: "Scores your answers",
       description:
         "Scores five self-reported answers: how fast the system's reach grew, how challenges are received, how fast decisions are reversed, whether exceptions change the rules, and whether staff workarounds are tracked. The score is a starting point for discussion, not a measurement of the institution's ability to correct itself.",
@@ -672,7 +672,7 @@ export const diagnosticsContent: DiagnosticsContent = {
           "No empirical calibration or predictive validity is established for these weights.",
         failureModes: [
           "Counting the appeals queue as corrective capacity when it resolves cases and changes nothing upstream.",
-          "Reading workarounds as resilience, and scaling the system on staff quietly covering for it.",
+          "Reading workarounds as resilience, and scaling the system on unlogged staff fixes.",
           "Reading a high score as missing information when the institution already has the numbers. Where it holds sole authority and has priced and declined a fix, better measurement will not change the outcome.",
           "Using model metrics, such as accuracy or retraining, as evidence of corrective capacity.",
           "Treating human compensation as a free operational buffer: measuring observed throughput without subtracting the manual exception repair that keeps the metrics green.",

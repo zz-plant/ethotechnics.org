@@ -297,7 +297,7 @@ export const methodContent: MethodContent = {
       title: "The closed circuit",
       tag: "Absorption",
       description:
-        "The system optimizes its own path and cuts off the feedback that would force it to change. Errors, waits, and exceptions are routed around whatever gets measured, so the figures improve because people quietly do the work the system no longer does.",
+        "The system optimizes its own path and cuts off the feedback that would force it to change. Errors, waits, and exceptions are routed around whatever gets measured, so the figures improve because people do the unlogged work the system no longer does.",
       cost: "The friction lands on whoever the system touches: staff doing unpaid work to fix its errors, and claimants who carry the cost of being misjudged. The burden is real and appears in no ledger.",
       links: [
         {
@@ -316,7 +316,7 @@ export const methodContent: MethodContent = {
       title: "The open circuit",
       tag: "Correction",
       description:
-        "The same scaled system, built so that the people it can misjudge can reach it: a challenge that has to be answered, deadlines that are kept, records that follow the case, halts sized to how much harm is at stake, and performance that does not depend on people quietly absorbing its errors.",
+        "The same scaled system, built so that the people it can misjudge can reach it: a challenge that has to be answered, deadlines that are kept, records that follow the case, halts sized to how much harm is at stake, and performance that does not depend on people absorbing its errors off the books.",
       cost: "The friction is built back in on purpose: time spent answering challenges, the cost of halting, and the work of restoring what was lost. That cost is planned, funded, and recorded. The challenge load ledger counts it the way the burden ledger counts absorbed errors.",
       links: [
         {
@@ -452,7 +452,7 @@ export const methodContent: MethodContent = {
     },
     {
       id: "infrastructure-dignity",
-      title: "Infrastructure dignity",
+      title: "Overrides under pressure",
       question:
         "Under pressure, can operators still override the system and users still get recourse, or only when nothing is going wrong?",
       example:
@@ -460,7 +460,7 @@ export const methodContent: MethodContent = {
     },
     {
       id: "care-time-economics",
-      title: "Care-time economics",
+      title: "Upkeep pushed onto staff",
       question:
         "What does shipping fast push onto staff as upkeep later, and did anyone see that trade before it was made?",
       example:
@@ -490,5 +490,5 @@ export const methodContent: MethodContent = {
     },
   ],
   optimizationProblem:
-    'Optimization becomes predatory when an institution controls both the objective function and the accounting boundary, while people outside that boundary are required to supply whatever adaptation makes the objective achievable. The legitimate optimization problem is: "how much authority can be delegated without degrading the institution\'s ability to detect failure, account for human burden, and revise that delegation later?"',
+    'Metrics mislead when an organization sets its own targets, decides which costs count, and leaves staff or customers to absorb whatever doesn\'t fit. The real engineering trade-off is: "how much authority can we hand to a system without losing our ability to catch failures, count human upkeep, and reverse the decision later?"',
 };
