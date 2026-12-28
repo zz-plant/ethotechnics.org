@@ -7,13 +7,9 @@
  * without it the glyph is decorative and the text next to it carries the
  * meaning.
  */
-export type StateVariableGlyphId =
-  | "capability"
-  | "authority"
-  | "evidence"
-  | "dependency"
-  | "standing"
-  | "correction";
+import type { SafeguardId } from "../content/safeguards";
+
+export type StateVariableGlyphId = SafeguardId;
 
 interface Props {
   variable: StateVariableGlyphId;

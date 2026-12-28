@@ -1,4 +1,6 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
+
+import { walkFiles } from "./lib/walk";
 
 type Finding = { file: string; message: string };
 
@@ -17,20 +19,13 @@ const ARTIFACT_PREFIXES = [
   "/evals/",
 ];
 
-function walk(dir: string): string[] {
-  return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
-    const p = `${dir}/${e.name}`;
-    return e.isDirectory() ? walk(p) : e.name.endsWith(".mdx") ? [p] : [];
-  });
-}
-
 const findings: Finding[] = [];
 const files = process.argv.slice(2);
 const essays = files.length
   ? files.filter(
       (file) => file.startsWith(`${THEORY_DIR}/`) && file.endsWith(".mdx"),
     )
-  : walk(THEORY_DIR);
+  : await walkFiles(THEORY_DIR, [".mdx"]);
 
 for (const file of essays) {
   const raw = readFileSync(file, "utf8");

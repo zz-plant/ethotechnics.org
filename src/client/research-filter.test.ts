@@ -5,12 +5,11 @@ import {
   describe,
   expect,
   it,
-  mock,
 } from "bun:test";
 
-let importId = 0;
+import { createFilterHarness } from "../test/filter-harness";
+
 const BASE = "https://ethotechnics.org/research";
-const origReplaceState = history.replaceState;
 
 const fixture = () => `
   <div>
@@ -30,16 +29,12 @@ const fixture = () => `
     <details class="chunked-section"><summary>S2</summary></details>
   </div>`;
 
-async function init(url?: string) {
-  history.replaceState = origReplaceState;
-  window.location.href = url ?? BASE;
-  const rs = mock(() => {});
-  history.replaceState = rs;
-  document.body.innerHTML = fixture();
-  importId += 1;
-  await import(`./research-filter.ts?v=${importId}`);
-  return { rs };
-}
+const harness = createFilterHarness({
+  base: BASE,
+  fixture,
+  load: (version) => import(`./research-filter.ts?v=${version}`),
+});
+const init = (url?: string) => harness.loadFresh(undefined, url);
 
 function raf() {
   return new Promise<void>((r) => requestAnimationFrame(() => r()));
@@ -47,8 +42,7 @@ function raf() {
 
 describe("research-filter", () => {
   afterAll(() => {
-    history.replaceState = origReplaceState;
-    window.location.href = "about:blank";
+    harness.cleanup();
   });
   beforeEach(() => {
     document.body.innerHTML = "";
@@ -243,14 +237,9 @@ describe("research-filter", () => {
       ).toContain("Design");
     });
     it("respects data-total", async () => {
-      history.replaceState = origReplaceState;
-      window.location.href = BASE;
-      document.body.innerHTML = fixture().replace(
-        'data-total="3"',
-        'data-total="42"',
+      await harness.loadFresh(
+        fixture().replace('data-total="3"', 'data-total="42"'),
       );
-      importId += 1;
-      await import(`./research-filter.ts?v=dt-${importId}`);
       expect(
         document.querySelector<HTMLElement>(".research-filter__count")
           ?.textContent,
@@ -351,19 +340,13 @@ describe("research-filter", () => {
 
   describe("edge cases", () => {
     it("missing input", async () => {
-      history.replaceState = origReplaceState;
-      window.location.href = BASE;
-      document.body.innerHTML = "<div></div>";
-      importId += 1;
-      await import(`./research-filter.ts?v=e1-${importId}`);
+      await harness.loadFresh("<div></div>");
       expect(document.body.innerHTML).toBe("<div></div>");
     });
     it("empty items", async () => {
-      history.replaceState = origReplaceState;
-      window.location.href = BASE;
-      document.body.innerHTML = `<div><input id="research-filter" type="text" /><div class="research-filter__empty"></div><div class="research-filter__count" data-total="0">0</div><button data-clear-research-filter type="button"></button></div>`;
-      importId += 1;
-      await import(`./research-filter.ts?v=e2-${importId}`);
+      await harness.loadFresh(
+        `<div><input id="research-filter" type="text" /><div class="research-filter__empty"></div><div class="research-filter__count" data-total="0">0</div><button data-clear-research-filter type="button"></button></div>`,
+      );
       expect(document.body.innerHTML).toContain("research-filter");
     });
     it("esc clears", async () => {
@@ -386,12 +369,8 @@ describe("research-filter", () => {
       expect(inp.value).toBe("");
     });
     it("no data-search attr", async () => {
-      history.replaceState = origReplaceState;
       const f = `<div><input id="research-filter" type="text" /><div class="research-filter__count" data-total="1">1</div><div class="research-filter__empty"></div><button data-clear-research-filter type="button">Clear</button><select data-research-filter="section"><option value="">All</option><option value="ethics">Ethics</option></select><select data-research-filter="tag"><option value="">All</option></select><select data-research-filter="type"><option value="">All</option></select><article data-research-item data-section="ethics" data-tags="" data-type="paper">No search</article></div>`;
-      window.location.href = BASE;
-      document.body.innerHTML = f;
-      importId += 1;
-      await import(`./research-filter.ts?v=e5-${importId}`);
+      await harness.loadFresh(f);
       const inp = document.querySelector<HTMLInputElement>("#research-filter")!;
       inp.value = "zzz";
       inp.dispatchEvent(new Event("input", { bubbles: true }));

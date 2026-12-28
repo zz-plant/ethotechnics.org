@@ -1,4 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
+import { copyText } from "../../utils/clipboard";
+import {
+  downloadFile,
+  isoDateStamp,
+  slugifyFilename,
+} from "../../utils/download";
 import { ActionIcon } from "../action-icon/ActionIcon";
 import {
   buildDefaultInput,
@@ -60,7 +66,7 @@ export function DelegationAudit() {
   const [share, setShare] = useState<
     | { state: "idle" }
     | { state: "saving" }
-    | { state: "saved"; url: string }
+    | { state: "saved"; url: string; copied: boolean }
     | { state: "failed"; message: string }
   >({ state: "idle" });
 
@@ -154,12 +160,18 @@ export function DelegationAudit() {
     }));
   };
 
-  const copyReadout = () => {
+  const copyReadout = async () => {
     const readout = buildReadout(result, new Date().toISOString());
-    void navigator.clipboard.writeText(readout).then(() => {
+    if (await copyText(readout)) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
-    });
+    } else {
+      downloadFile(
+        `delegation-audit-${slugifyFilename(result.workflow || "workflow")}-${isoDateStamp()}.txt`,
+        readout,
+        "text/plain;charset=utf-8",
+      );
+    }
   };
 
   const shareReadout = async () => {
@@ -180,8 +192,8 @@ export function DelegationAudit() {
         });
         return;
       }
-      setShare({ state: "saved", url: body.url });
-      void navigator.clipboard?.writeText(body.url);
+      const copied = await copyText(body.url);
+      setShare({ state: "saved", url: body.url, copied });
     } catch {
       setShare({
         state: "failed",
@@ -193,19 +205,11 @@ export function DelegationAudit() {
   const exportSnapshot = () => {
     const capturedAt = new Date().toISOString();
     const snapshot = buildSnapshot(input, result, capturedAt);
-    const fileSafe = result.workflow
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-|-$/g, "");
-    const blob = new Blob([JSON.stringify(snapshot, null, 2)], {
-      type: "application/json",
-    });
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement("a");
-    anchor.href = url;
-    anchor.download = `delegation-audit-${fileSafe || "workflow"}-${capturedAt.slice(0, 10)}.json`;
-    anchor.click();
-    URL.revokeObjectURL(url);
+    downloadFile(
+      `delegation-audit-${slugifyFilename(result.workflow || "workflow")}-${capturedAt.slice(0, 10)}.json`,
+      JSON.stringify(snapshot, null, 2),
+      "application/json",
+    );
   };
 
   return (
@@ -927,7 +931,8 @@ export function DelegationAudit() {
               <button
                 type="button"
                 className="button ghost button--compact"
-                onClick={copyReadout}
+                aria-live="polite"
+                onClick={() => void copyReadout()}
               >
                 <ActionIcon action="copy" />
                 {copied ? "Copied" : "Copy readout"}
@@ -957,7 +962,9 @@ export function DelegationAudit() {
             </p>
             {share.state === "saved" && (
               <p className="delegation-audit__note" role="status">
-                Link copied:{" "}
+                {share.copied
+                  ? "Link copied: "
+                  : "Readout saved. Copy this link: "}
                 <a href={share.url} className="delegation-audit__share-link">
                   {share.url}
                 </a>

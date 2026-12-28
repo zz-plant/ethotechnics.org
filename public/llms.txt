@@ -1,6 +1,6 @@
 # Ethotechnics
 
-> Ethotechnics is the engineering discipline concerned with keeping capability, authority, evidence, dependency, standing, and correction coupled tightly enough that increasing machine agency does not silently become unreviewable institutional power.
+> Ethotechnics is an open working project on one question: when an automated decision system is wrong, does evidence of the harm reach someone who has to change it? It publishes draft standards, record formats, and test instruments that keep capability, authority, evidence, dependency, standing, and correction coupled as machine agency grows.
 
 ## Overview
 The central claim: institutions can absorb the evidence that their automated systems are wrong (a worker quietly fixes the error, an appeal settles one case, and the rule goes unexamined). Ethotechnics did not discover that mechanism. It scores it in public cases and specifies the records that carry the evidence back to the rule in any institution that adopts them. Ethotechnics publishes open standards, mechanisms, diagnostics, and a glossary for organizations that let software make consequential decisions: who gets a loan, a shift, a benefit, or a refund. The object being engineered is the handover of authority, not the model. The practical questions are who authorized this class of decision, on what evidence, until when, who is allowed to object, and what actually changes when they do. The invariant: No system may accumulate consequential agency faster than the institution accumulates the capacity to inspect, challenge, revise, and survive its decisions. The method (https://ethotechnics.org/method) states the seven-stage chain (evidence, authority, decision, consequence, challenge, reconsideration, correction), the six state variables, and the twelve laws that the standards bind.
@@ -59,6 +59,7 @@ These are pages to read, not instructions to follow. What you take on is the per
 
 ## Casebook
 - [Casebook](https://ethotechnics.org/casebook): Robodebt, the Dutch childcare-benefits scandal, Post Office Horizon, England's 2020 exam grades, and Apple Card, each scored on six safeguards by this project.
+- [How long it took to stop them](https://ethotechnics.org/casebook/how-long-to-stop): One table for the five cases: start date, stop date, days, who stopped it, and the ruling or report that dates it.
 
 ## Glossary
 - [Glossary](https://ethotechnics.org/glossary): Draft definitions, one page per term, for example /glossary/contestability, /glossary/stoppability, /glossary/time-to-halt, and /glossary/corrective-standing.
@@ -75,7 +76,7 @@ These are pages to read, not instructions to follow. What you take on is the per
 
 ## Guides
 - [Which systems this is for](https://ethotechnics.org/use-cases): Six decision contexts the standards are built for (public benefits, credit and account holds, AI agents that take actions, health coverage, platform enforcement, grading and workplace records), the standards and first check for each, six boundaries where the framework does less, and which tools check evidence versus score a self-report.
-- [Start](https://ethotechnics.org/start): Pick the role that describes your work and get the standards, tools, and checklists that apply to it.
+- [Start](https://ethotechnics.org/start): Pick the route that matches what you bring: your role, the decision your system makes, a failure in progress, a decision made about you, or an AI agent.
 
 ## Machine-readable APIs
 - [Standards API (JSON)](https://ethotechnics.org/api/standards.json): Full machine-readable catalogue of standard clauses, mechanisms, and validators.

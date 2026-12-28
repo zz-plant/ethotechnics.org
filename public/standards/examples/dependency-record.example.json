@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.1.0",
+  "schema_version": "1.2.0",
   "dependency_id": "DEP-RISK-OPS-V2-2026-06",
   "system_ref": "agent-risk-ops-v2",
   "assessed_at": "2026-06-15T00:00:00Z",
@@ -106,5 +106,45 @@
     "substitution_cost": 26,
     "correction_latency": 31,
     "score": 2418
+  },
+  "expertise_reproduction": {
+    "capacity_reproduction_path": "Quarterly unassisted triage rotations plus synthetic hold-review lab for tier-1 analysts promoted toward tier-2.",
+    "successor_coverage": {
+      "current_independent_staff": 4,
+      "qualified_successors_ready": 2,
+      "in_training_count": 3,
+      "minimum_preservation_floor": 2,
+      "review_period_days": 90,
+      "owner": "Fraud Operations lead"
+    },
+    "time_to_reconstitute": {
+      "estimate_months": 6,
+      "basis": "Measured onboarding duration for the 2025 tier-2 cohort through unassisted review labs.",
+      "within_turnover_horizon": true
+    },
+    "independent_performance_evidence": {
+      "tested_without_system": true,
+      "last_assessed": "2026-05-20T00:00:00Z",
+      "pass_rate": 0.85,
+      "sample_size": 5,
+      "notes": "Blind unassisted review of 40 historical account-takeover cases with ground-truth dispute outcomes."
+    },
+    "training_opportunity_displacement": {
+      "displaced_entry_tasks": [
+        "Initial tier-1 velocity flag review",
+        "Routine hold-reason drafting"
+      ],
+      "severity": "high",
+      "mitigation_in_place": true,
+      "alternative_training_methods": [
+        "Monthly unassisted hold-review rotation on sampled queues",
+        "Adversarial synthetic case lab owned by Model Risk Review"
+      ]
+    },
+    "erosion_trigger": {
+      "condition": "qualified_successors_ready < 2 OR independent pass_rate < 0.80 OR reconstitution > 9 months",
+      "triggered": false,
+      "action_required": "Hold deployment expansion and allocate funded unassisted training rotation before next renewal."
+    }
   }
 }

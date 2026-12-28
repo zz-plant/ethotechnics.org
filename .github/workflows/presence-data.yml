@@ -38,7 +38,7 @@ jobs:
       BRANCH: bot/presence-data
       FILE: src/content/generated/objections.json
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           token: ${{ secrets.PRESENCE_BOT_TOKEN || github.token }}
 

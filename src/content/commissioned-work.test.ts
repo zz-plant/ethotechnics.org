@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
-import { readdirSync, readFileSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { readFileSync } from "node:fs";
 
+import { walkFilesSync } from "../test/fs";
 import { commissionedWork, commissionedWorkMailto } from "./commissioned-work";
 
 /**
@@ -11,12 +11,9 @@ import { commissionedWork, commissionedWorkMailto } from "./commissioned-work";
  * publishes, and keep the retired Studio's name and site off every page.
  */
 
-const walk = (dir: string): string[] =>
-  readdirSync(dir).flatMap((entry) => {
-    const path = join(dir, entry);
-    if (statSync(path).isDirectory()) return walk(path);
-    return /\.(astro|ts|tsx|json|mdx|txt)$/.test(path) ? [path] : [];
-  });
+const SOURCE_EXTENSIONS = [".astro", ".ts", ".tsx", ".json", ".mdx", ".txt"];
+
+const walk = (dir: string): string[] => walkFilesSync(dir, SOURCE_EXTENSIONS);
 
 const sources = [...walk("src"), ...walk("public")].filter(
   (file) =>

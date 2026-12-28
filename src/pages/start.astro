@@ -9,7 +9,7 @@ const { test: applicability } = useCasesContent;
 
 const pageTitle = "Start here: pick a route by what you bring";
 const pageDescription =
-  "Start from what you bring: your role, the decision your system makes, a failure in progress, a decision made about you, or an AI agent.";
+  "Ethotechnics publishes draft standards, record formats, and test instruments for keeping automated decision systems answerable. Pick the route that matches what you bring: your role, the decision your system makes, a failure in progress, a decision made about you, or an AI agent.";
 
 // One list of ways in, ordered by what the reader brings, as the Tools menu
 // is. /use-cases, /triage, /agents, and the self-defense checks each served
@@ -47,14 +47,14 @@ const routes = [
     label: "Check a decision about you",
   },
   {
-    bring: "An AI agent that acts for you",
-    what: "When its permission ends, and how to check what it did against a record it does not write.",
+    bring: "An AI agent acting on your behalf",
+    what: "Check when its permission ends and verify what it did against a log it does not control.",
     href: "/use-cases/examples/personal-agent",
     label: "Check an agent that acts for you",
   },
   {
-    bring: "An AI agent of your own, reading this site",
-    what: "What adopting the framework changes for the person the agent acts for.",
+    bring: "An AI agent reading this site",
+    what: "What an agent must ask first, write down, and not assume before adopting the framework for someone.",
     href: "/agents",
     label: "For an AI agent",
   },
@@ -78,7 +78,11 @@ const routes = [
       <div class="start-hero__main">
         <span class="pill pill--ghost">Start</span>
         <h1 class="page-title">Start from what you bring</h1>
-        <p class="page-lede">Each route leads to the page built for it.</p>
+        <p class="page-lede">
+          Ethotechnics publishes draft standards, record formats, and test
+          instruments for keeping automated decision systems answerable. Pick
+          the route that matches what you bring.
+        </p>
 
         <nav class="start-routes" aria-label="Ways in">
           <ul class="start-routes__list">
@@ -130,32 +134,32 @@ const routes = [
     </div>
     <ol class="start-principles__list">
       <li>
-        <strong>A cool boss is not freedom.</strong> Freedom needs a credible way
-        out or a real route to challenge the terms.
+        <strong>A generous employer does not make a worker free.</strong>
+        Freedom needs a credible way out or a real route to challenge the terms.
         <a href="/research/theory/dependence-without-standing"
           >Dependence without standing</a
         >.
       </li>
       <li>
-        <strong>Silence is not consent.</strong> Fewer complaints can mean the complaint
-        became too expensive.
+        <strong>Fewer complaints do not show consent.</strong> Complaining may have
+        become too expensive.
         <a href="/research/theory/the-consumption-of-adaptive-capacity"
           >The consumption of adaptive capacity</a
         >.
       </li>
       <li>
-        <strong>Do not stop at the clerk.</strong> A dispute should reach the body
-        that sets the constraint.
+        <strong>A dispute should reach the body that sets the rule.</strong> The clerk
+        who applies the rule cannot change it.
         <a href="/standards/laws#law-vii">Law VII</a>.
       </li>
       <li>
-        <strong>A signature at machine speed is not a review.</strong> A human who
-        cannot read the evidence is a liability buffer.
+        <strong>Approval faster than anyone can read is not review.</strong> A person
+        who cannot read the evidence only absorbs the liability.
         <a href="/standards/laws#law-vi">Law VI</a>.
       </li>
       <li>
-        <strong>No majority may abolish the next challenge.</strong> Changing an arrangement
-        is permitted; extinguishing the capacity to revise it is not.
+        <strong>A majority may change an arrangement.</strong> It may not remove the
+        ability to revise it later.
         <a href="/standards/laws#law-xii">Law XII</a>.
       </li>
     </ol>
@@ -193,7 +197,7 @@ const routes = [
     <div class="time-ladder stack-sm">
       <div class="time-ladder__header">
         <p class="eyebrow">Start by time available</p>
-        <h2>What to do with the time you have</h2>
+        <h2>Three ways to start</h2>
       </div>
       <div class="grid grid--three">
         <article class="card stack-xs">
@@ -213,10 +217,10 @@ const routes = [
           <span class="pill pill--ghost">1 hour</span>
           <h3>Rehearse a halt with the Finite drills</h3>
           <p class="small muted">
-            Five drills, scored on three tests: can the people who run the
-            system halt it within thirty seconds without penalty, can its
-            decisions be reversed and the people harmed repaid, and who absorbs
-            the cost when it strains.
+            Five drills scored on three checks: whether operators can halt the
+            system in 30 seconds without penalty, whether wrong decisions can be
+            reversed and harm repaid, and who absorbs the extra work when the
+            system fails.
           </p>
           <p class="small">
             <a href="/evals#finite">Open the Finite drills &rarr;</a>
@@ -581,10 +585,10 @@ const routes = [
   }
 
   .receipt-guarantee {
-    background: var(--panel);
-    border-left: 2px solid var(--accent);
+    background: color-mix(in srgb, var(--panel) 72%, var(--surface));
+    border-top: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+    border-bottom: 1px solid var(--color-border-subtle);
     padding: var(--space-2) var(--space-3);
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   }
 
   .receipt-guarantee strong {

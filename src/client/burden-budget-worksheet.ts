@@ -1,3 +1,5 @@
+import { downloadFile } from "../utils/download";
+
 const ARTIFACT_ID = "BB-01";
 const DEFAULT_VERSION = "1.1.0";
 const form = document.querySelector<HTMLFormElement>("[data-burden-form]");
@@ -388,16 +390,6 @@ const buildWorksheet = (): Worksheet | null => {
   };
 };
 
-const downloadFile = (content: string, filename: string, type: string) => {
-  const blob = new Blob([content], { type });
-  const url = URL.createObjectURL(blob);
-  const anchor = document.createElement("a");
-  anchor.href = url;
-  anchor.download = filename;
-  anchor.click();
-  URL.revokeObjectURL(url);
-};
-
 const toMarkdown = (worksheet: Worksheet) => {
   return `---\nartifact_id: "${worksheet.artifact_id}"\nartifact_version: "${worksheet.artifact_version}"\nworksheet_id: "${worksheet.worksheet_id}"\ntimestamp: "${worksheet.timestamp}"\nsystem_name: "${worksheet.system_name}"\n---\n\n# Burden budget worksheet\n\n## 1) System action\n${worksheet.system_action || ""}\n\n## 2) Worst-case error\n${worksheet.worst_case_error || ""}\n\n## 3) Who experiences harm\n${worksheet.harm_roles
     .map(
@@ -642,12 +634,20 @@ const printPdf = (worksheet: Worksheet) => {
   const printDocument = printWindow.document;
   printDocument.title = "Burden budget worksheet";
 
+  const rootStyle = getComputedStyle(document.documentElement);
+  const serifStack =
+    rootStyle.getPropertyValue("--serif").trim() ||
+    '"Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Charter, Georgia, serif';
+  const monoStack =
+    rootStyle.getPropertyValue("--mono").trim() ||
+    'ui-monospace, "SF Mono", Menlo, Consolas, monospace';
+
   const style = printDocument.createElement("style");
   style.textContent = `
       /* standalone print document: no theme stylesheet, so no tokens */
-      body { font-family: Arial, sans-serif; margin: 32px; font-size: 12px; }
-      h1 { font-size: 18px; margin-bottom: 12px; }
-      pre { white-space: pre-wrap; }
+      body { font-family: ${serifStack}; margin: 32px; font-size: 12px; color: #1c1917; line-height: 1.55; }
+      h1 { font-size: 18px; margin-bottom: 12px; letter-spacing: -0.015em; border-bottom: 1px solid #1e3a5f; padding-bottom: 6px; }
+      pre { font-family: ${monoStack}; white-space: pre-wrap; font-variant-numeric: tabular-nums; }
     `;
   printDocument.head.appendChild(style);
 
@@ -675,21 +675,21 @@ const handleExport = (format: string) => {
   const baseName = `burden-budget-worksheet-${worksheet.worksheet_id}`;
 
   if (format === "md") {
-    downloadFile(toMarkdown(worksheet), `${baseName}.md`, "text/markdown");
+    downloadFile(`${baseName}.md`, toMarkdown(worksheet), "text/markdown");
     updateStatus("Markdown file downloaded.");
     return;
   }
 
   if (format === "csv") {
-    downloadFile(toCsv(worksheet), `${baseName}.csv`, "text/csv");
+    downloadFile(`${baseName}.csv`, toCsv(worksheet), "text/csv");
     updateStatus("CSV file downloaded.");
     return;
   }
 
   if (format === "json") {
     downloadFile(
-      JSON.stringify(worksheet, null, 2),
       `${baseName}.json`,
+      JSON.stringify(worksheet, null, 2),
       "application/json",
     );
     updateStatus("JSON file downloaded.");

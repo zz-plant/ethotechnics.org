@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
-import { readdirSync, readFileSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { readFileSync } from "node:fs";
+
+import { walkFilesSync } from "../test/fs";
 
 /**
  * The participate page names one inbox, hello@ethotechnics.org. Publication
@@ -10,12 +11,9 @@ import { join } from "node:path";
  * security.txt publishes.
  */
 
-const walk = (dir: string): string[] =>
-  readdirSync(dir).flatMap((entry) => {
-    const path = join(dir, entry);
-    if (statSync(path).isDirectory()) return walk(path);
-    return /\.(astro|ts|tsx|json|mdx|txt)$/.test(path) ? [path] : [];
-  });
+const SOURCE_EXTENSIONS = [".astro", ".ts", ".tsx", ".json", ".mdx", ".txt"];
+
+const walk = (dir: string): string[] => walkFilesSync(dir, SOURCE_EXTENSIONS);
 
 const sources = [...walk("src"), ...walk("public")].filter(
   (file) => !file.endsWith("contact.test.ts"),

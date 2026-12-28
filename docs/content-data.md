@@ -54,7 +54,6 @@ pick it up from the `permalink`.
 2. Regenerate derived wrappers: `bun run content:generate`.
 3. Validate drift and content checks:
    - `bun run content:check`
-   - `bun run validate:json`
    - `bun run validate:glossary` (when glossary or mechanisms data changes)
 4. Commit both canonical JSON changes and generated wrapper updates.
 
@@ -165,7 +164,6 @@ say once which house word it corresponds to.
 
 - `bun run content:generate` refreshes derived `src/content/generated/*.generated.ts` files.
 - `bun run content:check` fails if generated wrappers are stale or edited manually.
-- `bun run validate:json` verifies every `src/content/*.json` file is valid JSON.
 - `bun run validate:glossary` enforces glossary uniqueness, validates glossary-to-library links, and
   checks that glossary resource URLs are valid.
 - `astro check` validates collection schemas in `src/content.config.ts`.

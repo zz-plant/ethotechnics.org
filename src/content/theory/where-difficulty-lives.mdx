@@ -4,7 +4,7 @@ description: "No system removes all difficulty. Design decides where it lives: i
 permalink: "/research/theory/where-difficulty-lives"
 eyebrow: "Theory"
 published: "2026-10-06"
-updated: "2026-12-03"
+updated: "2026-12-08"
 question: "Which layer of a system should absorb a given disturbance, and why does it so often reach a person instead?"
 lawRefs: ["III", "IV", "VII", "XII"]
 summary: "A burden that looks like a fact of life is often a placement. Coordination, memory, verification and error detection are functions someone has to perform. The design question is which layer performs them, and whether a human life is the right substrate."
@@ -14,17 +14,17 @@ import WhereDifficultyLivesDiagram from "../../components/WhereDifficultyLivesDi
 
 On a Friday afternoon, a clinic's scheduling system shows a referral as sent. A nurse notices that the specialist's office never received it, calls them, sends the form again, and books the appointment before going home. On Monday the clinic's dashboard records the referral as completed on time.
 
-Would this institution still look successful if the people around it stopped saving it from itself?
+The test is whether the institution would still look successful if the people around it stopped covering its errors.
 
 A hospital keeps delivering care, an office keeps processing claims, a team keeps meeting its targets, and the outcome is read as the institution's competence. Often part of it is the work of people who catch errors, chase referrals, re-enter data, absorb delays and remember what the system forgot. The institution records the outcome, and the work behind it goes unrecorded. The site's terms for this are [compensated performance](/glossary/compensated-performance) and the [falsified denominator](/glossary/compensated-performance). Once the work is seen, the burden can be treated as a placement, and a placement can be changed.
 
 ## From adaptation to allocation
 
-Critique often stops at the observation that people are carrying too much. Administrative burden research goes further: Pamela Herd and Donald Moynihan show that the burden is a policy choice. This essay takes the next question, why a burden sits with these people and not somewhere else in the system. Asked that way, the burden stops looking inevitable. The sequence runs from suffering, to a burden, to compensating work, to a function the system relies on, to the design choice that put the function there, and then to a target for redesign.
+Critique often stops at the observation that people are carrying too much. Administrative burden research goes further: Pamela Herd and Donald Moynihan show that the burden is a policy choice. The next question is why a burden sits with these people and not somewhere else in the system. Asked that way, the burden stops looking inevitable. The sequence runs from suffering, to a burden, to compensating work, to a function the system relies on, to the design choice that put the function there, and then to a target for redesign.
 
-No system can remove all difficulty. Each one decides where difficulty lives.
+No system removes all difficulty; each decides where the remaining difficulty falls.
 
-Interaction designers know a version of this as Tesler's law of conservation of complexity: some complexity cannot be removed, only moved between the software and its user. This essay applies it to institutions, where the move decides whose time and health pay for it.
+Interaction designers know a version of this as Tesler's law of conservation of complexity: some complexity cannot be removed, only moved between the software and its user. Applied to institutions, the move decides whose time and health pay for it.
 
 - A health system can put complexity in its own coordination or in the patient's life.
 - A software company can put it in product design or in users' workarounds.
@@ -32,15 +32,15 @@ Interaction designers know a version of this as Tesler's law of conservation of 
 - An employer can keep spare capacity or make workers absorb every fluctuation.
 - A safety system can be built to tolerate error or can depend on permanent human vigilance.
 
-Someone has to remember, coordinate, absorb uncertainty, detect errors, recover when a forecast fails and carry spare capacity. The question stops being how resilient people should become. It becomes which layer of the system should absorb this disturbance: the institution, its technology, or the person.
+Someone has to remember, coordinate, absorb uncertainty, detect errors, recover when a forecast fails and carry spare capacity. The question then shifts from how resilient people should become to which layer of the system should absorb this disturbance: the institution, its technology, or the person.
 
 ## Misplaced computation
 
 Much of what people do to get through an institution is computation done by hand. They integrate fragmented information, keep track of state across interactions, spot anomalies, reconcile rules that conflict, anticipate failures, handle exceptions, route problems to the right desk, settle ambiguous cases and remember what the institution forgets.
 
-A parent whose child sees three specialists keeps a spreadsheet of which clinic holds which test result, which one still needs the insurance letter, and which appointment depends on another. That spreadsheet is a database the institutions never built.
+A parent whose child sees three specialists keeps a spreadsheet of which clinic holds which test result, which one still needs the insurance letter, and which appointment depends on another. That spreadsheet does the work of a database the institutions never built.
 
-The work goes by other names: navigation, advocacy, professionalism, resilience, life admin. Functionally it is processing, misplaced computation being done inside human lives instead of by the institution whose structure generates it. Tiredness is only part of the problem. The architecture may be assigning tasks to the wrong subsystem.
+The work goes by other names: navigation, advocacy, professionalism, resilience, life admin. Functionally it is processing: computation done by people instead of by the institution whose structure generates it. Tiredness is part of the problem; the other part is that the architecture may assign tasks to the wrong subsystem.
 
 ## What looks natural, and what is designed
 
@@ -59,17 +59,17 @@ The work goes by other names: navigation, advocacy, professionalism, resilience,
 | The system is efficient                      | Costs shifted past the accounting boundary                          | Full-cost accounting and burden-adjusted measures                                 |
 | Failure is rare                              | Failures absorbed before they reach the metric                      | Counting near misses, compensating work and recovery labor                        |
 
-Several things usually treated as properties of people are partly properties of systems. Resilience depends on how much disturbance reaches a person. Demands on executive function depend on how many things a person must remember, sequence and check. Stress depends on unpredictability, reversibility and time pressure. The persistence a process requires depends on how many gates stand between a person and an outcome. Powerlessness depends on the distance between the person who meets a problem and the authority that could fix it. Even apparent competence is shaped this way: one person looks unusually capable because the environment demands heroic compensation, another looks incapable because it demands skills unrelated to the task.
+Several things usually treated as properties of people are partly properties of systems. Resilience depends on how much disturbance reaches a person. Demands on executive function depend on how many things a person must remember, sequence and check. Stress depends on unpredictability, reversibility and time pressure. The persistence a process requires depends on how many gates stand between a person and an outcome. Powerlessness depends on the distance between the person who meets a problem and the authority that could fix it. Even apparent competence is shaped this way: one person looks unusually capable because the environment demands unusual compensation, another looks incapable because it demands skills unrelated to the task.
 
 ## Productive and compensatory difficulty
 
-Removing all friction is not the goal. Some friction protects people, some redundancy is necessary, and some judgment cannot be automated away.
+Some friction should stay. Some of it protects people, some redundancy is necessary, and some judgment cannot be automated.
 
-**Productive difficulty** belongs to the activity itself: learning mathematics, raising a child, making a hard clinical judgment, making something new. Learning research has a name for one form of it, desirable difficulty, in which effort is part of how the skill is built. Some adaptation is productive in a second sense: it is mutual. Learning, cooperation, compromise, care and collective life all ask people to adjust to one another, and that adjustment is part of living with others, with no defect behind it.
+**Productive difficulty** belongs to the activity itself: learning mathematics, raising a child, making a hard clinical judgment, making something new. Learning research has a name for one form of it, desirable difficulty, in which effort is part of how the skill is built. Some adaptation is productive in a second sense: it is mutual. Learning, cooperation, compromise, care and collective life all ask people to adjust to one another, and that adjustment does not point to a design defect.
 
 **Compensatory difficulty** exists because the surrounding arrangement is badly built: entering the same data five times, spending hours finding out who has authority, correcting predictable errors, waiting at arbitrary gates, supplying coordination nobody else provides. Compensatory adaptation is the effort a person spends mainly because an arrangement failed to accommodate something it could have foreseen.
 
-Productive difficulty is worth keeping. Compensatory difficulty is a [workaround](/glossary/exception-learning) the institution has made routine, and it is the target. Institutions have an interest in drawing the line in their own favor, by presenting the limits of a budget as the limits of the world. The essay on [adaptive capacity](/research/theory/the-consumption-of-adaptive-capacity#genuine-versus-manufactured-necessity) gives the test for when an institution may demand the effort anyway: whether the necessity behind it is genuine or manufactured.
+Productive difficulty is worth keeping. Compensatory difficulty is a [workaround](/glossary/exception-learning) the institution has made routine, and it is the target. Institutions have an interest in drawing the line in their own favor, by presenting budget limits as fixed constraints. The essay on [adaptive capacity](/research/theory/the-consumption-of-adaptive-capacity#genuine-versus-manufactured-necessity) gives the test for when an institution may demand the effort anyway: whether the necessity behind it is genuine or manufactured.
 
 ## The responsibility line is a design decision
 
@@ -83,7 +83,7 @@ Move the line toward the institution's side and the person compensates more. Mov
 
 ## Where the control loop breaks
 
-Who observes the failure? Who lives with its consequence? Who has the information to diagnose it? Who has the authority to intervene? Who pays for the correction? When those are different people, the institution has a feedback problem, the condition [insulation](/research/theory/insulation) describes.
+Five roles matter: who observes the failure, who lives with its consequence, who has the information to diagnose it, who has the authority to intervene, and who pays for the correction. When those are different people, the institution has a feedback problem, the condition [insulation](/research/theory/insulation) describes.
 
 In the clinic from the opening, the nurse saw the lost referral and paid for it with an extra hour. The authority to change the workflow that lost it sat with managers who saw only the dashboard.
 
@@ -91,7 +91,7 @@ The usual response to a bad outcome is to compensate the person harmed. The rede
 
 ## Redesign keeps the function and changes who performs it
 
-The aim is not to abolish the functions people are performing. The patient coordinating five specialists is doing necessary work. Coordination stays. What changes is who does it and how. The nurse who catches errors is doing quality control. Quality control stays, built into the process instead of resting on permanent vigilance. The applicant proving eligibility is doing verification. Verification stays, and the question becomes whether the institution already holds the information and can carry the burden itself.
+The functions people perform are usually necessary. The patient coordinating five specialists is doing necessary work. Coordination stays. What changes is who does it and how. The nurse who catches errors is doing quality control. Quality control stays, built into the process instead of resting on permanent vigilance. The applicant proving eligibility is doing verification. Verification stays, and the question becomes whether the institution already holds the information and can carry the burden itself.
 
 Redesign has a sequence. Identify an avoidable burden. Name the function it performs. Design a mechanism that performs the function better. Move the function upstream to the layer with the capacity and the authority to perform it. Then retire the human compensation, and check that it does not reappear somewhere else.
 
@@ -99,7 +99,7 @@ Redesign has a sequence. Identify an avoidable burden. Name the function it perf
 
 ## A system should not rely on people to cover predictable failures
 
-"People should not have to work this hard" can sound sentimental, and it is easy to dispute. The same point stated as a requirement is harder to wave away: a system should not rely on costly human compensation for failure modes that are predictable, recurring and could be engineered out.
+"People should not have to work this hard" can sound sentimental, and it is easy to dispute. The same point stated as a requirement is harder to dismiss: a system should not rely on costly human compensation for failure modes that are predictable, recurring and could be engineered out.
 
 Stated as a design objective, the aim is to minimize compulsory adaptation, coordination burden, vigilance burden, irreversible error, unnecessary switching cost and recovery labor, and to maximize reversibility, observability, corrective authority, institutional memory, usable exit, and slack held for genuine uncertainty. The constraints are that agency, useful human judgment and the capacity to respond to the unexpected are preserved at an acceptable cost.
 
@@ -127,7 +127,7 @@ Treating a burden as part of life protects the arrangement that produces it, bec
 
 The weak form fits inside human-centered design, accessibility, human factors and administrative-burden reduction, and it asks good questions. It leaves the architecture in place. A weak intervention makes prior authorization easier to navigate. A strong one asks why a patient or clinician is doing coordination work that insurer fragmentation created. A weak intervention improves the appeals portal. A strong one asks why correction comes after the fact, at the claimant's cost and initiative, instead of being built into the original decision.
 
-The maximal form brings in power, and it is where this site's argument about [dependence without standing](/research/theory/dependence-without-standing) lives. A person who carries the burden, lacks the authority to remove its cause, and whose coping hides the failure is in a relation of domination, in the sense republican political theory gives the word. In its strongest form: an institution is badly designed when its apparent competence depends on consuming human adaptability it neither measures, replenishes, nor lets people withhold.
+The maximal form brings in power, and it connects to this site's argument about [dependence without standing](/research/theory/dependence-without-standing). A person who carries the burden, lacks the authority to remove its cause, and whose coping hides the failure is in a relation of domination, in the sense republican political theory gives the word. In its strongest form: an institution is badly designed when its apparent competence depends on consuming human adaptability it neither measures, replenishes, nor lets people withhold.
 
 ## Burden-adjusted value
 
@@ -145,4 +145,4 @@ An arrangement creates value by producing goods and capabilities and by reducing
 
 A control loop in which the person who sees the failure cannot act on it has decoupled evidence from authority, which [Law III](/standards/laws#law-iii) requires to stay coupled. Moving a function upstream is how an institution meets the correction obligation that [Law IV](/standards/laws#law-iv) attaches to every consequential delegation, instead of passing it to the people it serves. The people performing compensating work are the first to know where the responsibility line sits and the last to be asked, and [Law VII](/standards/laws#law-vii) gives error-bearing parties standing proportional to their exposure. A system that runs on unrecorded compensation can also erase the evidence a challenge would need, and [Law XII](/standards/laws#law-xii) holds that no system may erase the conditions of its own contestability.
 
-Many institutions have solved their own complexity problem by exporting it into people's lives. Redesign means pulling that complexity back inside the parts of the system with the capacity and the authority to manage it, and keeping human adaptability for the uncertainty no design can remove.
+Many institutions have handled their own complexity by moving it onto the people they serve. Redesign means moving that complexity back into the parts of the system with the capacity and the authority to manage it, and keeping human adaptability for the uncertainty no design can remove.

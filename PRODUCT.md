@@ -48,7 +48,8 @@ drafts.
 - The homepage introduces the argument, illustrates correction with Robodebt, separates theory,
   draft requirements, and record checks, and retains the self-test, reader routes, and correction
   information. The owner requested a substantial revamp on 2026-11-21 and requested completion
-  on 2026-11-27, explicitly overriding maintenance.
+  on 2026-11-27, explicitly overriding maintenance. On 2026-12-22 the owner asked for the
+  version that opens on Robodebt, then the self-test, with the benchmarks after them.
 - Claims must stay inside the evidence. No invented adoption, customers, benchmarks, or response
   times.
 - The repository is in maintenance mode; this redesign is an explicit owner override.

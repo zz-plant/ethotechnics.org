@@ -375,7 +375,7 @@ export const healthcareCases: PillarCase[] = [
     learningOutcome: {
       verdict: "partial",
       finding:
-        "The manufacturer accepted the finding and began work on the label that produced the bias. That work reaches the rule and not just the cases. The record stops there. No record shows whether the revised score is in use or what happened to patients scored by the old one.",
+        "The manufacturer accepted the finding and began work on the label that produced the bias. That work reaches the rule and not only the cases. The record stops there. No record shows whether the revised score is in use or what happened to patients scored by the old one.",
     },
     theMissingRecord:
       "Error rates by population, computed on a declared cadence from records the operator already holds (STD-06 §2.4). The disparity was in the data the score ran on. It took outside researchers to compute it.",

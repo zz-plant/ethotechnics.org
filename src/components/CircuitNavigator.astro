@@ -366,7 +366,7 @@ const openCircuit = circuits.find((c) => c.id === "open-circuit")!;
       id="panel-closed-circuit"
       role="tabpanel"
       aria-labelledby="tab-closed-circuit"
-      class="circuit-card circuit-card--closed"
+      class="figure-card circuit-card circuit-card--closed"
       data-panel="closed"
     >
       <div class="circuit-card__header">
@@ -422,7 +422,7 @@ const openCircuit = circuits.find((c) => c.id === "open-circuit")!;
       id="panel-open-circuit"
       role="tabpanel"
       aria-labelledby="tab-open-circuit"
-      class="circuit-card circuit-card--open circuit-card--hidden"
+      class="figure-card circuit-card circuit-card--open circuit-card--hidden"
       data-panel="open"
     >
       <div class="circuit-card__header">
@@ -686,7 +686,7 @@ const openCircuit = circuits.find((c) => c.id === "open-circuit")!;
   }
 
   .circuit-navigator__svg .circuit-node__title {
-    font-size: 13px;
+    font-size: var(--text-sm);
     font-weight: 600;
     fill: var(--text);
   }
@@ -696,12 +696,12 @@ const openCircuit = circuits.find((c) => c.id === "open-circuit")!;
   }
 
   .circuit-navigator__svg .circuit-node__sub {
-    font-size: 11px;
+    font-size: var(--text-xs);
     fill: var(--muted);
   }
 
   .circuit-navigator__svg .circuit-node__note {
-    font-size: 10px;
+    font-size: var(--text-xs);
     font-weight: 600;
     fill: var(--status-danger);
   }
@@ -719,15 +719,15 @@ const openCircuit = circuits.find((c) => c.id === "open-circuit")!;
   }
 
   .circuit-navigator__svg .circuit-badge__text {
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 600;
     fill: #ffffff;
   }
 
   .circuit-navigator__svg .circuit-formula {
-    font-size: 13px;
+    font-size: var(--text-sm);
     font-weight: 600;
-    font-family: ui-monospace, monospace;
+    font-family: var(--mono);
     fill: var(--text);
   }
 
@@ -735,14 +735,15 @@ const openCircuit = circuits.find((c) => c.id === "open-circuit")!;
     display: none;
   }
 
+  @media (max-width: 640px) {
+    .circuit-navigator__svg {
+      min-width: 680px;
+    }
+  }
+
   /* Panels */
   .circuit-card {
     background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    padding: var(--space-5);
-    display: grid;
-    gap: var(--space-4);
   }
 
   .circuit-card--hidden {

@@ -34,6 +34,41 @@ describe("calculateBurdenModel", () => {
     expect(values.every((value) => value === 5)).toBe(true);
   });
 
+  it("gives each driver the points the index drops when it is set to zero", () => {
+    const ratings: BurdenRatings = {
+      interruptions: 8,
+      handoffs: 4,
+      tooling: 7,
+      runbooks: 3,
+      incidents: 5,
+      coverage: 6,
+      "decision-debt": 9,
+    };
+    const result = calculateBurdenModel(ratings);
+
+    expect(result.burdenIndex).toBe(60);
+    expect(result.hotspots[0].id).toBe("interruptions");
+    expect(result.hotspots[0].reliefEstimate).toBe(14);
+
+    for (const scenario of [ratings, ...[1, 5, 10].map(withUniformRating)]) {
+      const before = calculateBurdenModel(scenario);
+      for (const hotspot of before.hotspots) {
+        const after = calculateBurdenModel({ ...scenario, [hotspot.id]: 0 });
+        expect(hotspot.reliefEstimate).toBe(
+          before.burdenIndex - after.burdenIndex,
+        );
+      }
+    }
+  });
+
+  it("offers no points from drivers already at zero", () => {
+    const result = calculateBurdenModel(withUniformRating(0));
+
+    expect(result.hotspots.map((hotspot) => hotspot.reliefEstimate)).toEqual([
+      0, 0, 0,
+    ]);
+  });
+
   it("handles NaN, negative, and out-of-bound ratings without producing NaN", () => {
     const badRatings: BurdenRatings = {
       ...withUniformRating(NaN),

@@ -102,10 +102,10 @@ export type DiagnosticsContent = PageWithPermalink &
 export const diagnosticsContent: DiagnosticsContent = {
   pageTitle: "Diagnostic tools for automated decisions — Ethotechnics",
   pageDescription:
-    "Self-serve diagnostics that take one workflow, record stream, or set of figures and return a scored readout to file with the decision it informs.",
+    "Self-serve diagnostics for people running an automated system, the auditors who check it, and the people it decides about: scored readouts you can file.",
   permalink: "/diagnostics",
   published: "2025-12-03T00:00:00Z",
-  updated: "2026-10-01T00:00:00Z",
+  updated: "2026-12-23T00:00:00Z",
   publication: {
     authors: [
       {
@@ -116,12 +116,18 @@ export const diagnosticsContent: DiagnosticsContent = {
     ],
     contact: "hello@ethotechnics.org",
     published: "2025-12-03T00:00:00Z",
-    updated: "2026-10-02T00:00:00Z",
-    version: "v1.6.0",
+    updated: "2026-12-23T00:00:00Z",
+    version: "v1.6.1",
     doi: "Pending Zenodo deposit",
     archiveUrl:
       "https://web.archive.org/web/*/https://ethotechnics.org/diagnostics",
     changelog: [
+      {
+        version: "v1.6.1",
+        date: "2026-12-23",
+        summary:
+          "Corrected the points beside each hotspot in the workload modeler. They now equal the drop in the burden index when that driver is rated zero. Earlier versions gave a higher figure, on the page and in copied memos and JSON exports.",
+      },
       {
         version: "v1.6.0",
         date: "2026-10-02",
@@ -401,7 +407,7 @@ export const diagnosticsContent: DiagnosticsContent = {
         ],
         rubric: [
           "Level 0: every record validates, with as_of kept apart from recorded_at.",
-          "Level 1: Level 0, and nothing edited — every record hashed, and chained through prior_hash.",
+          "Level 1: Level 0, and nothing edited. Every record is hashed and chained through prior_hash.",
           "Level 2: Level 1, and beliefs, authorizations, and actions carry invalidated_by, with every discrepancy answered inside its clock.",
           "Level 3: Level 2, and standing declared on every record, with at least one objection accepted and answered.",
         ],
@@ -526,7 +532,7 @@ export const diagnosticsContent: DiagnosticsContent = {
         scoringLogic: [
           "Burden index = weighted sum of the ratings over the maximum possible, as a score out of 100. Below 35 is Healthy, below 70 is Watch, and 70 or more is Overloaded.",
           "Hotspots are the three drivers with the highest weighted scores.",
-          "Each driver shows a relief estimate, scaled from its rating and weight and capped at 30 points.",
+          "Each hotspot shows a relief estimate: the points the burden index would drop if that driver were rated zero.",
         ],
       },
       validation: {
@@ -668,7 +674,7 @@ export const diagnosticsContent: DiagnosticsContent = {
           "Counting the appeals queue as corrective capacity when it resolves cases and changes nothing upstream.",
           "Reading workarounds as resilience, and scaling the system on staff quietly covering for it.",
           "Reading a high score as missing information when the institution already has the numbers. Where it holds sole authority and has priced and declined a fix, better measurement will not change the outcome.",
-          "Using model metrics — accuracy, retraining — as evidence of corrective capacity.",
+          "Using model metrics, such as accuracy or retraining, as evidence of corrective capacity.",
           "Treating human compensation as a free operational buffer: measuring observed throughput without subtracting the manual exception repair that keeps the metrics green.",
           "Staff repairs keep errors out of system reports, so the reports understate the work needed to keep the workflow running.",
           "Praising staff for handling errors while leaving the software or rule defects that cause them unaddressed.",

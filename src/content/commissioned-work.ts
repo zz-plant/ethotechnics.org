@@ -47,8 +47,20 @@ export const commissionedWork = {
   /** The subject kanav.net puts on its own advisory mail links. */
   subject: "Advisory or fractional engagement",
   focus:
-    "Whether a healthcare AI system can be stopped, overridden, and reversed",
+    "Whether a healthcare AI system can be stopped, overridden, reversed, and taken through approval",
   clients: "health plans, healthcare AI companies, and investors",
+  /**
+   * The production-side work, added 2026-12-25. A buyer wants to ship, not
+   * only to hear what is wrong; name the concrete controls a team leaves with.
+   */
+  productionNote:
+    "The work helps a team ship: when the system should abstain, who can halt it and how, how overrides are instrumented and counted, and the approval record a hospital risk committee asks for.",
+  /**
+   * Reviews can stand alone or continue into broader product work. Added
+   * 2026-12-25 so a founder does not read the short formats as the only offer.
+   */
+  continuation:
+    "A review can stand alone or continue into fractional product leadership or a founding product partnership on kanav.net.",
   offers: [
     {
       name: "Safeguards review",

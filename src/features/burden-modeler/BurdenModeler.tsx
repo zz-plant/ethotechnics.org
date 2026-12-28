@@ -1,5 +1,11 @@
 import { useMemo, useState } from "react";
 import { commissionedWork } from "../../content/commissioned-work";
+import { copyText } from "../../utils/clipboard";
+import {
+  downloadFile,
+  isoDateStamp,
+  slugifyFilename,
+} from "../../utils/download";
 import { ActionIcon } from "../action-icon/ActionIcon";
 import {
   burdenCategories,
@@ -66,9 +72,48 @@ const buildSnapshot = (
   results,
 });
 
+const buildMarkdownMemo = (
+  scenario: string,
+  results: ReturnType<typeof calculateBurdenModel>,
+) => {
+  const date = new Date().toISOString().slice(0, 10);
+  const name = scenario.trim() || "Scenario";
+  const categoryLines = results.categoryScores
+    .map(
+      (cat) => `- **${cat.label}:** ${cat.value}% (${deltaLabel(cat.delta)})`,
+    )
+    .join("\n");
+  const hotspotLines = results.hotspots
+    .map((hotspot, index) => {
+      const mitigations = hotspot.mitigations
+        .map((item) => `  - ${item}`)
+        .join("\n");
+      return `${index + 1}. **${hotspot.label}** — rating ${hotspot.rating}/${MAX_DRIVER_SCORE} (${descriptorForRating(hotspot.rating)} load; -${hotspot.reliefEstimate} index ${hotspot.reliefEstimate === 1 ? "pt" : "pts"} if eliminated)\n${mitigations}`;
+    })
+    .join("\n");
+
+  return [
+    `# Workload burden readout: ${name}`,
+    "",
+    `- **Date:** ${date}`,
+    `- **Burden index:** ${results.burdenIndex}/100 (${burdenLevelCopy[results.burdenLevel].label})`,
+    `- **Assessment:** ${burdenLevelCopy[results.burdenLevel].description}`,
+    "",
+    "## Category breakdown",
+    categoryLines,
+    "",
+    "## Top hotspots and mitigations",
+    hotspotLines,
+    "",
+    "---",
+    "Generated locally with Ethotechnics Workload Modeler (https://ethotechnics.org/diagnostics/burden-modeler). Scores reflect team ratings, not an external audit.",
+  ].join("\n");
+};
+
 export function BurdenModeler() {
   const [scenario, setScenario] = useState("Baseline");
   const [ratings, setRatings] = useState<BurdenRatings>(buildDefaultRatings());
+  const [copiedMemo, setCopiedMemo] = useState(false);
 
   const results = useMemo(() => calculateBurdenModel(ratings), [ratings]);
   const averageRating = useMemo(() => {
@@ -105,19 +150,28 @@ export function BurdenModeler() {
   };
   const exportSnapshot = () => {
     const snapshot = buildSnapshot(scenario || "Scenario", ratings, results);
-    const fileSafeScenario = (scenario || "scenario")
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-");
-    const timestamp = new Date().toISOString().slice(0, 10);
-    const blob = new Blob([JSON.stringify(snapshot, null, 2)], {
-      type: "application/json",
-    });
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement("a");
-    anchor.href = url;
-    anchor.download = `burden-snapshot-${fileSafeScenario}-${timestamp}.json`;
-    anchor.click();
-    URL.revokeObjectURL(url);
+    downloadFile(
+      `burden-snapshot-${slugifyFilename(scenario || "scenario")}-${isoDateStamp()}.json`,
+      JSON.stringify(snapshot, null, 2),
+      "application/json",
+    );
+  };
+  const copyMarkdownMemo = async () => {
+    const memo = buildMarkdownMemo(scenario, results);
+    if (await copyText(memo)) {
+      setCopiedMemo(true);
+      setTimeout(() => setCopiedMemo(false), 2500);
+    } else {
+      downloadMarkdownMemo();
+    }
+  };
+  const downloadMarkdownMemo = () => {
+    const memo = buildMarkdownMemo(scenario, results);
+    downloadFile(
+      `burden-memo-${slugifyFilename(scenario || "scenario")}-${isoDateStamp()}.md`,
+      memo,
+      "text/markdown;charset=utf-8",
+    );
   };
 
   return (
@@ -164,11 +218,6 @@ export function BurdenModeler() {
                 type="button"
                 className={`button ghost button--compact ${confirmReset ? "button--warning" : ""}`}
                 onClick={handleResetClick}
-                style={
-                  confirmReset
-                    ? { borderColor: "var(--accent)", color: "var(--accent)" }
-                    : {}
-                }
               >
                 {confirmReset ? "Confirm reset" : "Reset inputs"}
               </button>
@@ -331,14 +380,35 @@ export function BurdenModeler() {
               ))}
             </div>
 
-            <button
-              type="button"
-              className="button ghost button--compact"
-              onClick={exportSnapshot}
-            >
-              <ActionIcon action="download" />
-              Export JSON
-            </button>
+            <div className="actions">
+              <button
+                type="button"
+                className="button ghost button--compact"
+                aria-live="polite"
+                onClick={() => {
+                  void copyMarkdownMemo();
+                }}
+              >
+                <ActionIcon action="copy" />
+                {copiedMemo ? "Copied memo" : "Copy Markdown memo"}
+              </button>
+              <button
+                type="button"
+                className="button ghost button--compact"
+                onClick={downloadMarkdownMemo}
+              >
+                <ActionIcon action="download" />
+                Download .md
+              </button>
+              <button
+                type="button"
+                className="button ghost button--compact"
+                onClick={exportSnapshot}
+              >
+                <ActionIcon action="download" />
+                Export JSON
+              </button>
+            </div>
           </div>
 
           <div className="result-card">
@@ -414,8 +484,9 @@ export function BurdenModeler() {
                   </div>
                   <div className="hotspot__relief">
                     <span className="badge badge--ghost">
-                      {hotspot.reliefEstimate} index points if this driver were
-                      zero (a formula, not an observed change)
+                      {hotspot.reliefEstimate} index{" "}
+                      {hotspot.reliefEstimate === 1 ? "point" : "points"} if
+                      this driver were zero (a formula, not an observed change)
                     </span>
                     <span className="muted small">
                       {categoryDescription(hotspot.category)}

@@ -143,7 +143,7 @@ export const theoryTaxonomy: TheoryQuestionEntry[] = [
     question:
       "When automation removes the handoffs and reviews that used to catch errors, what has to be built to catch them instead?",
     safeguard: "Evidence",
-    mechanism: "Loss of informal error detection when streamlining workflows",
+    mechanism: "Loss of informal error detection when cutting workflow steps",
     domain: "Delivery",
   },
   {

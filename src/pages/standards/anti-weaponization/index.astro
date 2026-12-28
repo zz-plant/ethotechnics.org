@@ -102,7 +102,7 @@ const releaseGateBinding = `Release gate checklist (AW-01\u2013AW-04)
       {
         constraints.map((constraint) => (
           <li id={constraint.id}>
-            <strong>{constraint.id}</strong> — {constraint.title}
+            <strong>{constraint.id}</strong>: {constraint.title}
             <br />
             <span class="muted">{constraint.detail}</span>
           </li>
@@ -122,7 +122,7 @@ const releaseGateBinding = `Release gate checklist (AW-01\u2013AW-04)
       {
         evidenceRequirements.map((item) => (
           <li>
-            <strong>{item.id}</strong> —{" "}
+            <strong>{item.id}</strong>:{" "}
             <span class="muted">{item.evidence}</span>
           </li>
         ))

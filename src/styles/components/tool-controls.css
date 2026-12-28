@@ -1,0 +1,82 @@
+/* Shared controls for the interactive diagnostics and the eval runner.
+   Imported by diagnostics.css and evalRunner.css so a class used on those
+   pages resolves there, not only on the page whose component first defined it. */
+@layer components {
+  .input {
+    width: 100%;
+    min-height: 44px;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--interactive-border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: var(--text-sm);
+    line-height: 1.4;
+    box-shadow: var(--card-inner-highlight);
+  }
+
+  .input:focus-visible {
+    outline: var(--focus-outline);
+    outline-offset: 2px;
+    border-color: var(--accent);
+    box-shadow: var(--focus-ring);
+  }
+
+  textarea.input {
+    min-height: 3rem;
+    resize: vertical;
+  }
+
+  .input-card {
+    background: var(--surface-raised);
+    border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+    border-radius: var(--radius-lg);
+    padding: var(--space-container);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .input-card__label {
+    font-weight: 600;
+  }
+
+  .badge {
+    background: var(--accent);
+    border-radius: var(--radius-pill);
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--text-sm);
+    color: white;
+    font-weight: 600;
+  }
+
+  .badge--ghost {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .badge--warning {
+    background: color-mix(in srgb, var(--status-warning) 14%, var(--surface));
+    border: 1px solid
+      color-mix(in srgb, var(--status-warning) 45%, var(--border));
+    color: var(--status-warning-deep);
+  }
+
+  .metric {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+  }
+}

@@ -111,7 +111,7 @@ export const navSections: NavSection[] = [
         href: "/measurement-tiers",
         label: "Measurement tiers",
         description:
-          "Numbers to report, such as time to halt, the proof each needs, and how it is gamed",
+          "Metrics to report (such as time to halt), the evidence each requires, and how teams game them",
       },
       {
         href: "/validators",
@@ -131,7 +131,7 @@ export const navSections: NavSection[] = [
     // the five slots stay tools while /diagnostics stays one click away.
     href: "/diagnostics",
     description:
-      "Ordered by what you bring: a workflow, workload ratings, a decision log, the decision your system makes, or a decision made about you.",
+      "Pick a tool by what you have: a workflow, workload ratings, a decision log, a system type, or a decision made about you.",
     links: [
       {
         href: "/diagnostics/delegation-audit",
@@ -160,7 +160,7 @@ export const navSections: NavSection[] = [
         href: "/diagnostics/self-defense-tools",
         label: "Self-defense checks",
         description:
-          "Bring a decision made about you: can it be challenged, can an appeal change the outcome, and who can reverse it",
+          "Bring a decision made about you: can you challenge it, can an appeal change the outcome, and who can reverse it?",
       },
     ],
   },
@@ -185,7 +185,7 @@ export const navSections: NavSection[] = [
         href: "/explainers",
         label: "Explainers",
         description:
-          "One idea per page, with a made-up case and what to look for in a real system",
+          "One idea per page, with a worked example and what to look for in a real system",
       },
       {
         href: "/casebook",

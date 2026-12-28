@@ -626,8 +626,6 @@ export const createEvalsResponse = () =>
       href: `/evals/${suite.slug}`,
       testCount: evalTestCases.filter((tc) => tc.suiteId === suite.id).length,
       refs: [...suite.standardRefs, ...suite.glossaryRefs],
-      deprecated_by: null,
-      supersedes: [],
     })),
     permalink: evalsContent.permalink,
     release: releaseInfo,
@@ -643,6 +641,13 @@ export const createInstitutionalBenchmarksResponse = () =>
     benchmarks: institutionalBenchmarksContent.benchmarks.map((benchmark) => ({
       ...benchmark,
       href: `${institutionalBenchmarksContent.permalink}#${benchmark.id}`,
+    })),
+    empiricalRuns: institutionalBenchmarksContent.empiricalRuns,
+    sampleTranscripts: institutionalBenchmarksContent.sampleTranscripts,
+    crosswalk: institutionalBenchmarksContent.crosswalk,
+    uncovered: institutionalBenchmarksContent.uncovered.map((property) => ({
+      ...property,
+      href: `${institutionalBenchmarksContent.permalink}#${property.id}`,
     })),
     commands: institutionalBenchmarksContent.commands,
   });
@@ -666,8 +671,6 @@ export const createEvalTestCasesResponse = () =>
       relatedGlossaryTerms: tc.relatedGlossaryTerms,
       href: `/evals/${evalsContent.suites.find((s) => s.id === tc.suiteId)?.slug ?? ""}`,
       refs: [...tc.relatedStandardRefs, ...tc.relatedGlossaryTerms],
-      deprecated_by: null,
-      supersedes: [],
     })),
     permalink: evalsContent.permalink,
     release: releaseInfo,

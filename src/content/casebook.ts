@@ -1,5 +1,6 @@
 import data from "../data/casebook.json" with { type: "json" };
 import { standardClauses, standardsContent } from "./standards";
+import type { SafeguardId } from "./safeguards";
 import type { PageWithPermalink, PublishedContent } from "./types";
 import { z } from "zod";
 
@@ -15,13 +16,7 @@ import { z } from "zod";
  * that finds every deployment guilty discriminates nothing.
  */
 
-export type StateVariableId =
-  | "capability"
-  | "authority"
-  | "evidence"
-  | "dependency"
-  | "standing"
-  | "correction";
+export type StateVariableId = SafeguardId;
 
 export type LawId =
   | "I"
@@ -148,7 +143,7 @@ export type Case = PublishedContent & {
    * displayed text; this number only sets a bar's length.
    */
   timeToHaltDays: number;
-  /** Who made the halt happen. Almost never the operator. */
+  /** Who made the halt happen. Rarely the operator, and never unprompted. */
   haltedBy: string;
   /**
    * Who absorbed the system's errors while it ran, and how: the error-bearing
@@ -386,20 +381,24 @@ const dataSchema = z.object({
 });
 
 // haltSpan notes carried from the hand-written literal:
-// - robodebt: launch month (Jul 2016, timeline) to the Federal Court consent
-//   orders (27 Nov 2019, sources). The launch day is not in the record.
-// - toeslagenaffaire: approximate — the period says "roughly 2012", so the
-//   start is a year only. The end is the Council of State's reversal
-//   (23 Oct 2019, sources), the first halt `haltedBy` names.
-// - post-office-horizon: approximate — the rollout is dated to 1999 only. The
-//   end is the Horizon Issues judgment in Bates (16 Dec 2019, sources), the
-//   first step in `haltedBy`; the Court of Appeal and the 2024 Act came later.
+// - robodebt: the Federal Court's start, "on about 1 July 2015" (Prygodicz
+//   No 2, para 36), to the Amato consent orders (27 Nov 2019). The online
+//   version came in July 2016, and the government had said on 19 Nov 2019 that
+//   averaging alone would stop.
+// - toeslagenaffaire: the month the risk model went into use (Apr 2013, State
+//   Secretary's letter, Kamerstuk 31 066 nr. 923) to the Council of State's
+//   reversal (23 Oct 2019). The all-or-nothing rule is older (2009), and the
+//   model was last used in November 2019.
+// - post-office-horizon: rollout from "about September 1999" (inquiry volume 1,
+//   para 1.1; the Bates judgment says 2000) to the Horizon Issues judgment in
+//   Bates (16 Dec 2019), the first step in `haltedBy`; the Court of Appeal and
+//   the 2024 Act came later, and the software stayed in use.
 // - ofqual-2020-grades: results issued 13 Aug 2020; teachers' grades restored
-//   17 Aug 2020.
-// - apple-card: approximate, and a lower bound — the first reports are dated
-//   Nov 2019 only, and the policy change is dated 2021 only. The end used is
-//   the regulator's report (23 Mar 2021, sources), which the change followed,
-//   so the bar runs about sixteen months against the prose's seventeen.
+//   17 Aug 2020, on a decision Ofqual's board took the evening before.
+// - apple-card: the first public complaints (7 Nov 2019, regulator's report) to
+//   the last policy change, joint accounts for spouses (announced 20 Apr 2021),
+//   which is the prose's seventeen months. The model was never halted. The
+//   regulator had reported four weeks earlier (23 Mar 2021).
 const parsed = dataSchema.parse(data);
 
 export const stateVariables: StateVariable[] = parsed.stateVariables;
@@ -426,7 +425,7 @@ function partialDateToUtc(value: string): number {
 
 export const casesBySlug = new Map(cases.map((entry) => [entry.slug, entry]));
 
-/** Verdict counts per variable across the casebook, for the failure chart. */
+/** Verdict counts per variable across the casebook, for the grid on the hub. */
 export function verdictTally(
   entries: Case[] = cases,
 ): Record<StateVariableId, Record<Verdict, number>> {
@@ -442,6 +441,32 @@ export function verdictTally(
     }
   }
   return tally;
+}
+
+/**
+ * The casebook's one order, shared by every figure that sets the scores side by
+ * side: safeguards and cases with the most "held" first, then the fewest
+ * "failed". A new case finds its own place.
+ */
+export function stateVariablesByScore(
+  entries: Case[] = cases,
+): StateVariable[] {
+  const tally = verdictTally(entries);
+  return [...stateVariables].sort(
+    (a, b) =>
+      tally[b.id].held - tally[a.id].held ||
+      tally[a.id].failed - tally[b.id].failed,
+  );
+}
+
+export function casesByScore(entries: Case[] = cases): Case[] {
+  const count = (entry: Case, verdict: Verdict) =>
+    entry.findings.filter((finding) => finding.verdict === verdict).length;
+  return [...entries].sort(
+    (a, b) =>
+      count(b, "held") - count(a, "held") ||
+      count(a, "failed") - count(b, "failed"),
+  );
 }
 
 /** STD-02 publishes articles; the other cited standards expose a clause register. */

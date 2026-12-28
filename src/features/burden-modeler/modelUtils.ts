@@ -25,12 +25,10 @@ const burdenLevelForIndex = (
   return "Overloaded";
 };
 
-const reliefEstimate = (rating: number, weight: number) => {
-  const ceiling = 30;
-  return Math.min(
-    ceiling,
-    Math.round((rating / MAX_DRIVER_SCORE) * weight * 10 + 6),
-  );
+const indexFor = (weightedScores: number[], maxWeightedScore: number) => {
+  if (maxWeightedScore <= 0) return 0;
+  const sum = weightedScores.reduce((total, score) => total + score, 0);
+  return Math.min(100, Math.max(0, Math.round((sum / maxWeightedScore) * 100)));
 };
 
 export const buildDefaultRatings = (): BurdenRatings => {
@@ -49,38 +47,27 @@ export const calculateBurdenModel = (
   );
   const maxWeightedScore = totalWeight * MAX_DRIVER_SCORE;
 
-  const driverScores: DriverScore[] = burdenDrivers.map((driver) => {
-    const rating = clampRating(ratings[driver.id] ?? 0);
-    const weightedScore = rating * driver.weight;
+  const weightedScores = burdenDrivers.map(
+    (driver) => clampRating(ratings[driver.id] ?? 0) * driver.weight,
+  );
+  const burdenIndex = indexFor(weightedScores, maxWeightedScore);
 
-    return {
-      id: driver.id,
-      label: driver.label,
-      category: driver.category,
-      rating,
-      weightedScore,
-      reliefEstimate: reliefEstimate(rating, driver.weight),
-      mitigations: driver.mitigations,
-    };
-  });
-
-  const burdenIndex =
-    maxWeightedScore > 0
-      ? Math.min(
-          100,
-          Math.max(
-            0,
-            Math.round(
-              (driverScores.reduce(
-                (sum, driver) => sum + driver.weightedScore,
-                0,
-              ) /
-                maxWeightedScore) *
-                100,
-            ),
-          ),
-        )
-      : 0;
+  const driverScores: DriverScore[] = burdenDrivers.map((driver, position) => ({
+    id: driver.id,
+    label: driver.label,
+    category: driver.category,
+    rating: clampRating(ratings[driver.id] ?? 0),
+    weightedScore: weightedScores[position],
+    // The index as rated, less the index with this driver at zero, so the
+    // figure matches what the reader sees on moving the slider to zero.
+    reliefEstimate:
+      burdenIndex -
+      indexFor(
+        weightedScores.map((score, index) => (index === position ? 0 : score)),
+        maxWeightedScore,
+      ),
+    mitigations: driver.mitigations,
+  }));
 
   const rawCategoryScores = burdenCategories.map<
     Omit<CategoryScore, "delta" | "isImbalanced">

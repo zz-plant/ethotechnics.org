@@ -1,15 +1,23 @@
+import { copyText } from "../utils/clipboard";
+
 (() => {
   /* theme toggle & dynamic meta theme-color */
+  // The page sets the two colors (BaseLayout's themeColor); a stored choice
+  // that differs from the system's takes the other one.
+  const themeMetas = [
+    ...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]'),
+  ];
+  const themeColorFor = (scheme: string) =>
+    themeMetas.find((meta) => meta.media.includes(scheme))?.content;
+  const themeColors = {
+    light: themeColorFor("light"),
+    dark: themeColorFor("dark"),
+  };
   const syncThemeColor = (isDark: boolean) => {
-    const themeMeta = document.querySelectorAll('meta[name="theme-color"]');
-    themeMeta.forEach((meta) => {
-      if (meta.getAttribute("media")?.includes("dark")) {
-        meta.setAttribute("content", "#171412");
-      } else if (meta.getAttribute("media")?.includes("light")) {
-        meta.setAttribute("content", "#f4f6f8");
-      } else {
-        meta.setAttribute("content", isDark ? "#171412" : "#f4f6f8");
-      }
+    const color = isDark ? themeColors.dark : themeColors.light;
+    if (!color) return;
+    themeMetas.forEach((meta) => {
+      meta.content = color;
     });
   };
 
@@ -45,7 +53,7 @@
     return isDark;
   };
 
-  syncToggleLabels();
+  syncThemeColor(syncToggleLabels());
 
   toggles.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -116,7 +124,9 @@
         const onCopy = async () => {
           try {
             const text = codeEl.innerText || codeEl.textContent || "";
-            await navigator.clipboard.writeText(text.trim());
+            if (!(await copyText(text.trim()))) {
+              throw new Error("Clipboard unavailable");
+            }
             btn.classList.add("code-copy-btn--copied");
             btn.innerHTML = `
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

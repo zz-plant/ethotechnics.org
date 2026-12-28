@@ -46,13 +46,9 @@ export type AuditInput = {
   expertiseRetained: "exercised" | "held" | "no";
 };
 
-export type StateVariableId =
-  | "capability"
-  | "authority"
-  | "evidence"
-  | "dependency"
-  | "standing"
-  | "correction";
+import type { SafeguardId } from "../../content/safeguards";
+
+export type StateVariableId = SafeguardId;
 
 export type Rating = "grounded" | "partial" | "weak";
 

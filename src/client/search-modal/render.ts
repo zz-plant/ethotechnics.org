@@ -1,3 +1,4 @@
+import { escapeRegExp } from "../../utils/escape-regexp";
 import {
   GROUP_LABELS,
   OTHER_GROUP_LABEL,
@@ -5,9 +6,6 @@ import {
 } from "./types";
 
 const SELF_DEFENSE_HREF = "/diagnostics/self-defense-tools";
-
-const escapeRegExp = (value: string) =>
-  value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 export type SearchRenderer = {
   showEmpty: (message?: string) => void;

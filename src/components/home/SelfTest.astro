@@ -5,14 +5,26 @@
  * content, asked about the reader's own system instead of described.
  *
  * Each drifting answer points at the public case where that variable failed,
- * so a "no" lands on evidence rather than on a definition.
+ * so a "no" lands on evidence rather than on a definition. Under each question
+ * is how Robodebt, the case the page opens on, scored on the same variable.
  */
-import { cases } from "../../content/casebook";
+import { cases, casesBySlug } from "../../content/casebook";
 import { caseForEachQuestion, selfTestQuestions } from "../../utils/self-test";
 import StateVariableGlyph from "../StateVariableGlyph.astro";
 import ActionIcon from "../ActionIcon.astro";
 
 const caseFor = caseForEachQuestion(cases);
+
+const robodebtScore = new Map(
+  casesBySlug
+    .get("robodebt")
+    ?.findings.map((finding) => [finding.variable, finding.verdict]),
+);
+const scoreLabels = {
+  failed: "Robodebt failed this",
+  drifted: "Robodebt was weak on this",
+  held: "Robodebt passed this",
+};
 
 const choices = [
   { value: "y", label: "Yes" },
@@ -37,6 +49,7 @@ const choices = [
       {
         selfTestQuestions.map((item, index) => {
           const failedCase = caseFor.get(item.variable);
+          const score = robodebtScore.get(item.variable);
           return (
             <li
               class="self-test__item"
@@ -54,6 +67,11 @@ const choices = [
                     {item.label}
                   </span>
                   <span class="self-test__question">{item.question}</span>
+                  {score && (
+                    <span class="self-test__precedent" data-verdict={score}>
+                      {scoreLabels[score]}
+                    </span>
+                  )}
                 </legend>
                 <div class="self-test__choices">
                   {choices.map((choice) => (

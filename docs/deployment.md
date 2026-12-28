@@ -17,8 +17,9 @@ Guidance for shipping the site to Cloudflare Workers and verifying production ou
    - `bun run preview:cf` when you need to exercise Cloudflare bindings.
 3. Deploy with Wrangler: `bun run deploy`.
 
-The deploy script runs `bun run build` and then
-`wrangler deploy --config dist/server/wrangler.json`. Astro emits the Worker entry at
+The deploy script runs `bun run build` and then `scripts/deploy-and-check.ts`, which runs
+`wrangler deploy --config dist/server/wrangler.json`, checks the live site, and undoes a deploy that
+broke it. See [Release check and undo](#release-check-and-undo). Astro emits the Worker entry at
 `dist/server/entry.mjs`, static assets under `dist/client`, and a generated Wrangler config at
 `dist/server/wrangler.json` that ties those outputs together. Use the generated config for deploys;
 plain `wrangler deploy` reads the root `wrangler.toml` and can publish an incomplete Worker.
@@ -57,6 +58,45 @@ fails the build. See [`ci-search-index.md`](ci-search-index.md).
 - `astro.config.mjs` controls the Cloudflare adapter and output mode.
 - `public/` assets are copied to the Worker bundle during `bun run build`.
 
+## Release check and undo
+
+`scripts/deploy-and-check.ts` notes the live version, deploys, and then opens these addresses on
+`ethotechnics.org` every 10 seconds:
+
+- `/`, `/method`, `/casebook`, `/standards`, `/glossary`, and `/diagnostics`;
+- `/readouts/release-check`, a readout that does not exist, which makes the Worker read KV;
+- `/sitemap.xml` and `/pagefind/pagefind.js`.
+
+A page works when it has the right status and content type, contains `<main`, `<h1`, and `</html>`,
+and every style and script it loads from `/_astro/` opens. `[object Object]` with status 200 fails.
+
+| What the check sees                                                    | What happens                                      | Build |
+| ---------------------------------------------------------------------- | ------------------------------------------------- | ----- |
+| Two good looks in a row, and `/deploy-manifest.json` names this commit | The new version stays                             | Green |
+| Four looks in a row with a page that worked before the deploy broken   | `wrangler rollback` to the version that was live  | Red   |
+| A page that already failed before the deploy                           | It is listed in the log and left out of the check | Green |
+| No answer, a Cloudflare challenge, or an answer that keeps changing    | The new version stays; open the site and look     | Red   |
+| The live version cannot be read before the deploy                      | Nothing is deployed                               | Red   |
+
+After an undo the change is still on `main`, and the next deploy includes it. Fix or revert it first.
+
+The undo restores the Worker and its static files. It does not restore readouts saved in the
+`READOUTS` namespace or Worker secrets. The check does not submit forms, and it does not open every
+page.
+
+When you remove or rename a checked address, change `PAGE_CHECKS` in the script in the same commit. A
+test fails if a checked address has no route.
+
+To practice an undo, merge a small change whose pull request description has this line on its own:
+
+```text
+release-drill: yes
+```
+
+The version goes live, passes the check, and is put back. Its build ends red.
+
+`bun run deploy:assets` deploys an existing build without the check.
+
 ## Verification checklist
 
 - Confirm the deploy output reports the expected Worker name and environment.
@@ -79,6 +119,10 @@ fails the build. See [`ci-search-index.md`](ci-search-index.md).
 
 ## Rollback and recovery
 
+- A deploy that breaks a checked address is undone by the
+  [release check](#release-check-and-undo). The rest of this section is for a fault it did not see.
+- Put an earlier version back without a build: `bunx wrangler rollback --name et3`, or the
+  Deployments tab of the `et3` Worker in Cloudflare.
 - Re-deploy the last known good bundle by checking out the previous commit and running
   `bun run deploy`.
 - If the deploy failed before upload, keep the previous Worker version published and resolve the

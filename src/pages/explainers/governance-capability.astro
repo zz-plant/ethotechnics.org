@@ -18,7 +18,7 @@ const heroCopy =
 const coreImplications = [
   {
     id: "standing",
-    title: "People a system decides about gain standing, not only visibility",
+    title: "People a system decides about gain standing as well as visibility",
     commonModel:
       "Transparency, an explanation, and appeals that may not change the outcome.",
     ethotechnicsModel:
@@ -64,7 +64,7 @@ const coreImplications = [
     requirements: [
       "Halt conditions in production (“if X, halt Y”), and a stated route by which each one fires.",
       "A rollback or safe mode that returns the system to its last safe state.",
-      "A restoration route that changes the person's record, not only a ticket's status.",
+      "A restoration route that changes the person's record. Closing a ticket does not count.",
       "Regular drills that run halt, rollback, and restore from start to finish.",
       "Measured time to halt, time to restore, and time in harm.",
     ],
@@ -86,7 +86,7 @@ const coreImplications = [
       "Protection while the challenge runs, such as continued service or a safe default.",
       "When a clock runs out, the case returns to the safer state.",
       "A named owner for each pending state and for the growth of its queue.",
-      "Reports of time in harm that show the slowest cases, not only the average.",
+      "Reports of time in harm that show the slowest cases beside the average.",
     ],
     signals: [
       "Appeals timelines are undefined.",
@@ -103,10 +103,10 @@ const coreImplications = [
     implication:
       "A team that documents harm but cannot restore people is not mature.",
     requirements: [
-      "Service targets for reversal and restoration, not only for uptime.",
+      "Service targets for reversal and restoration, set beside the uptime targets.",
       "A restore route for each workflow, not one general support channel.",
       "A written restoration procedure that works the same way each time.",
-      "Actions after an incident that change the controls, not only the incident report.",
+      "Actions after an incident that change the controls, beyond the incident report.",
       "Restoration tools and staffing tested at full load.",
     ],
   },
@@ -136,7 +136,7 @@ const coreImplications = [
     implication: "Once a team can see harm, it has a duty to act on it.",
     requirements: [
       "Monitoring that can trigger a halt condition or a safe state.",
-      "Runbooks that include halt and restore steps, not only investigation.",
+      "Runbooks with halt and restore steps as well as investigation steps.",
       "Enough staff to act before the harm budget is spent.",
       "Few enough alerts that people still act on them.",
       "Escalation that happens by rule, not at someone's discretion.",
@@ -162,7 +162,7 @@ const additionalImplications = [
     implication:
       "People who give up count as harmed, measured by time in harm and by the burden moved onto them.",
     requirements: [
-      "Measures of who carries the harm, not only totals.",
+      "Measures of who carries the harm, beside the totals.",
       "Thresholds that force safe mode or reversal when the slowest cases get slower.",
     ],
   },
@@ -170,7 +170,7 @@ const additionalImplications = [
     id: "vendors",
     title: "Trust in a vendor rests on the right to leave",
     implication:
-      "Trust in a vendor rests on the right to leave, not on its reputation.",
+      "A vendor's reputation counts for less than a tested way to leave it.",
     requirements: [
       "A switch that disconnects the vendor, and a fallback mode.",
       "Rollback terms in vendor contracts.",

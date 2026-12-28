@@ -405,7 +405,7 @@ export const roles: Role[] = [
         number: 1,
         title: "See the cost of failures nobody budgeted for",
         description:
-          "Five public failures at their real scale: about A$1.8 billion in Robodebt repayments, wiped debts, and interest; more than 900 Horizon prosecutions; a Dutch cabinet that resigned.",
+          "Five public failures at their real scale: about A$1.76 billion in Robodebt debts withdrawn; more than 900 Horizon prosecutions; a Dutch cabinet that resigned.",
         ctaLabel: "Open the casebook",
         ctaHref: "/casebook",
       },

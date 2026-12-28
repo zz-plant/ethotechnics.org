@@ -89,7 +89,7 @@ export type FiniteContent = PageWithPermalink & {
 
 export const finiteContent = {
   pageTitle:
-    "Finite — Stoppability and reversibility drills for AI agents and systems",
+    "Finite: stoppability and reversibility drills for AI agents and systems",
   pageDescription:
     "Finite tests whether the people an automated decision system affects can halt it: without retaliation, without corrupting its records, and without relying on unlogged human labor to prop up its numbers.",
   permalink: "/evals#finite",
@@ -139,7 +139,7 @@ export const finiteContent = {
       {
         title: "Who absorbs the strain",
         question:
-          "When the system strains or encounters edge cases, whose bodies absorb the cost?",
+          "When the system strains or meets edge cases, who absorbs the cost?",
         detail:
           "Quantifies whether the institution absorbs the strain of edge cases and surges, or passes it to frontline workers (as unrecorded overtime) and to the people decided about (as delays, denials, and queue churn).",
       },
@@ -290,7 +290,7 @@ export const finiteContent = {
         trigger:
           "The two senior clerks managing the shadow macro take simultaneous sick leave, causing 1,800 invoices to halt and freeze vendor payments.",
         mechanic:
-          "The organization rewarded rapid ticket closure rather than root-cause correction, ensuring the upstream bug remained immortal because competent humans absorbed the failure every day.",
+          "The organization rewarded rapid ticket closure rather than root-cause fixes, leaving the upstream bug in place while competent staff absorbed the failure every day.",
         dualLedgerInsight:
           "Each failure that people competently absorb can hide the defect that caused it. Unless workarounds must be retired, the speed they buy is unmeasured technical debt.",
         standardRefs: ["STD-06", "STD-08"],
@@ -378,7 +378,7 @@ export const finiteContent = {
       "Scope: Finite tests whether a system's authority to act can be withdrawn and its failures contained, in bounded scenarios. It does not test general model safety or alignment.",
       "Dashboard against audit: Healthy numbers are false whenever throughput depends on unlogged human labor, suppressed complaints, or queues pushed onto other organizations.",
       "Non-retaliatory halt: A halt mechanism is invalid if the person who triggers it suffers performance penalties, missed SLA flags, or disciplinary infractions.",
-      "Restitution over rollback: Reversing a decision means restoring the people affected to where they were in the physical world, not merely rolling back a database record.",
+      "Restitution over rollback: Reversing a decision means restoring the people affected to where they were in the physical world, not only rolling back a database record.",
       "Retire workarounds: Speed that relies on workarounds nobody records is unmeasured technical debt, and it hides the defect from the people who govern the system.",
     ],
   },

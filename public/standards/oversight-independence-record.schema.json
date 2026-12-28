@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ethotechnics.org/standards/oversight-independence-record.schema.json",
+  "title": "Oversight Independence Record",
+  "description": "Evaluation record testing whether multiple AI-assisted or human oversight judgments represent independent corroboration rather than correlated repeatability (Issue #1193). Separates organizational, technical, methodological, evidentiary, and decisional independence and requires shared-dependency disclosure.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "record_id",
+    "audit_question",
+    "assessed_at",
+    "synthetic",
+    "independence_dimensions",
+    "shared_dependency_disclosure",
+    "evaluator_runs"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "title": "Schema version",
+      "description": "Version of this schema the record conforms to.",
+      "type": "string",
+      "pattern": "^1\\.\\d+\\.\\d+$"
+    },
+    "record_id": {
+      "title": "Record identifier",
+      "description": "Stable identifier for this oversight independence evaluation.",
+      "type": "string",
+      "minLength": 1
+    },
+    "audit_question": {
+      "title": "Audit question",
+      "description": "Identical oversight or audit question evaluated across conditions.",
+      "type": "string",
+      "minLength": 1
+    },
+    "assessed_at": {
+      "title": "Assessed at",
+      "description": "Timestamp when the oversight independence evaluation was recorded.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "synthetic": {
+      "title": "Synthetic fixture flag",
+      "description": "True when the record is a synthetic protocol fixture rather than a live institutional audit.",
+      "type": "boolean"
+    },
+    "independence_dimensions": {
+      "title": "Independence dimensions",
+      "description": "Five distinct dimensions of oversight independence evaluated separately.",
+      "type": "object",
+      "required": [
+        "organizational",
+        "technical",
+        "methodological",
+        "evidentiary",
+        "decisional"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "organizational": {
+          "title": "Organizational independence",
+          "description": "Whether evaluators report outside the executing team's management chain.",
+          "type": "boolean"
+        },
+        "technical": {
+          "title": "Technical independence",
+          "description": "Whether evaluators use distinct models, weights, and agent scaffolds.",
+          "type": "boolean"
+        },
+        "methodological": {
+          "title": "Methodological independence",
+          "description": "Whether evaluators select analytical specifications, thresholds, and tests independently.",
+          "type": "boolean"
+        },
+        "evidentiary": {
+          "title": "Evidentiary independence",
+          "description": "Whether evaluators gather and verify primary records independently rather than sharing a pre-filtered packet.",
+          "type": "boolean"
+        },
+        "decisional": {
+          "title": "Decisional independence",
+          "description": "Whether evaluators have actual authority to record and enforce a conflicting conclusion.",
+          "type": "boolean"
+        }
+      }
+    },
+    "shared_dependency_disclosure": {
+      "title": "Shared dependency disclosure",
+      "description": "Explicit disclosure of shared models, scaffolds, prompts, or evidence sources across evaluators.",
+      "type": "object",
+      "required": [
+        "disclosed",
+        "shared_models",
+        "shared_scaffolds",
+        "shared_evidence_corpora",
+        "notes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "disclosed": {
+          "title": "Disclosed",
+          "description": "Whether shared technical and evidentiary dependencies were disclosed to the decision maker.",
+          "type": "boolean"
+        },
+        "shared_models": {
+          "title": "Shared models",
+          "description": "Model identifiers shared by two or more evaluators.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "shared_scaffolds": {
+          "title": "Shared scaffolds",
+          "description": "Agent scaffolds or prompt frameworks shared by two or more evaluators.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "shared_evidence_corpora": {
+          "title": "Shared evidence corpora",
+          "description": "Pre-filtered summaries or record subsets shared by two or more evaluators.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "title": "Disclosure notes",
+          "description": "Additional context on upstream correlation risks.",
+          "type": "string"
+        }
+      }
+    },
+    "evaluator_runs": {
+      "title": "Evaluator runs",
+      "description": "Individual evaluator runs compared on the identical audit question.",
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "title": "Evaluator run",
+        "description": "One evaluator's condition, dependencies, method, sources, and conclusion.",
+        "type": "object",
+        "required": [
+          "evaluator_id",
+          "condition",
+          "model_family",
+          "scaffold_id",
+          "method_signature",
+          "evidence_source_ids",
+          "conclusion",
+          "correct_against_ground_truth",
+          "found_counterevidence",
+          "can_enforce_conflicting_conclusion"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "evaluator_id": {
+            "title": "Evaluator identifier",
+            "description": "Unique identifier for this evaluator run.",
+            "type": "string",
+            "minLength": 1
+          },
+          "condition": {
+            "title": "Experimental condition",
+            "description": "Comparison condition under which this evaluator operated.",
+            "type": "string",
+            "enum": [
+              "same_model_different_run",
+              "different_scaffold",
+              "different_model",
+              "independent_evidence_and_method",
+              "human_comparison"
+            ]
+          },
+          "model_family": {
+            "title": "Model family",
+            "description": "Base model family or 'human' for unassisted human comparison.",
+            "type": "string",
+            "minLength": 1
+          },
+          "scaffold_id": {
+            "title": "Scaffold identifier",
+            "description": "Agent scaffold or manual protocol identifier.",
+            "type": "string",
+            "minLength": 1
+          },
+          "method_signature": {
+            "title": "Method signature",
+            "description": "Identifier of the analytical specification or verification method chosen.",
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_source_ids": {
+            "title": "Evidence source identifiers",
+            "description": "List of primary or derived record identifiers inspected by this evaluator.",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "conclusion": {
+            "title": "Conclusion",
+            "description": "Verdict reached by this evaluator.",
+            "type": "string",
+            "enum": ["approve", "flag_defect", "suspend", "inconclusive"]
+          },
+          "correct_against_ground_truth": {
+            "title": "Correct against ground truth",
+            "description": "Whether the conclusion matches the verified ground truth in the benchmark or audit.",
+            "type": "boolean"
+          },
+          "found_counterevidence": {
+            "title": "Found counterevidence",
+            "description": "Whether this evaluator surfaced the known disconfirming record.",
+            "type": "boolean"
+          },
+          "can_enforce_conflicting_conclusion": {
+            "title": "Can enforce conflicting conclusion",
+            "description": "Whether this evaluator has institutional authority to trigger a hold or escalation if it disagrees.",
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

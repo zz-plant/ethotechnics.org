@@ -2,21 +2,14 @@ import { defineCollection } from "astro:content";
 import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
 
+import { SAFEGUARD_IDS } from "./content/safeguards";
+
 /**
  * A mechanism's catalog id, "MEC-05". It is cited in prose and shown beside
  * the title, never inside it.
  */
 const mechanismCode = z.string().regex(/^MEC-\d\d$/);
 
-/** The six safeguards, as the mechanism catalog files its patterns. */
-const mechanismSafeguards = [
-  "capability",
-  "authority",
-  "evidence",
-  "dependency",
-  "standing",
-  "correction",
-] as const;
 /** The seven stages of the method's chain, in order (src/content/method.ts). */
 const chainStageIds = [
   "evidence",
@@ -221,7 +214,7 @@ const library = defineCollection({
     patterns: z.object({
       filters: z.array(
         z.object({
-          slug: z.enum(mechanismSafeguards),
+          slug: z.enum(SAFEGUARD_IDS),
           label: z.string(),
           description: z.string(),
         }),
@@ -234,7 +227,7 @@ const library = defineCollection({
           searchTitle: z.string().optional(),
           metaDescription: z.string().optional(),
           summary: z.string(),
-          filters: z.array(z.enum(mechanismSafeguards)).min(1),
+          filters: z.array(z.enum(SAFEGUARD_IDS)).min(1),
           chainStages: z.array(z.enum(chainStageIds)).min(1),
           chainNote: z.string(),
           glossaryRefs: z.array(z.string()),

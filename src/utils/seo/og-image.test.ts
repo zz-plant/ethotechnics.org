@@ -14,6 +14,7 @@ import {
   resolveOgCard,
   scaleHook,
 } from "./og-cards";
+import { haltChartSvg, svgHash } from "./og-video";
 
 describe("resolveOgTemplate", () => {
   it("maps major content routes to custom templates", () => {
@@ -103,6 +104,15 @@ describe("OG request normalization and validators", () => {
     expect(first).toBe(second);
   });
 
+  it("keeps a card hash whole and gives a redrawn card a new etag", () => {
+    const svg = haltChartSvg();
+    const v = svgHash(svg);
+    expect(normalizeOgRequestInput({ v }).v).toBe(v);
+    expect(buildOgEtag({ title: "Home", path: "/", v })).not.toBe(
+      buildOgEtag({ title: "Home", path: "/", v: svgHash(`${svg} `) }),
+    );
+  });
+
   it("matches if-none-match against strong and weak tags", () => {
     const etag = buildOgEtag({ title: "Title", description: "Description" });
 
@@ -164,7 +174,7 @@ describe("share cards", () => {
     });
     expect(svg).toContain("Robodebt");
     expect(svg).toContain("470,000");
-    expect(svg).toContain("3 years 4 months");
+    expect(svg).toContain("4 years 5 months");
     expect(svg).toContain("SIX SAFEGUARDS");
     // Cards use plain words, not the casebook's coined terms.
     expect(svg).toContain(">Challenge<");
@@ -181,6 +191,26 @@ describe("share cards", () => {
     // Apple Card got a policy change, not a halt; the headline must cover it.
     expect(svg).not.toContain("stopped it");
     expect(svg).toContain("How long until someone stepped in?");
+  });
+
+  it("names the site once in every card's brand row", () => {
+    const names = (path: string) =>
+      buildOgSvg("Page", "Page", { path }).match(/>ETHOTECHNICS</g)?.length;
+    for (const path of [
+      "/",
+      "/casebook",
+      "/casebook/robodebt",
+      "/glossary/authority-lease",
+      "/standards",
+      "/mechanisms",
+      "/research",
+      "/about",
+    ]) {
+      expect({ path, names: names(path) }).toEqual({ path, names: 1 });
+    }
+    expect(buildOgSvg("Page", "Page", { path: "/casebook" })).toContain(
+      ">CASEBOOK<",
+    );
   });
 
   it("sets a glossary entry as a defined term", () => {
@@ -202,7 +232,7 @@ describe("share cards", () => {
 
   it("describes data cards in alt text and leaves the rest to the layout", () => {
     expect(describeOgCard({ path: "/casebook/robodebt" })).toBe(
-      "Robodebt, casebook entry. About 470,000 debts raised unlawfully. 3 years 4 months before it was stopped. Six safeguards scored: 4 failed, 2 drifted.",
+      "Robodebt, casebook entry. About 470,000 debts raised unlawfully. 4 years 5 months before it was stopped. Six safeguards scored: 4 failed, 2 drifted.",
     );
     const chart = describeOgCard({ path: "/" }) ?? "";
     expect(chart).toContain("Post Office Horizon, about 20 years");

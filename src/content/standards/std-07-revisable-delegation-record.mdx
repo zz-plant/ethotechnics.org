@@ -71,22 +71,22 @@ export const loopSteps = [
 
 export const conformanceLevels = [
   {
-    level: "Level 0 — Emitting",
+    level: "Level 0: Emitting",
     requirement:
       "Every record validates against the schema and distinguishes as_of from recorded_at.",
   },
   {
-    level: "Level 1 — Append-only",
+    level: "Level 1: Append-only",
     requirement:
       "No record is edited. Change arrives as a new record naming what it supersedes. Every record carries an integrity hash; records in one stream chain through prior_hash.",
   },
   {
-    level: "Level 2 — Dependent",
+    level: "Level 2: Dependent",
     requirement:
       "Belief, authorization, and action records populate depends_on and invalidated_by. A discrepancy that matches an invalidation condition produces a revision or an objection within the declared clock.",
   },
   {
-    level: "Level 3 — Contestable",
+    level: "Level 3: Contestable",
     requirement:
       "Records declare who has standing to object and where. Objection records are accepted from outside the emitting system and answered within the reversal clock.",
   },
@@ -629,9 +629,9 @@ export const conformanceLevels = [
           The essays motivate this standard; no clause cites them. The broader
           argument, including what the empirical literature does and does not
           establish, is in{" "}
-          <a href="https://thecrumple.zone/p/institutional-achievement-without-foreclosure">Who Gets to Determine What Comes Next?</a>{" "}
+          <a href="https://thecrumple.zone/p/institutional-achievement-without-foreclosure">Labor-Saving Infrastructure Can Cost People Their Say</a>{" "}
           and{" "}
-          <a href="https://thecrumple.zone/p/research-grounding-capability-dependence-institutional-change">Research Grounding</a>.
+          <a href="https://thecrumple.zone/p/research-grounding-capability-dependence-institutional-change">Success Can Make an Institution Harder to Change</a>.
         </p>
       </section>
     </div>

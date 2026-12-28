@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0",
+  "record_id": "INH-SYNTH-2026-12-001",
+  "assessed_at": "2026-12-17T00:00:00Z",
+  "synthetic": true,
+  "baseline_protection": {
+    "baseline_id": "OPB-BENEFITS-2025-Q4",
+    "entitlement_id": "ENT-SNAP-CONTINUOUS-CERT",
+    "protection_summary": "Continuous food assistance with phone and paper renewal preserved during portal vendor cutover.",
+    "nominal_entitlement_preserved": true
+  },
+  "population": {
+    "population_id": "POP-COUNTY-SNAP-HOUSEHOLDS",
+    "description": "Enrolled county SNAP households with active accommodations."
+  },
+  "successor_scope": {
+    "transition_type": "vendor_migration",
+    "from_entity": "Legacy Benefits Portal v3",
+    "to_entity": "Unified Eligibility Cloud v1"
+  },
+  "triggers": ["Vendor contract cutover", "Eligibility schema migration"],
+  "continuity_and_fallback": {
+    "automatic_continuity": true,
+    "practical_access_preserved": true,
+    "requires_reapplication": false,
+    "requires_new_disclosure": false,
+    "requires_appeal": false,
+    "requires_retraining": false,
+    "equivalent_means_documented": true,
+    "fallback_channel": "County phone intake and walk-in desk with migrated accommodation flags"
+  },
+  "maintenance_owner": "Director of Eligibility Operations",
+  "corrective_authority_reproduction": {
+    "dependency_record_id": "DEP-BENEFITS-OPS-2026-12",
+    "reproducible_after_transition": true,
+    "notes": "Caseworker override authority and accommodation flags migrated and rehearsed prior to cutover."
+  },
+  "legitimate_exceptions": [],
+  "remediation": {
+    "sla_hours": 24,
+    "owner": "Eligibility Continuity Desk",
+    "automatic_restoration": true
+  }
+}

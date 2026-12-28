@@ -156,7 +156,7 @@ const translations: TranslationRow[] = [
   <div class="rosetta-grid">
     {
       translations.map((row) => (
-        <article class="rosetta-card">
+        <article class="figure-card rosetta-card">
           <header class="rosetta-card__header">
             <span class="pill pill--ghost small">Industry term</span>
             <h3 class="rosetta-card__title">"{row.industryTerm}"</h3>
@@ -181,14 +181,14 @@ const translations: TranslationRow[] = [
 
           <footer class="rosetta-card__footer">
             <div class="rosetta-binding">
-              <span class="rosetta-label">Standard:</span>
+              <span class="figure-label rosetta-label">Standard:</span>
               <a href={row.governingStandard.href} class="rosetta-link">
                 <strong>{row.governingStandard.id}:</strong>{" "}
                 {row.governingStandard.name}
               </a>
             </div>
             <div class="rosetta-binding">
-              <span class="rosetta-label">Governing law:</span>
+              <span class="figure-label rosetta-label">Governing law:</span>
               <a href={row.governingLaw.href} class="rosetta-link">
                 <strong>{row.governingLaw.numeral}:</strong>{" "}
                 {row.governingLaw.statement}
@@ -215,11 +215,6 @@ const translations: TranslationRow[] = [
 
   .rosetta-card {
     background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    padding: var(--space-5);
-    display: grid;
-    gap: var(--space-4);
     align-content: space-between;
   }
 
@@ -261,15 +256,6 @@ const translations: TranslationRow[] = [
     display: grid;
     gap: 2px;
     font-size: var(--text-sm);
-  }
-
-  .rosetta-label {
-    font-family: var(--sans);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: var(--tracking-label);
-    color: var(--muted);
-    font-size: var(--text-xs);
   }
 
   .rosetta-link {

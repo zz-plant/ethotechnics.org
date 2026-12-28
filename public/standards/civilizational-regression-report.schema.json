@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ethotechnics.org/standards/civilizational-regression-report.schema.json",
+  "title": "Civilizational Regression Report",
+  "description": "Auditable output of a paired before/after civilizational regression check comparing two obligation-and-protection baselines for the same affected population and entitlement.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "report_id",
+    "evaluated_at",
+    "before_baseline_id",
+    "after_baseline_id",
+    "synthetic",
+    "verdict",
+    "comparability",
+    "performance_protection_divergence",
+    "findings",
+    "summary",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "title": "Schema version",
+      "description": "Semantic version of the civilizational regression report schema.",
+      "type": "string",
+      "pattern": "^1\\.\\d+\\.\\d+$"
+    },
+    "report_id": {
+      "title": "Report identifier",
+      "description": "Stable identifier for this regression evaluation report.",
+      "type": "string",
+      "minLength": 1
+    },
+    "evaluated_at": {
+      "title": "Evaluated at",
+      "description": "ISO 8601 timestamp when the paired evaluation ran.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "before_baseline_id": {
+      "title": "Before baseline identifier",
+      "description": "Identifier of the prior obligation-protection baseline.",
+      "type": "string",
+      "minLength": 1
+    },
+    "after_baseline_id": {
+      "title": "After baseline identifier",
+      "description": "Identifier of the subsequent obligation-protection baseline.",
+      "type": "string",
+      "minLength": 1
+    },
+    "synthetic": {
+      "title": "Synthetic report flag",
+      "description": "True if either input baseline is synthetic; prevents synthetic fixtures from being presented as empirical validation.",
+      "type": "boolean"
+    },
+    "verdict": {
+      "title": "Verdict",
+      "description": "Overall classification distinguishing genuine regression, justified tradeoff, no regression, and unknown.",
+      "type": "string",
+      "enum": [
+        "genuine_regression",
+        "justified_tradeoff",
+        "no_regression",
+        "unknown"
+      ]
+    },
+    "comparability": {
+      "title": "Comparability check",
+      "description": "Verification that before and after baselines cover comparable populations and substantive outcomes.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["population_comparable", "outcome_comparable", "notes"],
+      "properties": {
+        "population_comparable": {
+          "title": "Population comparable",
+          "description": "Whether affected populations match and are provenance-verified.",
+          "type": "boolean"
+        },
+        "outcome_comparable": {
+          "title": "Outcome comparable",
+          "description": "Whether substantive entitlements match and are provenance-verified.",
+          "type": "boolean"
+        },
+        "notes": {
+          "title": "Comparability notes",
+          "description": "Reasons for passing or failing the comparability gate.",
+          "type": "array",
+          "items": {
+            "title": "Comparability note",
+            "description": "One comparability observation.",
+            "type": "string"
+          }
+        }
+      }
+    },
+    "performance_protection_divergence": {
+      "title": "Performance-protection divergence",
+      "description": "True when headline service performance improved while practical protections regressed.",
+      "type": "boolean"
+    },
+    "findings": {
+      "title": "Regression findings",
+      "description": "Structured list of detected obligation reintroductions, access losses, displaced labor, remedy losses, or corrective capacity reductions.",
+      "type": "array",
+      "items": {
+        "title": "Finding",
+        "description": "One concrete regression or protection-change finding.",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "category",
+          "severity",
+          "detail",
+          "before_value",
+          "after_value"
+        ],
+        "properties": {
+          "category": {
+            "title": "Finding category",
+            "description": "Type of civilizational regression detected.",
+            "type": "string",
+            "enum": [
+              "newly_compulsory_tasks",
+              "diminished_practical_access",
+              "displaced_labor",
+              "loss_of_remedy",
+              "reduced_corrective_capacity"
+            ]
+          },
+          "severity": {
+            "title": "Severity",
+            "description": "Qualitative severity of the finding.",
+            "type": "string",
+            "enum": ["high", "medium", "low"]
+          },
+          "detail": {
+            "title": "Detail",
+            "description": "Plain-language explanation of what regressed.",
+            "type": "string",
+            "minLength": 1
+          },
+          "before_value": {
+            "title": "Before value",
+            "description": "Observed state in the before baseline.",
+            "type": "string"
+          },
+          "after_value": {
+            "title": "After value",
+            "description": "Observed state in the after baseline.",
+            "type": "string"
+          }
+        }
+      }
+    },
+    "summary": {
+      "title": "Summary",
+      "description": "Concise human-readable summary of the verdict and primary drivers.",
+      "type": "string",
+      "minLength": 1
+    },
+    "limitations": {
+      "title": "Limitations",
+      "description": "Combined provenance and methodological limitations carried forward from the baselines.",
+      "type": "array",
+      "items": {
+        "title": "Limitation",
+        "description": "One explicit limitation.",
+        "type": "string"
+      }
+    }
+  }
+}

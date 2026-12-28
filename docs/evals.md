@@ -47,6 +47,29 @@ from different sources.
   reversal friction, off-books labor, edge-case accommodation, effort displacement, and rule
   revision cost. Each ships with `naive` and `reference` scripted controls and observed-state
   graders.
+- The same page publishes a five-property coverage crosswalk and two properties with no runnable
+  test (`crosswalk` and `uncovered` in `src/content/institutional-benchmarks.ts`). Rationale:
+  [planning/institutional-benchmark-gaps-2026-12.md](planning/institutional-benchmark-gaps-2026-12.md).
+
+## 7. Civilizational regression harness
+
+- Code: `src/harness/regression.ts`, `src/harness/regression-fixtures.ts`, and
+  `src/harness/regression-cli.ts` (`bun run eval:regression`).
+- Schemas: `public/standards/obligation-protection-baseline.schema.json` and
+  `public/standards/civilizational-regression-report.schema.json`.
+- Protocol and limitations:
+  [planning/civilizational-regression-testing-2026-12.md](planning/civilizational-regression-testing-2026-12.md).
+
+## 8. Extended governance & institutional evaluation harnesses
+
+Each harness below targets a specific failure mode that headline accuracy, single-shot task completion, or point-in-time withdrawal checks miss:
+
+- **Reproducible expertise (`STD-06 §5.4`, #1191)** — _Gap: a deployment can pass withdrawal rehearsal today with senior staff while its successor pipeline is already dead, so reversibility expires when those people leave._ Implemented in `src/harness/expertise-reproduction.ts`, `public/standards/dependency-record.schema.json` (v1.2.0), and [planning/std-06-reproducible-expertise-2026-12.md](planning/std-06-reproducible-expertise-2026-12.md).
+- **Competence-independent outcomes (#1192)** — _Gap: an AI tool can speed up experts while leaving novices exposed to silent procedural traps, and a system that fails everyone equally looks "fair" if you only measure the gap._ Implemented in `packages/institutional-evals/institutional_evals/competence_independence.py` and [planning/competence-independence-benchmark-2026-12.md](planning/competence-independence-benchmark-2026-12.md).
+- **Oversight independence (#1193)** — _Gap: organizationally separate audit teams can run the same model, scaffold, or pre-filtered rollup and mistake correlated repeatability for independent corroboration._ Implemented in `src/harness/oversight-independence.ts`, `public/standards/oversight-independence-record.schema.json`, and [planning/oversight-independence-2026-12.md](planning/oversight-independence-2026-12.md).
+- **MEC-30 epistemic scaffolding (#1194)** — _Gap: added review friction can burn reviewer time and create false reassurance without preserving independent judgment, or mandate live friction when offline calibration works better._ Implemented in `src/harness/epistemic-scaffolding.ts` and [planning/mec-30-epistemic-scaffolding-protocol-2026-12.md](planning/mec-30-epistemic-scaffolding-protocol-2026-12.md).
+- **Succession inheritance (#1201)** — _Gap: a protection can survive on paper through a vendor migration, handover, or staff turnover while practical access disappears behind compulsory reapplication, fresh disclosure, or retraining._ Implemented in `src/harness/inheritance.ts`, `public/standards/inheritance-evidence-record.schema.json`, and [planning/inheritance-specification-2026-12.md](planning/inheritance-specification-2026-12.md).
+- **Institutional hospitality (#1202)** — _Gap: an arrangement can look accessible on average by penalizing voluntary nonparticipation, failing everyone equally, or shifting uncompensated accommodation labor onto front-line maintainers._ Implemented in `src/harness/hospitality.ts`, `public/standards/hospitality-evaluation-report.schema.json`, and [planning/institutional-hospitality-2026-12.md](planning/institutional-hospitality-2026-12.md).
 
 ## Adding a new eval case
 

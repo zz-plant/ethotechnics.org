@@ -142,8 +142,7 @@
 
   .standard-clauses li {
     padding: var(--space-4);
-    border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
-    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
     background: var(--surface);
   }
 
@@ -160,8 +159,7 @@
   }
 
   .standard-definitions div {
-    border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
-    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
     padding: var(--space-4);
     background: var(--surface);
   }
@@ -256,10 +254,9 @@
   }
 
   .standard-sidebar__panel {
-    border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
-    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
     padding: var(--space-container-compact);
-    background: color-mix(in srgb, var(--panel) 65%, var(--surface));
+    background: var(--panel);
   }
 
   @media (min-width: 900px) {
@@ -288,8 +285,7 @@
   }
 
   .axiom-list {
-    border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
-    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
     padding: var(--space-5);
     margin: 0;
     display: grid;
@@ -422,9 +418,8 @@
     display: inline-block;
     margin-inline-start: var(--space-2);
     padding: 0 var(--space-2);
-    border: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+    border: 1px solid var(--border);
     border-radius: var(--radius-pill);
-    background: color-mix(in srgb, var(--panel) 65%, var(--surface));
     font-size: var(--text-xs);
     font-weight: 600;
     line-height: 1.5;
@@ -444,14 +439,9 @@
   .standards-register .catalogue-table__status {
     display: inline-block;
     padding: var(--space-hair) var(--space-2);
-    border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+    border: 1px solid currentColor;
     border-radius: var(--radius-pill);
-    background: color-mix(in srgb, currentColor 10%, transparent);
     white-space: nowrap;
-  }
-
-  .standards-register .catalogue-table__status--draft {
-    color: var(--accent);
   }
 
   .standards-register .catalogue-table__status--deprecated {

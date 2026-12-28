@@ -12,6 +12,53 @@ standard versions, and cited revisions relate.
 
 ## [Unreleased]
 
+### Changed
+
+- **The homepage has a new look, "Scorecard":** the headline and Robodebt's six scores stand on an orange
+  field, and the casebook's scores for all five cases sit beside "Fixing one case". The words and
+  their order are the same. The header and footer keep one layout on every page, with the name in
+  Host Grotesk, the site's first webfont, served from the site.
+- **The casebook compares all five cases in one grid:** cases down the side, the six safeguards across
+  the top, and a count of the cases where each held. It replaces the strip of scores under each case
+  and the summary chart. The half circle for "drifted" is now the size of the other two marks on every
+  page that shows a score.
+- **The homepage opens on the Robodebt case:** a headline from the tribunal rulings, a timeline drawn
+  to scale from the case's dates, then the six-question self-test with Robodebt's score on each
+  question. The two lists of starting points are one list, and the requirements and benchmarks follow
+  it.
+- **Seven theory essays name the work they build on:** insulation (Hirschman; Tucker and Edmondson),
+  the antihuman metric (Rasmussen's drift), democratic and coercive governability (Adler and Borys's
+  enabling and coercive bureaucracy), endogenous authorization (selective labels; performative
+  prediction), what does not convert (Saltzer and Schroeder's least privilege), friction as accidental
+  governance (Ohm and Frankle's desirable inefficiency), and the model of a person (Korzybski; Citron;
+  Kaminski and Urban). Each credit says in a sentence what the essay adds.
+- **The essay on dependence without standing names the work it builds on:** Pettit on domination,
+  Tucker and Edmondson on hospital workarounds, Ferreras on labor's share in governing a firm, and
+  Ponce de León Solís on unpaid work in Chile's digital welfare system. It says what the essay adds.
+- **The essay on dependence without standing gives standing the same ground as Law VII:** people are owed
+  a way to challenge a system because its errors can land on them. How far the institution relies on
+  hidden correction now sets how much it has to prove and change. The section "Standing proportional to
+  reliance" is now "Proof proportional to reliance".
+- **The core axioms (v2.0.6) and the essay on dependence running both ways say the same:** exposure
+  decides who has standing, and reliance on hidden correction sets how much the institution has to
+  prove. No axiom or requirement changed.
+- **The error-bearing parties explainer (v1.0.2) counts staff on the same ground:** the system's errors
+  land on them, as hours spent putting decisions right. It used to count them because the system
+  depends on their work.
+
+### Fixed
+
+- **A redrawn share card gets a new address,** so the site and the apps that saved the old picture
+  fetch the new one. The address held a number changed by hand, and the home card's last two changes
+  had left it alone.
+- **The home page's share card and clip print the name Ethotechnics once.** It stood twice, side by
+  side, at the top. The clip is refilmed to match.
+- **The Apple Card bar runs to the policy change its label names:** 530 days, to April 20, 2021, when
+  Apple announced joint accounts. It had stopped at the regulator's report four weeks earlier. The
+  page on how long each system took to stop uses the same date.
+- **The workload modeler's points match its index:** each hotspot gives the drop in the burden index
+  when that driver is rated zero. The old formula ran 3 to 7 points high.
+
 ### Removed
 
 - **Repository MCP server and agent skills:** `bun run mcp`, `.agent/skills/`, and

@@ -3,6 +3,11 @@ import type { MiddlewareHandler } from "astro";
 import { failureStates } from "./content/project-site";
 import { taxonomyAnchor, taxonomyEntries } from "./content/taxonomy";
 import retiredGlossaryEntries from "./data/glossary-retired.json" with { type: "json" };
+import { resolveEnv } from "./utils/cloudflare-env";
+import {
+  recordRetrieval,
+  type RetrievalEnv,
+} from "./utils/retrieval-telemetry";
 
 const TAXONOMY_SLUGS = new Set(taxonomyEntries.map((entry) => entry.slug));
 // The six domains the practices were filed under before they were filed by
@@ -480,6 +485,10 @@ export const onRequest: MiddlewareHandler = async (context, next) => {
   }
 
   const response = await next();
+  if (response) {
+    const env = await resolveEnv<RetrievalEnv>(context.locals);
+    recordRetrieval(env, context.request, url.pathname, response.status);
+  }
   return response
     ? applySecurityHeaders(applyDiscoveryLinkHeader(response))
     : response;

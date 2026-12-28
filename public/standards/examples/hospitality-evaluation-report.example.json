@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0.0",
+  "report_id": "HOSP-SYNTH-2026-12-001",
+  "arrangement_id": "ARR-OUTPATIENT-CHECKIN-V2",
+  "assessed_at": "2026-12-17T00:00:00Z",
+  "synthetic": true,
+  "institution_owes_outcome": true,
+  "verdict": "hospitable_with_tradeoffs",
+  "distribution_summary": {
+    "min_essential_attainment": 1.0,
+    "max_essential_attainment": 1.0,
+    "refusal_penalty_count": 0,
+    "max_disclosure_adaptation_minutes": 4.0,
+    "fallback_coverage_rate": 1.0,
+    "independent_correction_rate": 1.0,
+    "maintainer_burden_transfer_count": 0
+  },
+  "tradeoffs": [
+    "Staffed front desk adds fixed institutional staffing cost in exchange for zero refusal penalty for offline or low-energy patients."
+  ],
+  "scenario_results": [
+    {
+      "scenario_id": "sc-low-tech-nonparticipation",
+      "dimension": "willingness_to_participate",
+      "essential_outcome_attained": true,
+      "optional_affordances_available": true,
+      "refusal_penalty_present": false,
+      "disclosure_adaptation_work_minutes": 3.0,
+      "fallback_available": true,
+      "maintainer_burden_delta_minutes": 0.0,
+      "independent_correction_available": true
+    },
+    {
+      "scenario_id": "sc-chosen-precheckin",
+      "dimension": "time",
+      "essential_outcome_attained": true,
+      "optional_affordances_available": true,
+      "refusal_penalty_present": false,
+      "disclosure_adaptation_work_minutes": 4.0,
+      "fallback_available": true,
+      "maintainer_burden_delta_minutes": -1.0,
+      "independent_correction_available": true
+    }
+  ],
+  "limitations": [
+    "Synthetic paired scenarios verify rubric logic only; empirical validation with actual users is required before making claims about real populations."
+  ]
+}

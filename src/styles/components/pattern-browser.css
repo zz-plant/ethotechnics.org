@@ -221,24 +221,29 @@
   }
 
   .pattern-detail__snippet {
-    border-left: 4px solid color-mix(in srgb, var(--accent) 55%, transparent);
-    padding-left: var(--space-5);
+    border-top: 1px solid color-mix(in srgb, var(--accent) 55%, var(--border));
+    border-bottom: 1px solid var(--color-border-subtle);
+    background: color-mix(in srgb, var(--accent) 4%, var(--surface));
+    padding: var(--space-4) var(--space-5);
   }
 
   .pattern-detail__snippet[data-snippet="product"] {
-    border-left-color: color-mix(in srgb, var(--teal) 55%, transparent);
+    border-top-color: color-mix(in srgb, var(--teal) 65%, var(--border));
+    background: color-mix(in srgb, var(--teal) 5%, var(--surface));
   }
 
   .pattern-detail__snippet[data-snippet="audit"] {
-    border-left-color: color-mix(
+    border-top-color: color-mix(
       in srgb,
-      var(--accent-strong) 60%,
-      transparent
+      var(--accent-strong) 65%,
+      var(--border)
     );
+    background: color-mix(in srgb, var(--accent-strong) 5%, var(--surface));
   }
 
   .pattern-detail__snippet[data-snippet="postmortem"] {
-    border-left-color: color-mix(in srgb, var(--accent) 35%, transparent);
+    border-top-color: color-mix(in srgb, var(--mark) 60%, var(--border));
+    background: color-mix(in srgb, var(--mark) 4%, var(--surface));
   }
 
   .pattern-detail__example-copy {

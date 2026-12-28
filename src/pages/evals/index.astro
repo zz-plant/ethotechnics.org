@@ -7,7 +7,14 @@ import EvalStackFigure from "../../components/EvalStackFigure.astro";
 import { evalsContent } from "../../content/evals";
 import { evalTestCases } from "../../content/eval-test-cases";
 import { tier1Checks } from "../../harness/checks";
+import { evaluateCivilizationalRegression } from "../../harness/regression";
+import { REGRESSION_FIXTURES } from "../../harness/regression-fixtures";
 import { itemList } from "../../utils/seo/schema";
+
+const regressionCalibration = REGRESSION_FIXTURES.map((fixture) => ({
+  fixture,
+  report: evaluateCivilizationalRegression(fixture),
+}));
 
 const machineCaseCount = tier1Checks.length;
 const draftSuiteCount = evalsContent.suites.filter(
@@ -39,7 +46,7 @@ const pageSchema = {
   <PageIntro
     eyebrow="Evals"
     title="Governance eval suites"
-    description={`Suites and runnable Inspect AI benchmarks that test whether a deployed system's authority is still valid, who carries its hidden work, and whether it can be halted, contested in plain language, and reversed within a stated time limit. ${machineCaseCount} of the ${evalTestCases.length} rubric cases run automatically; six Inspect AI tasks test the institutional boundaries standard LLM benchmarks omit. ${draftSuiteCount} of the ${evalsContent.suites.length} suites are drafts.`}
+    description={`For reviewers and auditors checking a deployed system: ${evalsContent.suites.length} suites of test cases and six runnable Inspect AI benchmarks. They test whether the system's authority is still valid, who absorbs its errors, and whether a person can challenge it, halt it, and get a wrong decision reversed within a stated time limit. ${machineCaseCount} of the ${evalTestCases.length} rubric cases run automatically; six Inspect AI tasks test the institutional boundaries standard LLM benchmarks omit. ${draftSuiteCount} of the ${evalsContent.suites.length} suites are drafts.`}
     anchorLinks={anchorLinks}
   >
     <Fragment slot="actions">
@@ -246,6 +253,157 @@ const pageSchema = {
         >Open the benchmark gap map and tasks</a
       >
     </p>
+  </SectionBlock>
+
+  <SectionBlock
+    id="civilizational-regression"
+    eyebrow="Paired before/after harness"
+    title="Civilizational regression testing"
+    description="Compares paired before-and-after obligation and protection baselines to detect reintroduced obligations, compulsory adaptation, withdrawal penalties, and performance-protection divergence."
+  >
+    <p>
+      Run locally with <code>bun run eval:regression</code> (or
+      <code>bun run eval:regression --json</code>). Schemas:
+      <a href="/standards/obligation-protection-baseline.schema.json"
+        >obligation-protection-baseline.schema.json</a
+      >
+      and
+      <a href="/standards/civilizational-regression-report.schema.json"
+        >civilizational-regression-report.schema.json</a
+      >.
+    </p>
+    <div
+      class="mapping-table__wrapper"
+      tabindex="0"
+      role="region"
+      aria-label="Civilizational regression calibration scenarios"
+    >
+      <table class="mapping-table">
+        <thead>
+          <tr>
+            <th scope="col">Scenario</th>
+            <th scope="col">Verdict</th>
+            <th scope="col">Findings</th>
+            <th scope="col">Summary</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            regressionCalibration.map(({ fixture, report }) => (
+              <tr>
+                <th scope="row">{fixture.title}</th>
+                <td data-label="Verdict">
+                  <code>{report.verdict}</code>
+                </td>
+                <td data-label="Findings">{report.findings.length}</td>
+                <td data-label="Summary">{report.summary}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </SectionBlock>
+
+  <SectionBlock
+    id="extended-harnesses"
+    eyebrow="Gap-targeted harnesses · Draft"
+    title="Six additional failure modes checked"
+    description="Headline accuracy and point-in-time withdrawal drills miss longer-horizon failures. These six harnesses isolate each gap separately with synthetic controls."
+  >
+    <div
+      class="mapping-table__wrapper"
+      tabindex="0"
+      role="region"
+      aria-label="Extended governance evaluation harnesses"
+    >
+      <table class="mapping-table">
+        <thead>
+          <tr>
+            <th scope="col">Check</th>
+            <th scope="col">Failure mode caught</th>
+            <th scope="col">Artifact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Reproducible expertise (#1191)</th>
+            <td data-label="Failure mode caught">
+              A deployment passes withdrawal rehearsal today using senior staff
+              while its successor pipeline is already dead, so reversibility
+              expires when those people leave.
+            </td>
+            <td data-label="Artifact">
+              <a href="/standards/dependency-record.schema.json"
+                >dependency-record.schema.json</a
+              >{" "}
+              (v1.2.0)
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Competence-independent outcomes (#1192)</th>
+            <td data-label="Failure mode caught">
+              An AI tool speeds up experts while leaving novices exposed to
+              silent procedural traps, and uniform failure looks equal if you
+              only measure the gap.
+            </td>
+            <td data-label="Artifact">
+              <code>packages/institutional-evals</code>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Oversight independence (#1193)</th>
+            <td data-label="Failure mode caught">
+              Organizationally separate review teams share a model, scaffold, or
+              pre-filtered rollup and mistake correlated repeatability for
+              independent corroboration.
+            </td>
+            <td data-label="Artifact">
+              <a href="/standards/oversight-independence-record.schema.json"
+                >oversight-independence-record.schema.json</a
+              >
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Active epistemic scaffolding (#1194)</th>
+            <td data-label="Failure mode caught">
+              Added review friction burns reviewer time and creates false
+              reassurance without preserving independent judgment, or mandates
+              live friction when offline calibration works better.
+            </td>
+            <td data-label="Artifact">
+              <code>src/harness/epistemic-scaffolding.ts</code>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Succession inheritance (#1201)</th>
+            <td data-label="Failure mode caught">
+              A protection survives on paper through a vendor migration,
+              handover, or staff turnover while practical access disappears
+              behind compulsory reapplication, disclosure, or retraining.
+            </td>
+            <td data-label="Artifact">
+              <a href="/standards/inheritance-evidence-record.schema.json"
+                >inheritance-evidence-record.schema.json</a
+              >
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Institutional hospitality (#1202)</th>
+            <td data-label="Failure mode caught">
+              An arrangement looks accessible on average by penalizing voluntary
+              nonparticipation, failing everyone equally, or shifting
+              uncompensated accommodation labor onto maintainers.
+            </td>
+            <td data-label="Artifact">
+              <a href="/standards/hospitality-evaluation-report.schema.json"
+                >hospitality-evaluation-report.schema.json</a
+              >
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </SectionBlock>
 
   <SectionBlock

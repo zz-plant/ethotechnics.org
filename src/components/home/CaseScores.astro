@@ -1,0 +1,55 @@
+---
+/**
+ * Every case in the casebook against the six safeguards, marks only. The
+ * casebook's own grid adds the words, the counts, and a link per finding; this
+ * is the glance that leads there. Same data and same order.
+ */
+import {
+  cases,
+  casesByScore,
+  stateVariablesByScore,
+} from "../../content/casebook";
+import VerdictMark from "../VerdictMark.astro";
+
+const columns = stateVariablesByScore();
+const rows = casesByScore();
+---
+
+<table class="case-scores">
+  <caption class="sr-only">
+    How {cases.length} public failures scored on six safeguards
+  </caption>
+  <thead>
+    <tr>
+      <th scope="col" class="case-scores__case">
+        <span class="sr-only">Case</span>
+      </th>
+      {
+        columns.map((variable) => (
+          <th scope="col">
+            <span>{variable.label}</span>
+          </th>
+        ))
+      }
+    </tr>
+  </thead>
+  <tbody>
+    {
+      rows.map((entry) => (
+        <tr>
+          <th scope="row">
+            <a href={`/casebook/${entry.slug}`}>{entry.title}</a>
+          </th>
+          {columns.map((variable) => {
+            const finding = entry.findings.find(
+              (item) => item.variable === variable.id,
+            );
+            return (
+              <td>{finding && <VerdictMark verdict={finding.verdict} />}</td>
+            );
+          })}
+        </tr>
+      ))
+    }
+  </tbody>
+</table>

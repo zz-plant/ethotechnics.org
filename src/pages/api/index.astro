@@ -108,6 +108,16 @@ const canonicalObjects = [
     description:
       "Nine-property classification of a deployment that replaces open-versus-closed.",
   },
+  {
+    name: "Obligation and protection baseline",
+    description:
+      "Before-or-after snapshot of practical protections, nonparticipation defaults, compulsory obligations, and corrective capacity for paired regression testing.",
+  },
+  {
+    name: "Civilizational regression report",
+    description:
+      "Paired before/after evaluation report detecting reintroduced obligations, compulsory adaptation, withdrawal penalties, and performance-protection divergence.",
+  },
 ];
 
 // Each object's JSON Schema, listed under the object it describes. They used
@@ -129,6 +139,21 @@ const objectSchemas: Record<string, string[]> = {
     "/standards/reconsideration.schema.json",
   ],
   "Substrate profile": ["/standards/substrate-profile.schema.json"],
+  "Obligation and protection baseline": [
+    "/standards/obligation-protection-baseline.schema.json",
+  ],
+  "Civilizational regression report": [
+    "/standards/civilizational-regression-report.schema.json",
+  ],
+  "Oversight independence record": [
+    "/standards/oversight-independence-record.schema.json",
+  ],
+  "Inheritance evidence record": [
+    "/standards/inheritance-evidence-record.schema.json",
+  ],
+  "Hospitality evaluation report": [
+    "/standards/hospitality-evaluation-report.schema.json",
+  ],
 };
 
 const interoperabilitySpecs = [
@@ -196,7 +221,7 @@ const endpoints = API_ENDPOINTS.map((endpoint) => ({
       {
         interoperabilitySpecs.map((spec) => (
           <li>
-            <strong>{spec.name}:</strong> <a href={spec.href}>{spec.href}</a> —{" "}
+            <strong>{spec.name}:</strong> <a href={spec.href}>{spec.href}</a>.{" "}
             {spec.description}
           </li>
         ))
@@ -280,8 +305,22 @@ const endpoints = API_ENDPOINTS.map((endpoint) => ({
         <a href="/standards/appeal-event.schema.json">appeal event</a>,
         <a href="/standards/pause-reversal.schema.json">pause and reversal</a>,
         <a href="/standards/burden-hours.schema.json">burden hours</a>,
-        <a href="/standards/repair-sla.schema.json">repair deadlines</a>, and
-        the
+        <a href="/standards/repair-sla.schema.json">repair deadlines</a>,
+        <a href="/standards/obligation-protection-baseline.schema.json"
+          >obligation and protection baseline</a
+        >,
+        <a href="/standards/civilizational-regression-report.schema.json"
+          >civilizational regression report</a
+        >,
+        <a href="/standards/oversight-independence-record.schema.json"
+          >oversight independence record</a
+        >,
+        <a href="/standards/inheritance-evidence-record.schema.json"
+          >inheritance evidence record</a
+        >,
+        <a href="/standards/hospitality-evaluation-report.schema.json"
+          >hospitality evaluation report</a
+        >, and the
         <a href="/api/schema/revisable-delegation-record.schema.json"
           >revisable delegation record</a
         > (STD-07).

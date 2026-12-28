@@ -62,7 +62,7 @@ type SchemaGraphInput = {
 
 // The about page credits the framework to Kanav Jain and links kanav.net,
 // whose Person node carries this @id. sameAs lists profiles of him only, his
-// two accounts; kanav.net is already the url. His other sites, which the
+// ORCID and two accounts; kanav.net is already the url. His other sites, which the
 // footer's sites line links (content/site-footer.ts), are not profiles of him;
 // each names him as founder or author in its own markup, as this site's
 // WebSite node does.

@@ -99,7 +99,7 @@ export const methodContent: MethodContent = {
         "Links on each decision record to the evidence it relied on",
         "STD-06 Human impact safety case",
         "Burden Concealment evals",
-        "Institutional debris as an evidence class: workaround logs, override records, grievance files, exception codes, and shadow spreadsheets — the second process that grew around the intended one",
+        "Institutional debris as an evidence class: workaround logs, override records, grievance files, exception codes, and shadow spreadsheets, which make up the second process that grew around the intended one",
         "STD-07 belief records, with what they rest on and what would invalidate them",
         "STD-08 Part B: the policies a grant rests on are records with provenance, review triggers, and an expiry, and an expired policy stops justifying the grant",
         "Record conformance checker: grades whether an exported record stream states what would invalidate its beliefs",
@@ -446,7 +446,7 @@ export const methodContent: MethodContent = {
       id: "burden-accounting",
       title: "Burden accounting",
       question:
-        "What hidden labor does this decision create — triage, rework, apology loops, policy exceptions — and does the staff's extra work hide the system's errors from whoever measures it?",
+        "What hidden labor does this decision create (triage, rework, apology loops, policy exceptions), and does the staff's extra work hide the system's errors from whoever measures it?",
       example:
         "A health plan's AI triage tool misroutes 12% of prior auths. Nurses spend 90 minutes per shift re-routing them. That is 7.5 hours of unpaid care-time per week per nurse. Because the nurses absorb the error silently, the green dashboard hides the tool's actual failure rate from management.",
     },

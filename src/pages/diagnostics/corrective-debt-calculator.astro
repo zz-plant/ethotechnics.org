@@ -49,7 +49,14 @@ const anchorLinks = [
     title={tool.title}
     description={tool.description}
     anchorLinks={anchorLinks}
-  />
+  >
+    <p slot="actions" class="muted small">
+      Part of <a href="/method">Ethotechnics</a>: draft standards, record
+      formats, and test instruments for one question. When an automated decision
+      system is wrong, does evidence of the harm reach someone who has to change
+      it? Estimated time: {tool.estimatedTime}.
+    </p>
+  </PageIntro>
 
   <SectionBlock
     id="run-tool"
@@ -63,10 +70,10 @@ const anchorLinks = [
           Growth in what the system decides
           <select id="growth" name="growth" required>
             <option value="compounding">
-              Compounding — decisions automated and dependence grew each month
+              Compounding: decisions automated and dependence grew each month
             </option>
-            <option value="steady">Steady — some growth, reviewed</option>
-            <option value="flat">Flat — no material growth</option>
+            <option value="steady">Steady: some growth, reviewed</option>
+            <option value="flat">Flat: no material growth</option>
           </select>
         </label>
         <label class="intake-form__field">
@@ -276,6 +283,7 @@ const anchorLinks = [
 
 <script>
   import { readButtonLabel, setButtonLabel } from "../../client/button-label";
+  import { copyText } from "../../utils/clipboard";
 
   const form = document.querySelector<HTMLFormElement>("[data-debt-form]");
   const results = document.querySelector<HTMLElement>("[data-debt-results]");
@@ -662,10 +670,9 @@ const anchorLinks = [
         copyButton.removeAttribute("aria-live");
       }, 2500);
     };
-    try {
-      await navigator.clipboard.writeText(shareInput.value);
+    if (await copyText(shareInput.value)) {
       announce("Link copied");
-    } catch {
+    } else {
       // The link stays selected in the field above, ready to copy by hand.
       announce("Copy it from the field above");
     }

@@ -9,7 +9,7 @@ import ProseTable from "../../components/ProseTable.astro";
 import GrantStateDiagram from "../../components/GrantStateDiagram.astro";
 import StandardPager from "../../components/StandardPager.astro";
 import StandardPublicationHistory from "../../components/StandardPublicationHistory.astro";
-import { standardsContent } from "../../content/standards";
+import { getListedStandards, standardsContent } from "../../content/standards";
 import { derivePublicationMetadata } from "../../utils/publication";
 import { compareRegistryToDocument } from "../../utils/clause-registry";
 
@@ -157,12 +157,7 @@ if (
        Publication history or Motivating theory. */
   }
   <SemanticConnections entityId={slugStr} headingLevel={2} />
-  <StandardPager
-    currentSlug={slugStr}
-    standards={standardsContent.standards.filter(
-      (standard) => standard.listedOnSite !== false,
-    )}
-  />
+  <StandardPager currentSlug={slugStr} standards={getListedStandards()} />
   <CitationBlock
     title={citationTitle}
     permalink={data.permalink}

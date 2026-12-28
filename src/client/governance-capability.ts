@@ -1,3 +1,5 @@
+import { copyText } from "../utils/clipboard";
+
 const detailBlocks = Array.from(
   document.querySelectorAll<HTMLDetailsElement>("details[data-implication]"),
 );
@@ -56,14 +58,8 @@ copyButtons.forEach((button) => {
 
   const onCopy = async (event: Event) => {
     event.stopPropagation();
-    try {
-      await navigator.clipboard.writeText(value);
-      status.textContent = "Copied";
-      status.classList.add("is-visible");
-    } catch {
-      status.textContent = "Copy failed";
-      status.classList.add("is-visible");
-    }
+    status.textContent = (await copyText(value)) ? "Copied" : "Copy failed";
+    status.classList.add("is-visible");
 
     clearTimeout(resetTimer);
     resetTimer = window.setTimeout(() => {

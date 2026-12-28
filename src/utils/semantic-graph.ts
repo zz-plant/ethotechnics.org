@@ -3,7 +3,7 @@ import { diagnosticsContent } from "../content/diagnostics";
 import { glossaryContent } from "../content/glossary";
 import { stripHtml } from "./glossary-helpers";
 import { incidentLessons } from "../content/incidents";
-import { standardClauses, standardsContent } from "../content/standards";
+import { getListedStandards, standardClauses } from "../content/standards";
 
 export type EntityType =
   | "standard"
@@ -42,8 +42,7 @@ export interface ResolvedSemanticContext {
 
 // Build index of all standards
 const standardsMap = new Map<string, SemanticNode>();
-for (const std of standardsContent.standards) {
-  if (std.listedOnSite === false) continue;
+for (const std of getListedStandards()) {
   standardsMap.set(std.slug, {
     id: std.id,
     slug: std.slug,

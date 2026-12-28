@@ -181,7 +181,7 @@ const breadcrumbItems = [
                 {toolReading.map((link) => (
                   <li>
                     <a href={link.href}>{link.label}</a>
-                    {link.note && <span class="muted"> — {link.note}</span>}
+                    {link.note && <span class="muted">: {link.note}</span>}
                   </li>
                 ))}
               </ul>
@@ -228,7 +228,7 @@ const breadcrumbItems = [
         others.map((entry) => (
           <li>
             <a href={rolePermalink(entry.id)}>{entry.label}</a>
-            <span class="muted"> — {entry.who}</span>
+            <span class="muted">: {entry.who}</span>
           </li>
         ))
       }

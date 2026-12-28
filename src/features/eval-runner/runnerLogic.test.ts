@@ -24,7 +24,6 @@ describe("runnerLogic mathematical edge cases", () => {
     layer: "agent",
     standardRefs: ["STD-01"],
     glossaryRefs: ["stoppability"],
-    testCases: [],
     scoringMethod: {
       type: "min-threshold",
       passingScore: 70,

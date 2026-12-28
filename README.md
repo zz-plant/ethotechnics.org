@@ -26,11 +26,11 @@ them. Each one rates six safeguards: what the system can do, what it is permitte
 evidence behind the permission, how hard it would be to do without, who can challenge it, and who
 can halt it.
 
-![The casebook's entry for Robodebt: drifted or failed on all six safeguards, process unchanged afterward, three years and four months to halt.](docs/assets/ethotechnics.org-casebook.png)
+![The casebook's entry for Robodebt: drifted or failed on all six safeguards, process unchanged afterward, four years and five months to halt.](docs/assets/ethotechnics.org-casebook.png)
 
 | Case                                                                                 | Scale                                                               | Time to halt                              |
 | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------- | ----------------------------------------- |
-| [Robodebt](https://ethotechnics.org/casebook/robodebt)                               | About 470,000 debts raised unlawfully                               | Three years and four months               |
+| [Robodebt](https://ethotechnics.org/casebook/robodebt)                               | About 470,000 debts raised unlawfully                               | Four years and five months                |
 | [The childcare benefits scandal](https://ethotechnics.org/casebook/toeslagenaffaire) | More than 30,000 parents wrongly accused of fraud                   | About seven years                         |
 | [Post Office Horizon](https://ethotechnics.org/casebook/post-office-horizon)         | More than 900 prosecutions                                          | About twenty years                        |
 | [England's 2020 exam grades](https://ethotechnics.org/casebook/ofqual-2020-grades)   | About 39% of A-level grades issued below the teacher-assessed grade | Four days                                 |

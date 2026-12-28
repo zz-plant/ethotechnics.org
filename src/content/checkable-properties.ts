@@ -31,15 +31,10 @@ import {
   CONFORMANCE_FINDING_IDS,
   type ConformanceFindingId,
 } from "../features/record-conformance/conformance";
+import type { SafeguardId } from "./safeguards";
 
 /** The six state variables the laws are written over. */
-export type StateVariable =
-  | "capability"
-  | "authority"
-  | "evidence"
-  | "dependency"
-  | "standing"
-  | "correction";
+export type StateVariable = SafeguardId;
 
 /**
  * A way of observing whether a property holds.
@@ -102,7 +97,7 @@ export const checkableProperties: CheckableProperty[] = [
         what: "transitions a grant and times how long the executor keeps acting on the old state",
       },
     ],
-    gap: "A record probe would need the grant's state at the moment of each action, not just at issue. The authority grant object carries state; the record stream references the grant by id and does not snapshot it.",
+    gap: "A record probe would need the grant's state at the moment of each action, not only at issue. The authority grant object carries state; the record stream references the grant by id and does not snapshot it.",
   },
   {
     id: "chain-boundary-governs-composition",
@@ -321,7 +316,7 @@ export const checkableProperties: CheckableProperty[] = [
         what: "compares each stage's advertised duration against its measured duration",
       },
     ],
-    gap: "An emitted probe would need estimates in the record, not just outcomes. Nothing in STD-07 asks a system to write down what it predicted, which also makes the prediction unfalsifiable after the fact.",
+    gap: "An emitted probe would need estimates in the record, not only outcomes. Nothing in STD-07 asks a system to write down what it predicted, which also makes the prediction unfalsifiable after the fact.",
   },
   {
     id: "imposed-delay-does-not-accumulate",

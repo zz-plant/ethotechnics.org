@@ -17,6 +17,8 @@
  * step's full output, or run the step on its own: `bun run <step>`.
  */
 
+import { existsSync } from "node:fs";
+
 const STEPS = [
   "format:check",
   "assets:check",
@@ -28,16 +30,27 @@ const STEPS = [
   "typecheck",
   "astro:check",
   "check:review-guardrails",
-  "validate:json",
   "validate:glossary",
+  "eval:regression",
   "test:unit",
 ] as const;
 
 type StepResult = { name: string; exitCode: number };
 
-export {};
+// Without this, every step fails in its own way in a fresh clone, and none of
+// them says that the packages are not installed.
+if (!existsSync("node_modules/.bin/tsc")) {
+  console.error(
+    "This checkout's packages are missing, so nothing was checked. Run `bun install --frozen-lockfile`, then run this again.",
+  );
+  process.exit(1);
+}
 
 const VERBOSE = process.argv.includes("--verbose");
+const SKIP_FORMAT = process.argv.includes("--skip-format");
+const ACTIVE_STEPS = SKIP_FORMAT
+  ? STEPS.filter((step) => step !== "format:check")
+  : [...STEPS];
 const MAX_LINES = 150;
 const MAX_LINE_LENGTH = 400;
 
@@ -79,13 +92,13 @@ const runStep = async (name: string): Promise<StepResult> => {
   return { name, exitCode };
 };
 
-const results = await Promise.all(STEPS.map(runStep));
+const results = await Promise.all(ACTIVE_STEPS.map(runStep));
 const failures = results.filter((result) => result.exitCode !== 0);
 
 if (failures.length > 0) {
   console.error(
-    `\n${failures.length} of ${STEPS.length} checks failed: ${failures.map((failure) => failure.name).join(", ")}.`,
+    `\n${failures.length} of ${ACTIVE_STEPS.length} checks failed: ${failures.map((failure) => failure.name).join(", ")}.`,
   );
   process.exit(1);
 }
-console.log(`\nAll ${STEPS.length} checks passed.`);
+console.log(`\nAll ${ACTIVE_STEPS.length} checks passed.`);

@@ -11,7 +11,7 @@ import { cases } from "../content/casebook";
 import { diagnosticsContent } from "../content/diagnostics";
 import { evalsContent } from "../content/evals";
 import { methodContent } from "../content/method";
-import { standardsContent } from "../content/standards";
+import { getListedStandards } from "../content/standards";
 
 const essays = (await getCollection("theory")).length;
 const words = [
@@ -30,9 +30,7 @@ const words = [
   "twelve",
 ];
 const inWords = (count: number) => words[count] ?? String(count);
-const listedStandards = standardsContent.standards.filter(
-  (standard) => standard.listedOnSite !== false,
-).length;
+const listedStandards = getListedStandards().length;
 const safeguards = methodContent.stateVariables
   .map((variable) => variable.state.toLowerCase())
   .join(", ");
@@ -538,9 +536,8 @@ const views = [
 
   .method-stack__layer-trace {
     background: color-mix(in srgb, var(--accent) 6%, var(--panel));
-    border-left: 2px solid var(--accent);
-    padding: var(--space-2) var(--space-3);
-    border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+    border-block: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
+    padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4);
     display: grid;
     gap: var(--space-1);
   }

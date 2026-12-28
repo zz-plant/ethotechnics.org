@@ -62,7 +62,7 @@ const pageTitle = `${title} — Ethotechnics`;
           <ul class="standard-clauses">
             {clauses.map((clause) => (
               <li id={clauseAnchor(clause.id)}>
-                <strong>{clause.id}</strong> ({clause.displayId}) — when{" "}
+                <strong>{clause.id}</strong> ({clause.displayId}): when{" "}
                 {clause.condition}, {clause.obligation}.
                 <br />
                 <span class="muted">
