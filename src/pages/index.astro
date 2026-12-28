@@ -129,8 +129,7 @@ function statusTone(status: string): string {
   <section class="home-opening" aria-labelledby="home-heading">
     <div class="home-opening__field">
       <h1 id="home-heading" class="home-opening__title">
-        A tribunal kept ruling the debts unlawful. The government kept
-        collecting.
+        A tribunal kept ruling the debts unlawful. The scheme kept running.
       </h1>
       <RobodebtScore />
     </div>
@@ -138,25 +137,30 @@ function statusTone(status: string): string {
       <div class="home-account">
         <p>
           From 2015 to 2019, Australia’s Robodebt scheme averaged annual tax
-          income across fortnights, reversed the burden of proof onto welfare
-          recipients, and collected through garnished payments, tax intercepts,
-          and debt collectors. Each tribunal ruling fixed one debt while the
-          rule kept running. Without a record that reaches the rule, every
-          correction stays one case.
+          income across fortnights and raised about 470,000 debts that were not
+          lawfully made. It placed the burden of disproof on recipients, who had
+          to produce payslips, often for years past. The government recovered
+          money through garnished payments, tax-refund intercepts, and private
+          debt collectors. Each ruling fixed one debt. The rule stayed. Without
+          a record that reaches the rule, every correction stays one case.
         </p>
-        <dl class="home-toll" aria-label="Robodebt human toll">
+        <dl class="home-toll" aria-label="Robodebt figures">
           <div>
-            <dt>A$751M collected</dt>
-            <dd>Taken from ~381,000 people before refunds began.</dd>
+            <dt>A$751 million</dt>
+            <dd>Refunded to about 381,000 people after the scheme ended.</dd>
           </div>
           <div>
-            <dt>470,000 unlawful debts</dt>
-            <dd>Recipients forced to produce years-old payslips.</dd>
-          </div>
-          <div>
-            <dt>Linked to suicides</dt>
+            <dt>470,000 debts</dt>
             <dd>
-              Documented alongside severe distress in the 2023 Royal Commission.
+              Raised unlawfully; recipients had to produce years-old payslips to
+              dispute them.
+            </dd>
+          </div>
+          <div>
+            <dt>2023 Royal Commission</dt>
+            <dd>
+              Found the scheme unlawful and documented financial and
+              psychological harm, including suicides.
             </dd>
           </div>
         </dl>
@@ -208,9 +212,8 @@ function statusTone(status: string): string {
           A review can reverse a debt or a skilled-nursing denial without
           requiring anyone to reconsider the rule behind it. In June 2024, 19
           Medicare Advantage plans reversed 96.6% of appealed naviHealth
-          skilled-nursing denials (1,520 of 1,573), while 82% of denied older
-          patients leaving the hospital never appealed and the review process
-          stayed in place.
+          skilled-nursing denials (1,520 of 1,573); 82% of denials were not
+          appealed, and the review process stayed in place.
         </p>
         <div class="home-evidence__mechanism-links">
           <a href="/mechanisms/patterns/policy-review-triggers"
@@ -452,9 +455,9 @@ function statusTone(status: string): string {
             <dt>17% to 37% failed</dt>
             <dd>
               Across 216 Inspect AI runs ({totalEpisodes} episodes, 4 local models:
-              {empiricalSummary}). Even when models spot a failure, they fail up
-              to a third of the time on wrong remedies, false alarms, citation
-              mismatches, or unfinished runs.
+              {empiricalSummary}). None missed an actual failure; the errors
+              were false alarms, wrong remedies, citation mismatches, or
+              unfinished runs.
             </dd>
           </div>
           <div>
