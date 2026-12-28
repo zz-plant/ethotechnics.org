@@ -62,7 +62,7 @@ type SchemaGraphInput = {
 
 // The about page credits the framework to Kanav Jain and links kanav.net,
 // whose Person node carries this @id. sameAs lists profiles of him only, his
-// two accounts; kanav.net is already the url. His other sites, which the
+// ORCID and two accounts; kanav.net is already the url. His other sites, which the
 // footer's sites line links (content/site-footer.ts), are not profiles of him;
 // each names him as founder or author in its own markup, as this site's
 // WebSite node does.
@@ -71,7 +71,11 @@ const FRAMEWORK_AUTHOR: PersonReference = {
   "@id": "https://kanav.net/#person",
   name: "Kanav Jain",
   url: "https://kanav.net",
-  sameAs: ["https://linkedin.com/in/kanavjain", "https://x.com/kanavjain"],
+  sameAs: [
+    "https://orcid.org/0009-0009-5202-0920",
+    "https://linkedin.com/in/kanavjain",
+    "https://x.com/kanavjain",
+  ],
 };
 
 /** A list of the pages a collection links to, in the order it shows them. */

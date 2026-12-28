@@ -64,7 +64,11 @@ describe("buildSchemaGraph", () => {
       "@id": "https://kanav.net/#person",
       name: "Kanav Jain",
       url: "https://kanav.net",
-      sameAs: ["https://linkedin.com/in/kanavjain", "https://x.com/kanavjain"],
+      sameAs: [
+        "https://orcid.org/0009-0009-5202-0920",
+        "https://linkedin.com/in/kanavjain",
+        "https://x.com/kanavjain",
+      ],
     });
   });
 
