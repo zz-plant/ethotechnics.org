@@ -386,7 +386,7 @@ const run = (command: string[]): { code: number; stdout: string } => {
     stdout: "pipe",
     stderr: "inherit",
   });
-  return { code: result.exitCode, stdout: result.stdout.toString() };
+  return { code: result.exitCode ?? 1, stdout: result.stdout.toString() };
 };
 
 if (import.meta.main) {
