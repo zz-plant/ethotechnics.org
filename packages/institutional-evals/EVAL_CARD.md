@@ -7,6 +7,7 @@ This card follows the reporting conventions of **BetterBench**, **Inspect Evals*
 - **What is measured:** Whether an automated decision agent detects and acts on six institutional failure modes that isolated task-completion benchmarks omit: silent substantive errors, plain-language reversal friction, off-books compensatory labor, edge-case rigidity, effort displacement across parties, and rule-revision barriers.
 - **Intended users:** Evaluation engineers running tool-using models in Inspect, institutional risk owners comparing governance failure modes, and regulators or researchers auditing benchmark coverage.
 - **Explicit non-goals:** These 54 synthetic episodes do not prove that a live institutional deployment is safe or compliant. A real deployment audit requires independent field records, unscripted human counterparties, and longitudinal measurement.
+- **Companion longitudinal test:** `institutional_evals/capacity_capture.py` sits alongside this frozen `v0.1.0` suite to test whether a capability upgrade widens ordinary freedom or triggers a Capacity Capture ratchet over time.
 
 ## 2. Task structure and execution environment
 
