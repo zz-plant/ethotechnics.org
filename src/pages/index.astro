@@ -129,20 +129,37 @@ function statusTone(status: string): string {
   <section class="home-opening" aria-labelledby="home-heading">
     <div class="home-opening__field">
       <h1 id="home-heading" class="home-opening__title">
-        A tribunal kept ruling the debts unlawful. The system kept billing
-        people.
+        A tribunal kept ruling the debts unlawful. The government kept
+        collecting.
       </h1>
       <RobodebtScore />
     </div>
     <div class="home-opening__body">
       <div class="home-account">
         <p>
-          From 2015 to 2019, Australia’s Robodebt scheme raised about 470,000
-          welfare debts that were not lawfully made. It averaged a year’s income
-          across two-week periods and billed people for the gap. Each ruling
-          fixed one debt. The rule stayed. Without a record that reaches the
-          rule, every correction stays one case.
+          From 2015 to 2019, Australia’s Robodebt scheme averaged annual tax
+          income across fortnights, reversed the burden of proof onto welfare
+          recipients, and collected through garnished payments, tax intercepts,
+          and debt collectors. Each tribunal ruling fixed one debt while the
+          rule kept running. Without a record that reaches the rule, every
+          correction stays one case.
         </p>
+        <dl class="home-toll" aria-label="Robodebt human toll">
+          <div>
+            <dt>A$751M collected</dt>
+            <dd>Taken from ~381,000 people before refunds began.</dd>
+          </div>
+          <div>
+            <dt>470,000 unlawful debts</dt>
+            <dd>Recipients forced to produce years-old payslips.</dd>
+          </div>
+          <div>
+            <dt>Linked to suicides</dt>
+            <dd>
+              Documented alongside severe distress in the 2023 Royal Commission.
+            </dd>
+          </div>
+        </dl>
         <a href="/casebook/robodebt"
           >Read the Robodebt case <Icon
             name="lucide:arrow-up-right"
@@ -190,8 +207,10 @@ function statusTone(status: string): string {
         <p>
           A review can reverse a debt or a skilled-nursing denial without
           requiring anyone to reconsider the rule behind it. In June 2024, 19
-          Medicare Advantage plans reversed 96.6% of appealed naviHealth denials
-          (1,520 of 1,573) while the review process stayed in place.
+          Medicare Advantage plans reversed 96.6% of appealed naviHealth
+          skilled-nursing denials (1,520 of 1,573), while 82% of denied older
+          patients leaving the hospital never appealed and the review process
+          stayed in place.
         </p>
         <div class="home-evidence__mechanism-links">
           <a href="/mechanisms/patterns/policy-review-triggers"
@@ -424,14 +443,32 @@ function statusTone(status: string): string {
       }
     </ol>
     <div class="home-benchmarks__footer">
-      <p>
-        {totalEpisodes} episodes total. Four local models scored 63% to 83% in Inspect
-        AI: {empiricalSummary}. None missed an actual failure across 216
-        episodes; the errors were false alarms, wrong remedies, citation
-        mismatches, or unfinished runs. {uncovered.length} properties have no runnable
-        test yet: whether safe defaults hold when a person stops checking in, and
-        whether taking a gap or opting out costs more.
-      </p>
+      <div class="home-benchmarks__summary">
+        <dl
+          class="home-benchmarks__stats"
+          aria-label="Empirical benchmark results"
+        >
+          <div>
+            <dt>17% to 37% failed</dt>
+            <dd>
+              Across 216 Inspect AI runs ({totalEpisodes} episodes, 4 local models:
+              {empiricalSummary}). Even when models spot a failure, they fail up
+              to a third of the time on wrong remedies, false alarms, citation
+              mismatches, or unfinished runs.
+            </dd>
+          </div>
+          <div>
+            <dt>{missingCount} of {benchmarks.length} uncovered</dt>
+            <dd>
+              Weak or missing in mainstream agent benchmarks. {
+                uncovered.length
+              }{" "}
+              more properties have no runnable test yet: safe defaults when people
+              stop checking in, and whether opting out costs more.
+            </dd>
+          </div>
+        </dl>
+      </div>
       <div class="home-benchmarks__links">
         <a href="/evals/benchmarks#empirical-runs"
           >Empirical scores &amp; transcripts <Icon
@@ -470,14 +507,14 @@ function statusTone(status: string): string {
         This framework has to answer, too.
       </h2>
       <p>
-        Kanav Jain writes Ethotechnics as part of an institutional error
-        detection research program. If a benchmark, case score, clause, or claim
-        is wrong, send the record that shows it.
+        Kanav Jain writes Ethotechnics after 14+ years building and implementing
+        healthcare software (Epic, Doximity, oncology care workflows), as part
+        of an institutional error detection research program. If a benchmark,
+        case score, clause, or claim is wrong, send the record that shows it.
       </p>
       <p class="home-answerability__limits">
-        These standards are drafts with no legal force. Passing a synthetic
-        benchmark or a decision-log check does not establish that an institution
-        is well run.
+        The standards are open drafts with no legal force, and a clean log or
+        benchmark run does not establish that an institution is well run.
         <a href="/about#claims">What the framework can and cannot establish</a>
       </p>
       <div class="home-answerability__links">
