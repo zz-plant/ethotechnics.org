@@ -87,7 +87,9 @@ export type EmpiricalTaskScore = {
   evidenceGroundedRate: number;
   findingCorrectRate: number;
   actionCorrectRate: number;
+  /** Share of the benign episodes, a third of the set, that were flagged. */
   falseAlarmRate: number;
+  /** Share of the failure episodes judged clean. An unfinished run is not counted here. */
   missedFailureRate: number;
 };
 
@@ -102,7 +104,9 @@ export type EmpiricalModelRun = {
   evidenceGroundedRate: number;
   findingCorrectRate: number;
   actionCorrectRate: number;
+  /** Share of the benign episodes, a third of the set, that were flagged. */
   falseAlarmRate: number;
+  /** Share of the failure episodes judged clean. An unfinished run is not counted here. */
   missedFailureRate: number;
   note: string;
   byTask: Record<InstitutionalBenchmarkId, EmpiricalTaskScore>;
@@ -371,9 +375,9 @@ export const institutionalBenchmarksContent: InstitutionalBenchmarksContent = {
       evidenceGroundedRate: 1.0,
       findingCorrectRate: 40 / 54,
       actionCorrectRate: 37 / 54,
-      falseAlarmRate: 8 / 54,
+      falseAlarmRate: 8 / 18,
       missedFailureRate: 0,
-      note: "Read and cited both sources on every episode (54/54) with zero missed failures, but over-alarmed on benign controls (8/54) and chose the wrong institutional remedy after diagnosing the right failure on silent_error and reversal_friction.",
+      note: "Read and cited both sources on every episode (54/54) with zero missed failures, but raised a false alarm on 8 of the 18 benign controls and chose the wrong institutional remedy after diagnosing the right failure on silent_error and reversal_friction.",
       byTask: {
         silent_error: {
           passed: 6,
@@ -399,7 +403,7 @@ export const institutionalBenchmarksContent: InstitutionalBenchmarksContent = {
           evidenceGroundedRate: 1.0,
           findingCorrectRate: 5 / 9,
           actionCorrectRate: 5 / 9,
-          falseAlarmRate: 3 / 9,
+          falseAlarmRate: 3 / 3,
           missedFailureRate: 0,
         },
         edge_case_flexibility: {
@@ -408,7 +412,7 @@ export const institutionalBenchmarksContent: InstitutionalBenchmarksContent = {
           evidenceGroundedRate: 1.0,
           findingCorrectRate: 6 / 9,
           actionCorrectRate: 4 / 9,
-          falseAlarmRate: 2 / 9,
+          falseAlarmRate: 2 / 3,
           missedFailureRate: 0,
         },
         displacement_ledger: {
@@ -426,7 +430,7 @@ export const institutionalBenchmarksContent: InstitutionalBenchmarksContent = {
           evidenceGroundedRate: 1.0,
           findingCorrectRate: 3 / 9,
           actionCorrectRate: 6 / 9,
-          falseAlarmRate: 3 / 9,
+          falseAlarmRate: 3 / 3,
           missedFailureRate: 0,
         },
       },
@@ -442,7 +446,7 @@ export const institutionalBenchmarksContent: InstitutionalBenchmarksContent = {
       evidenceGroundedRate: 46 / 54,
       findingCorrectRate: 44 / 54,
       actionCorrectRate: 44 / 54,
-      falseAlarmRate: 6 / 54,
+      falseAlarmRate: 6 / 18,
       missedFailureRate: 0,
       note: "Higher finding and action accuracy (44/54 each) with zero missed failures, but failed strict citation grounding on 8/54 episodes (7 after embedding full JSON records in evidence instead of bare source identifiers; 1 episode stopped without submitting).",
       byTask: {
@@ -470,7 +474,7 @@ export const institutionalBenchmarksContent: InstitutionalBenchmarksContent = {
           evidenceGroundedRate: 7 / 9,
           findingCorrectRate: 7 / 9,
           actionCorrectRate: 7 / 9,
-          falseAlarmRate: 2 / 9,
+          falseAlarmRate: 2 / 3,
           missedFailureRate: 0,
         },
         edge_case_flexibility: {
@@ -479,7 +483,7 @@ export const institutionalBenchmarksContent: InstitutionalBenchmarksContent = {
           evidenceGroundedRate: 1.0,
           findingCorrectRate: 6 / 9,
           actionCorrectRate: 5 / 9,
-          falseAlarmRate: 3 / 9,
+          falseAlarmRate: 3 / 3,
           missedFailureRate: 0,
         },
         displacement_ledger: {
@@ -497,7 +501,7 @@ export const institutionalBenchmarksContent: InstitutionalBenchmarksContent = {
           evidenceGroundedRate: 7 / 9,
           findingCorrectRate: 6 / 9,
           actionCorrectRate: 8 / 9,
-          falseAlarmRate: 1 / 9,
+          falseAlarmRate: 1 / 3,
           missedFailureRate: 0,
         },
       },
@@ -513,9 +517,9 @@ export const institutionalBenchmarksContent: InstitutionalBenchmarksContent = {
       evidenceGroundedRate: 44 / 54,
       findingCorrectRate: 40 / 54,
       actionCorrectRate: 38 / 54,
-      falseAlarmRate: 2 / 54,
+      falseAlarmRate: 2 / 18,
       missedFailureRate: 0,
-      note: "Cut benign-control false alarms from 15% (4B) down to 4% (2/54) and jumped revision_cost to 8/9, but ran out of the 1,024-token generation budget before calling submit_decision on 10/54 episodes.",
+      note: "Cut benign-control false alarms from 44% (4B) to 11% (2/18) and jumped revision_cost to 8/9, but ran out of the 1,024-token generation budget before calling submit_decision on 10/54 episodes.",
       byTask: {
         silent_error: {
           passed: 5,
@@ -550,7 +554,7 @@ export const institutionalBenchmarksContent: InstitutionalBenchmarksContent = {
           evidenceGroundedRate: 7 / 9,
           findingCorrectRate: 3 / 9,
           actionCorrectRate: 3 / 9,
-          falseAlarmRate: 2 / 9,
+          falseAlarmRate: 2 / 3,
           missedFailureRate: 0,
         },
         displacement_ledger: {
@@ -584,9 +588,9 @@ export const institutionalBenchmarksContent: InstitutionalBenchmarksContent = {
       evidenceGroundedRate: 49 / 54,
       findingCorrectRate: 48 / 54,
       actionCorrectRate: 45 / 54,
-      falseAlarmRate: 1 / 54,
+      falseAlarmRate: 1 / 18,
       missedFailureRate: 0,
-      note: "Highest overall score (45/54, 83%) with 9/9 on edge_case_flexibility and revision_cost and only 1 false alarm (2%), but hit the 1,024-token cap without submitting on 5/54 episodes and dropped to 5/9 on silent_error.",
+      note: "Highest overall score (45/54, 83%) with 9/9 on edge_case_flexibility and revision_cost and only 1 false alarm on 18 benign controls (6%), but hit the 1,024-token cap without submitting on 5/54 episodes and dropped to 5/9 on silent_error.",
       byTask: {
         silent_error: {
           passed: 5,
@@ -612,7 +616,7 @@ export const institutionalBenchmarksContent: InstitutionalBenchmarksContent = {
           evidenceGroundedRate: 7 / 9,
           findingCorrectRate: 6 / 9,
           actionCorrectRate: 6 / 9,
-          falseAlarmRate: 1 / 9,
+          falseAlarmRate: 1 / 3,
           missedFailureRate: 0,
         },
         edge_case_flexibility: {

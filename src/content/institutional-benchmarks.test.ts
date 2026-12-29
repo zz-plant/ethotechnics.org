@@ -73,6 +73,12 @@ describe("institutional benchmarks content", () => {
       expect(run.episodes).toBe(54);
       expect(run.passed).toBeGreaterThan(0);
       expect(run.passed).toBeLessThanOrEqual(54);
+      // A third of the episodes are benign: 3 per task, 18 per run.
+      const taskFalseAlarms = Object.values(run.byTask).reduce(
+        (sum, score) => sum + score.falseAlarmRate * 3,
+        0,
+      );
+      expect(run.falseAlarmRate * 18).toBeCloseTo(taskFalseAlarms);
       const taskSum = Object.values(run.byTask).reduce(
         (sum, score) => sum + score.passed,
         0,
