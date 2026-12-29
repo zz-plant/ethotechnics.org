@@ -277,9 +277,14 @@
         "title": "Human impact safety case",
         "description": "A safety case for human impact: a standard set of tests with thresholds declared in advance, the evidence each produces, and the limits past which a system does not deploy.",
         "status": "Draft",
-        "version": "0.7.2",
+        "version": "0.8",
         "changelogHref": "/standards/std-06-human-impact-safety-case#publication-history",
         "changelogEntries": [
+          {
+            "version": "0.8",
+            "date": "2026-12-17",
+            "summary": "§5.4 separates retained expertise from reproducible expertise where dependency depth is one or more. The dependency record schema (v1.2.0) gains the matching expertise_reproduction fields, and alternative training methods satisfy the clause."
+          },
           {
             "version": "0.7.2",
             "date": "2026-11-24",
