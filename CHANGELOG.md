@@ -12,6 +12,17 @@ standard versions, and cited revisions relate.
 
 ## [Unreleased]
 
+## [1.23.0] - 2026-12-29
+
+### Added
+
+- **Six institutional benchmarks for Inspect:** 54 made-up episodes in `packages/institutional-evals`,
+  with scripted controls and the results of local model runs, at `/evals/benchmarks`.
+- **A page of healthcare cases, `/casebook/healthcare-ai`:** the Epic Sepsis Model, Optum's risk score,
+  and naviHealth's skilled-nursing denials, scored on the same six safeguards under the page's own
+  admission rule.
+- **STD-06 v0.8:** §5.4 separates retained expertise from reproducible expertise.
+
 ### Changed
 
 - **The homepage has a new look, "Scorecard":** the headline and Robodebt's six scores stand on an orange
@@ -601,7 +612,8 @@ standard versions, and cited revisions relate.
 - **Platform foundation:** Astro architecture deployed on Cloudflare Workers, responsive layouts,
   Pagefind search integration, and Bun/Playwright test suites.
 
-[Unreleased]: https://github.com/zz-plant/ethotechnics.org/compare/v1.11.0...HEAD
+[Unreleased]: https://github.com/zz-plant/ethotechnics.org/compare/v1.23.0...HEAD
+[1.23.0]: https://github.com/zz-plant/ethotechnics.org/releases/tag/v1.23.0
 [1.22.0]: https://github.com/zz-plant/ethotechnics.org/tree/7eb7f5cdd47723c05ecc5cf82e6512aea12df45a
 [1.11.0]: https://github.com/zz-plant/ethotechnics.org/releases/tag/v1.11.0
 [1.10.0]: https://github.com/zz-plant/ethotechnics.org/releases/tag/v1.10.0
