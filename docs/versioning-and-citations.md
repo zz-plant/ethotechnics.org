@@ -45,7 +45,7 @@ If an audit or legal review cites an earlier standard revision:
 
 The repository `CHANGELOG.md` records notable changes across the platform adhering to Keep a Changelog:
 
-- **Tagged Releases (`v1.0.0` – `v1.11.0`, `v1.23.0`):** Represent official GitHub release milestones published at https://github.com/zz-plant/ethotechnics.org/releases.
+- **Tagged Releases (`v1.0.0` – `v1.11.0`, `v1.23.0`, `v1.23.1`):** Represent official GitHub release milestones published at https://github.com/zz-plant/ethotechnics.org/releases.
 - **Editorial / Continuous Records (`1.12.0` – `1.22.0`):** Represent chronological editorial milestones documented in repository history.
 - **Unreleased Changes:** All new work is documented under `## [Unreleased]` until an explicit maintainer release step tags a release commit.
 

@@ -12,6 +12,19 @@ standard versions, and cited revisions relate.
 
 ## [Unreleased]
 
+## [1.23.1] - 2026-12-29
+
+### Fixed
+
+- **The method page's case examples match the casebook:** Capability now cites Robodebt and the
+  childcare benefits scandal, because the casebook scores that safeguard as held for England's 2020
+  exam grades and Apple Card. The childcare benefits system ran for six years and six months, not
+  "over a decade". The two Horizon lines say what the court found and what the authority to
+  prosecute rested on. No score changed.
+- **The method page no longer points to glossary entries that were retired** in glossary v2.0.0.
+- **The README's dates match the casebook:** Robodebt ran from 2015, and the childcare benefits
+  system for six years and six months.
+
 ## [1.23.0] - 2026-12-29
 
 ### Added
@@ -612,7 +625,8 @@ standard versions, and cited revisions relate.
 - **Platform foundation:** Astro architecture deployed on Cloudflare Workers, responsive layouts,
   Pagefind search integration, and Bun/Playwright test suites.
 
-[Unreleased]: https://github.com/zz-plant/ethotechnics.org/compare/v1.23.0...HEAD
+[Unreleased]: https://github.com/zz-plant/ethotechnics.org/compare/v1.23.1...HEAD
+[1.23.1]: https://github.com/zz-plant/ethotechnics.org/releases/tag/v1.23.1
 [1.23.0]: https://github.com/zz-plant/ethotechnics.org/releases/tag/v1.23.0
 [1.22.0]: https://github.com/zz-plant/ethotechnics.org/tree/7eb7f5cdd47723c05ecc5cf82e6512aea12df45a
 [1.11.0]: https://github.com/zz-plant/ethotechnics.org/releases/tag/v1.11.0

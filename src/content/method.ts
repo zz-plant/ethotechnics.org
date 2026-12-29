@@ -130,7 +130,7 @@ export const methodContent: MethodContent = {
       currentAssets: [
         "Agent schema fields for who can halt or override an agent, how much it does unattended, and which kinds of action it may take",
         "Authority grant register (MEC-13)",
-        "Glossary entries on design authority, the authority to reverse a decision, permission surfaces, and override lanes",
+        "The glossary entry on permission surfaces, and the explainer on design authority",
         "STD-07 Article II: every action names the authorization it ran under, and a delegation with no revocation conditions is a transfer",
         "STD-08 Part A: a grant is a lease, renewal states its evidence in advance, and widening scope is a new authorization",
         "Delegation audit (self-report): lists the kinds of action no written grant covers",
