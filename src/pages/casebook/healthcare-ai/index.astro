@@ -152,6 +152,14 @@ const publication = derivePublicationMetadata({
                 <dd>{entry.halt.haltedBy}</dd>
               </div>
             </>
+          ) : entry.halt.status === "paused" ? (
+            <div>
+              <dt>Halt</dt>
+              <dd>
+                Paused at {entry.halt.where} in {entry.halt.when}.{" "}
+                {entry.halt.note} Last checked {formatDate(entry.halt.asOf)}.
+              </dd>
+            </div>
           ) : (
             <div>
               <dt>Halt</dt>

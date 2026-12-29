@@ -24,7 +24,8 @@ import type {
  *   that rested only on press was cut, and where a score rested only on press
  *   the score is withheld and the case says so.
  * - `halt` replaces timeToHalt, haltSpan, timeToHaltDays, and haltedBy, so a
- *   case can say that no halt is on the record.
+ *   case can say that no halt is on the record, or that one site paused the
+ *   system.
  * - Every score is this project's draft reading (`scoreStatus: "draft"`).
  * - `gaps` lists what could not be confirmed and was left out.
  *
@@ -46,6 +47,15 @@ export type PillarHalt =
     }
   | {
       status: "not-halted";
+      /** The date the record was last checked. */
+      asOf: string;
+      note: string;
+    }
+  | {
+      /** Switched off at one site, not withdrawn by whoever supplies it. */
+      status: "paused";
+      where: string;
+      when: string;
       /** The date the record was last checked. */
       asOf: string;
       note: string;
@@ -112,7 +122,7 @@ export const healthcareCasebookContent: HealthcareCasebookContent = {
   scoreStatement:
     "Every score on this page is this project's own draft reading of the record. It is not a finding by the study's authors, a court, or a regulator, and it is not a verdict on anyone. Where a draft score rested only on press, it is withheld and the case says so.",
   haltStatement:
-    "No system on this page has a halt on the record. The first two cases were last checked on October 8, 2026, and the denial case on December 9, 2026; no record was found that any was withdrawn.",
+    "One hospital paused the sepsis alerts in April 2020. No record was found that any system on this page was withdrawn. The sepsis case was last checked on December 29, 2026, the risk score on October 8, 2026, and the denial case on December 9, 2026.",
 };
 
 export const healthcareCases: PillarCase[] = [
@@ -120,27 +130,31 @@ export const healthcareCases: PillarCase[] = [
     slug: "epic-sepsis-model",
     title: "The Epic Sepsis Model",
     system:
-      "A proprietary model that Epic Systems built into its electronic health record. It scores hospitalized patients for sepsis every 15 minutes and alerts clinicians above a set score.",
+      "Version 1 of a proprietary model that Epic Systems built into its electronic health record. It scores hospitalized patients for sepsis every 15 minutes and alerts clinicians above a set score.",
     jurisdiction:
       "United States · Epic Systems (vendor); Michigan Medicine (the deployment studied)",
     period: "December 2018 to October 2019, the period the study covers",
     scale:
-      "38,455 hospitalizations of 27,697 adults at Michigan Medicine. The model alerted on 6,971 hospitalizations (18%) and missed 1,709 of the 2,552 patients with sepsis (67%). The study reports the model in use at hundreds of US hospitals.",
+      "38,455 hospitalizations of 27,697 adults at Michigan Medicine. The model reached its alert score in 6,971 hospitalizations (18%) and missed 1,709 of the 2,552 patients with sepsis (67%). The study reports the model in use at hundreds of US hospitals.",
     halt: {
-      status: "not-halted",
-      asOf: "2026-10-08",
-      note: "No record found that the model was withdrawn.",
+      status: "paused",
+      where: "Michigan Medicine",
+      when: "April 2020",
+      asOf: "2026-12-29",
+      note: "The hospital paused the alerts after nurses reported too many of them. No record found that the vendor withdrew the model.",
     },
     errorsCarriedBy:
-      "Patients with sepsis the model did not flag (1,709 of 2,552 in the study) and the clinicians who received alerts on 6,971 hospitalizations.",
+      "Patients with sepsis the model did not flag (1,709 of 2,552 in the study), and the nurses and other clinicians who handled its alerts.",
     published: "2026-11-10T00:00:00Z",
     summary:
-      "A sepsis alert in use at hundreds of US hospitals. The study says it had not been adequately evaluated. When one hospital checked, the model missed 67% of sepsis cases and alerted on 18% of hospitalizations.",
+      "A sepsis alert in use at hundreds of US hospitals. The study says it had not been adequately evaluated. When one hospital checked, the model missed 67% of sepsis cases and reached its alert score in 18% of hospitalizations.",
     metaDescription:
-      "Michigan Medicine found Epic's sepsis model missed 67% of sepsis cases and alerted on 18% of hospitalizations (AUC 0.63, 2021). Draft scores.",
+      "Michigan Medicine found Epic's sepsis model missed 67% of sepsis cases (AUC 0.63, 2021). It had paused the alerts in April 2020. Draft scores.",
     narrative: [
-      "The Epic Sepsis Model is a proprietary score built into Epic's electronic health record. It recalculates every 15 minutes, and alerts fire at or above a set score; the study used 6. Michigan Medicine is the University of Michigan's academic health system. Its researchers evaluated the model on 38,455 hospitalizations of 27,697 adults admitted between 6 December 2018 and 20 October 2019. Sepsis occurred in 2,552 of them.",
-      "JAMA Internal Medicine published the study on 21 June 2021. It found an area under the curve of 0.63. The authors call that substantially worse than the performance reported by the model's developer. At a score of 6 or higher, the model alerted on 6,971 hospitalizations (18% of the total) and still did not identify 1,709 of the patients with sepsis (67%). It identified 183 patients with sepsis (7%) who had not already received timely antibiotics. The authors wrote that the model's widespread adoption despite poor performance raises fundamental concerns about sepsis management nationally.",
+      "The Epic Sepsis Model is a proprietary score built into Epic's electronic health record. It recalculates every 15 minutes, and alerts fire at or above a set score. The study used 6, which the hospital's operations committee had chosen from the 5 to 8 the developer recommends. Michigan Medicine is the University of Michigan's academic health system. Its researchers evaluated the model on 38,455 hospitalizations of 27,697 adults admitted between 6 December 2018 and 20 October 2019. Sepsis occurred in 2,552 of them. The hospital turned alerts on in two units in March 2019. The study leaves out hospitalizations that were eligible for a real alert.",
+      "JAMA Internal Medicine published the study on 21 June 2021. It found an area under the curve of 0.63. The authors call that substantially worse than the performance reported by the model's developer. The model reached a score of 6 or higher in 6,971 hospitalizations (18% of the total) and still did not identify 1,709 of the patients with sepsis (67%). It identified 183 patients with sepsis (7%) who had not already received timely antibiotics. The authors wrote that the model's widespread adoption despite poor performance raises fundamental concerns about sepsis management nationally.",
+      "In April 2020, three to four weeks after its first COVID-19 hospitalization, the University of Michigan paused the alerts because nurses reported too many. A second study, published in JAMA Network Open in November 2021, counted alerts at 24 hospitals in four health systems. In the three weeks after each system's first COVID-19 case, the share of patients generating an alert each day rose from 9% to 21%.",
+      "Epic has since released version 2. A study of 227,091 encounters at four health systems, published in February 2026, found that it separates patients with and without sepsis better: the area under the curve ranged from 0.82 to 0.92. Between 13% and 26% of the encounters it flagged had sepsis, and the authors still describe a high alert burden. This case scores version 1.",
       "No court or regulator has made a finding about the model.",
     ],
     timeline: [
@@ -149,13 +163,27 @@ export const healthcareCases: PillarCase[] = [
         what: "The study period begins at Michigan Medicine. The model scores each patient every 15 minutes.",
       },
       {
+        when: "Mar 2019",
+        what: "Michigan Medicine turns the alerts on in two hospital units.",
+      },
+      {
         when: "Oct 2019",
         what: "The study period ends: 38,455 hospitalizations, 2,552 of them with sepsis.",
       },
       {
+        when: "Apr 2020",
+        what: "The University of Michigan pauses the alerts after nurses report too many of them.",
+        evidence: true,
+      },
+      {
         when: "Jun 2021",
-        what: "JAMA Internal Medicine publishes the external validation. The model missed 67% of sepsis cases and alerted on 18% of hospitalizations.",
+        what: "JAMA Internal Medicine publishes the external validation. The model missed 67% of sepsis cases and reached its alert score in 18% of hospitalizations.",
         turn: true,
+        evidence: true,
+      },
+      {
+        when: "Feb 2026",
+        what: "JAMA Network Open publishes a validation of version 2 at four health systems. It finds sepsis better and still has a high alert burden.",
         evidence: true,
       },
     ],
@@ -175,7 +203,7 @@ export const healthcareCases: PillarCase[] = [
         variable: "authority",
         verdict: "drifted",
         finding:
-          "A score above a threshold had the authority to page a clinician. The study says the model's ability to find sepsis had not been adequately evaluated despite its use at hundreds of hospitals. The record found shows no evaluation behind the threshold that decided who was paged.",
+          "A score above a threshold had the authority to page a clinician. The study says the model's ability to find sepsis had not been adequately evaluated despite its use at hundreds of hospitals. The hospital's operations committee chose the score that decided who was paged, from the range the developer recommends. The record found shows no evaluation behind that choice.",
         clauses: [{ standard: "STD-08", clause: "§2.6" }],
         laws: ["II", "III"],
       },
@@ -194,7 +222,7 @@ export const healthcareCases: PillarCase[] = [
         variable: "dependency",
         verdict: "held",
         finding:
-          "The record shows no lock-in. Michigan Medicine could evaluate the model on its own records and report the threshold it used. That is the precondition for switching an alert off or changing it. The cost the record shows is alert burden, not dependence.",
+          "The record shows no lock-in. Michigan Medicine could evaluate the model on its own records and report the threshold it used. In April 2020 it switched the alerts off. The cost the record shows is alert burden, not dependence.",
         clauses: [{ standard: "STD-06", clause: "§5.1" }],
         laws: ["V"],
       },
@@ -202,7 +230,7 @@ export const healthcareCases: PillarCase[] = [
         variable: "standing",
         verdict: "failed",
         finding:
-          "The record found shows no way for a patient the model missed to know a score existed, and no route by which the clinicians absorbing alerts on 6,971 hospitalizations could oblige the vendor to answer.",
+          "The record found shows no way for a patient the model missed to know a score existed, and no route by which the clinicians handling the alerts could oblige the vendor to answer.",
         clauses: [
           { standard: "STD-02", clause: "§8.1" },
           { standard: "STD-02", clause: "§8.4" },
@@ -213,7 +241,7 @@ export const healthcareCases: PillarCase[] = [
         variable: "correction",
         verdict: "withheld",
         finding:
-          "The draft reading of this safeguard rested on press reports, which this page does not cite. No record found that the model was withdrawn.",
+          "Nurses' reports got the alerts paused at one hospital. The vendor's response to the 2021 study was found only in press reports, which this page does not cite, so the safeguard is not scored.",
         clauses: [],
         laws: [],
       },
@@ -221,7 +249,7 @@ export const healthcareCases: PillarCase[] = [
     learningOutcome: {
       verdict: "withheld",
       finding:
-        "The draft reading rested on press reports, which this page does not cite. No record shows hospitals that had already deployed the model re-validating it.",
+        "The draft reading rested on press reports, which this page does not cite. The vendor has released a second version, and four health systems have tested it.",
     },
     theMissingRecord:
       "An evaluation independent of the vendor, at the hospital where the alerts fire, before they go live. STD-08 §4.6 refuses to count detection that the supplier alone performs, and STD-06 §2.2 requires each threshold to be declared before the test runs.",
@@ -254,6 +282,20 @@ export const healthcareCases: PillarCase[] = [
         kind: "study",
         date: "2021-06-21",
       },
+      {
+        label:
+          "Wong A, Cao J, Lyons PG, et al., Quantification of Sepsis Model Alerts in 24 US Hospitals Before and During the COVID-19 Pandemic, JAMA Network Open 4(11):e2135286",
+        href: "https://doi.org/10.1001/jamanetworkopen.2021.35286",
+        kind: "study",
+        date: "2021-11-01",
+      },
+      {
+        label:
+          "Wong A, Currey D, Schwinne M, et al., Multicenter Prospective Validation of an Updated Proprietary Sepsis Prediction Model, JAMA Network Open 9(2):e260181",
+        href: "https://doi.org/10.1001/jamanetworkopen.2026.0181",
+        kind: "study",
+        date: "2026-02-02",
+      },
     ],
     meetsAdmissionRule: true,
     admissionReason:
@@ -261,9 +303,9 @@ export const healthcareCases: PillarCase[] = [
     scoreStatus: "draft",
     gaps: [
       "The developer's reported performance is not stated here, though the study cites figures from Epic's documentation. This page says only what the abstract says: the model performed substantially worse.",
-      "No record found of the model being withdrawn.",
+      "No record found of the vendor withdrawing the model, or of when Michigan Medicine turned the alerts back on.",
       "No FDA action or finding specific to this model was found.",
-      "The vendor's response to the study, and what happened to the model after it, were found only in press. They are left out, and the two readings that rested on them, correction and what the institution changed afterward, are not scored.",
+      "The vendor's response to the 2021 study was found only in press. It is left out, and the two readings that rested on it, correction and what the institution changed afterward, are not scored.",
     ],
   },
   {
@@ -323,7 +365,7 @@ export const healthcareCases: PillarCase[] = [
         variable: "authority",
         verdict: "drifted",
         finding:
-          "A score built to predict spending was given the authority to decide who got extra care: above the 97th percentile, enrollment was automatic. The threshold traded one kind of error for another, and nothing on the record named which, or for whom.",
+          "A score built to predict spending was given the authority to decide who got extra care: patients above the 97th percentile were automatically identified for enrollment. The threshold traded one kind of error for another, and nothing on the record named which, or for whom.",
         clauses: [{ standard: "STD-08", clause: "§2.6" }],
         laws: ["II", "III"],
       },

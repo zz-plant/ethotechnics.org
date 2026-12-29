@@ -74,20 +74,29 @@ describe("healthcare pillar", () => {
     }
   });
 
-  it("says no system was halted only while that is what every case records", () => {
-    expect(healthcareCasebookContent.haltStatement).toContain(
-      "No system on this page has a halt on the record.",
+  it("says which system was paused, and that none was withdrawn", () => {
+    const statement = healthcareCasebookContent.haltStatement;
+    expect(statement).toContain(
+      "No record was found that any system on this page was withdrawn.",
     );
-    expect(healthcareCases.length).toBe(3);
+    const status = Object.fromEntries(
+      healthcareCases.map((entry) => [entry.slug, entry.halt.status]),
+    );
+    expect(status).toEqual({
+      "epic-sepsis-model": "paused",
+      "optum-impact-pro": "not-halted",
+      "navihealth-skilled-nursing-denials": "not-halted",
+    });
     for (const entry of healthcareCases) {
-      expect(entry.halt.status, entry.slug).toBe("not-halted");
-      if (entry.halt.status === "not-halted") {
-        expect(entry.halt.asOf, entry.slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-        expect(healthcareCasebookContent.haltStatement, entry.slug).toContain(
-          entry.halt.asOf === "2026-10-08"
-            ? "October 8, 2026"
-            : "December 9, 2026",
-        );
+      if (entry.halt.status === "halted") continue;
+      expect(entry.halt.asOf, entry.slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      const checked = new Date(entry.halt.asOf).toLocaleDateString("en-US", {
+        dateStyle: "long",
+        timeZone: "UTC",
+      });
+      expect(statement, entry.slug).toContain(checked);
+      if (entry.halt.status === "paused") {
+        expect(statement, entry.slug).toContain(entry.halt.when);
       }
     }
   });
