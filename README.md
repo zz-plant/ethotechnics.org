@@ -6,7 +6,7 @@
 
 **When an automated system is wrong, does anyone have to change it?**
 
-From 2016 to 2019, Robodebt's automated rule raised about 470,000 Australian welfare debts that
+From 2015 to 2019, Robodebt's automated rule raised about 470,000 Australian welfare debts that
 were not lawfully made. A tribunal found individual debts unlawful dozens of times. The rule kept
 running.
 
@@ -39,7 +39,7 @@ can halt it.
 | Case                                                                                 | Scale                                                               | Time to halt                              |
 | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------- | ----------------------------------------- |
 | [Robodebt](https://ethotechnics.org/casebook/robodebt)                               | About 470,000 debts raised unlawfully                               | Four years and five months                |
-| [The childcare benefits scandal](https://ethotechnics.org/casebook/toeslagenaffaire) | More than 30,000 parents wrongly accused of fraud                   | About seven years                         |
+| [The childcare benefits scandal](https://ethotechnics.org/casebook/toeslagenaffaire) | More than 30,000 parents wrongly accused of fraud                   | Six years and six months                  |
 | [Post Office Horizon](https://ethotechnics.org/casebook/post-office-horizon)         | More than 900 prosecutions                                          | About twenty years                        |
 | [England's 2020 exam grades](https://ethotechnics.org/casebook/ofqual-2020-grades)   | About 39% of A-level grades issued below the teacher-assessed grade | Four days                                 |
 | [Apple Card credit limits](https://ethotechnics.org/casebook/apple-card)             | No unlawful discrimination found; applicants could not get reasons  | About seventeen months to a policy change |
