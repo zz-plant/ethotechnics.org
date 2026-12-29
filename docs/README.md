@@ -57,11 +57,8 @@ Use this map before adding or editing docs so guidance stays easy to find and ma
 
 ### Planning and roadmap docs
 
-- [`planning/research-positioning-2026-09.md`](planning/research-positioning-2026-09.md): proposed
-  positioning, prior-work attribution, and research contribution changes.
-
-- [`planning/planning-and-audits.md`](planning/planning-and-audits.md): consolidated hub for roadmap, PRDs, UX
-  audits, and long-range strategy tracks.
+- [`planning/planning-and-audits.md`](planning/planning-and-audits.md): consolidated hub for roadmap, PRDs,
+  and long-range strategy tracks.
 - [`planning/reconstruction-plan-2026-09.md`](planning/reconstruction-plan-2026-09.md): the
   delegated-intelligence rebuild, its layering decision, and the workstreams.
 - [`planning/content-layer-rationale-2026-10.md`](planning/content-layer-rationale-2026-10.md): why

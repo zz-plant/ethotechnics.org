@@ -8,8 +8,7 @@ evals, and information architecture around a sharpened statement of what Ethotec
 plan, not a spec for a single PR: each workstream below is sized to land as one or a few reviewable
 PRs, and the sequencing section says which order they should go in and why.
 
-It supersedes nothing in [`full-refactor-plan.md`](full-refactor-plan.md), which is about code
-hygiene. This plan is about what the site claims and how its objects fit together.
+This plan is about what the site claims and how its objects fit together.
 
 ## 1. The thesis this rebuild encodes
 
