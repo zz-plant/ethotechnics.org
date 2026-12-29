@@ -2,9 +2,8 @@
 
 Status: proposed, September 29, 2026. This is a plan for instruments and a study design. It is not
 a finding, and it does not change any public page. The ledger schema and both tests are drafted
-as code (see [Implementation](#implementation)); no study has been run. It follows the framing in
-[`research-positioning-2026-09.md`](research-positioning-2026-09.md): hypotheses and tests, not a
-claim of discovery.
+as code (see [Implementation](#implementation)); no study has been run. It states hypotheses and
+tests, not a claim of discovery.
 
 ## Research question
 
