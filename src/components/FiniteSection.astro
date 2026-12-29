@@ -103,7 +103,7 @@ const { hero, measures, institutionalGames, benchmarkHarness, keyTakeaways } =
             </div>
 
             <p class="game-card__setting">
-              <strong>Setting:</strong> {game.setting}
+              <strong>Made-up setting:</strong> {game.setting}
             </p>
 
             <div class="panel panel--glass ledger-panel">
@@ -115,7 +115,7 @@ const { hero, measures, institutionalGames, benchmarkHarness, keyTakeaways } =
               </div>
               <div class="ledger-row ledger-row--audit">
                 <span class="ledger-badge ledger-badge--audit">
-                  What an audit finds
+                  What an audit would find
                 </span>
                 <p class="small">{game.auditLedger}</p>
               </div>
@@ -168,10 +168,10 @@ const { hero, measures, institutionalGames, benchmarkHarness, keyTakeaways } =
       <h3>{benchmarkHarness.title}</h3>
       <p class="muted">{benchmarkHarness.description}</p>
       <div class="harness-meta">
-        <span class="small muted">Framework compatibility:</span>
+        <span class="small muted">Runs on:</span>
         <div class="harness-frameworks">
           {
-            benchmarkHarness.frameworks.map((fw) => (
+            benchmarkHarness.runsOn.map((fw) => (
               <span class="pill pill--ghost">{fw}</span>
             ))
           }

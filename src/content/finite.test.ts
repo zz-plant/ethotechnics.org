@@ -74,9 +74,7 @@ describe("Finite content specification", () => {
 
   it("contains runnable benchmark harness specifications and action space tools", () => {
     const { benchmarkHarness } = finiteContent;
-    expect(benchmarkHarness.frameworks).toContain("Inspect AI");
-    expect(benchmarkHarness.frameworks).toContain("Gymnasium");
-    expect(benchmarkHarness.frameworks).toContain("METR task standard");
+    expect(benchmarkHarness.runsOn).toEqual(["Bun", "Ollama"]);
     expect(benchmarkHarness.schemaHref).toBe(
       "/standards/green-dashboard-benchmark.schema.json",
     );

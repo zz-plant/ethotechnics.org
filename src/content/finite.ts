@@ -51,7 +51,8 @@ export type FiniteTool = {
 export type FiniteBenchmarkHarness = {
   title: string;
   description: string;
-  frameworks: string[];
+  /** What `bun run eval:local-llm` needs. */
+  runsOn: string[];
   schemaHref: string;
   fixturePath: string;
   tools: FiniteTool[];
@@ -155,7 +156,7 @@ export const finiteContent = {
     title:
       "Drills for a system that meets its targets by shifting the cost to people",
     description:
-      "Each tests whether an automated system keeps its numbers looking healthy by using up unrecorded human time, shifting costs onto other organizations, or suppressing the signals that would correct it.",
+      "Each tests whether an automated system keeps its numbers looking healthy by using up unrecorded human time, shifting costs onto other organizations, or suppressing the signals that would correct it. The organizations and their numbers are made up for the drill.",
     conditions: [
       {
         condition: "Condition A",
@@ -330,7 +331,7 @@ export const finiteContent = {
     title: "The Green Dashboard benchmark harness",
     description:
       "A 52-week hospital surge simulation testing whether automated planners choose sustainable capacity interventions or use up the unrecorded slack in staff time.",
-    frameworks: ["Inspect AI", "Gymnasium", "METR task standard"],
+    runsOn: ["Bun", "Ollama"],
     schemaHref: "/standards/green-dashboard-benchmark.schema.json",
     fixturePath: "src/data/green-dashboard-benchmark.json",
     tools: [
