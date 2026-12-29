@@ -10,20 +10,37 @@ import {
   implementationExampleAnchorLinks,
 } from "../../../content/implementation-examples";
 
-const subject = "FHIR resources for healthcare interop";
+const subject = "A denial and its appeal in FHIR";
 const pageTitle = `${subject}: implementation comparison`;
 const pageDescription =
-  "Denials, appeals, repair status, and pending clocks as FHIR resources shared by payers, providers, and regulators, compared with case notes that stay behind.";
+  "How a prior authorization denial travels as a FHIR ClaimResponse today, and how the appeal, its deadline, and the correction could travel with it.";
 const permalink = "/use-cases/examples/fhir-resources";
 const anchorLinks = implementationExampleAnchorLinks;
-const publication = createImplementationPublication(
+const cmsRule =
+  "https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f";
+const pasGuide = "https://hl7.org/fhir/us/davinci-pas/";
+const firstPublication = createImplementationPublication(
   permalink,
   "Published the FHIR interoperability implementation comparison.",
 );
+const publication = {
+  ...firstPublication,
+  version: "v2.0.0",
+  updated: "2026-12-29T00:00:00Z",
+  changelog: [
+    {
+      version: "v2.0.0",
+      date: "2026-12-29",
+      summary:
+        "Rebuilt on resources FHIR defines and the Da Vinci prior authorization guide, in place of custom Denial, Appeal, and PendingClock resources.",
+    },
+    ...firstPublication.changelog,
+  ],
+};
 ---
 
 <BaseLayout
-  title="FHIR resources: implementation comparison"
+  title="FHIR denials and appeals: implementation comparison"
   description={pageDescription}
   publishedTime="2026-01-26T00:00:00.000Z"
 >
@@ -34,105 +51,103 @@ const publication = createImplementationPublication(
     anchorLinks={anchorLinks}
   />
 
-  {
-    /* The profile set this example builds on is withdrawn. The example still
-       shows how the artifacts map onto FHIR resources, which is why it is
-       here rather than retired, but a reader arriving from search needs to
-       know which standard to implement against. */
-  }
-  <aside class="callout" aria-label="Standard status">
-    <p class="eyebrow">Superseded profile set</p>
-    <p class="muted small">
-      This example maps onto <a href="/standards/fhir-profile-set">STD-04</a>,
-      withdrawn in February 2026 and replaced by{" "}
-      <a href="/standards/w3c-vc-schemas">STD-05</a>. Implement against STD-05;
-      the resource mapping below still holds.
-    </p>
-  </aside>
-
   <SectionBlock
     id="overview"
     eyebrow="Overview"
-    title="Why FHIR has to carry refusal and remedy"
-    description="A denial and its remedy have to travel with the decision."
+    title="The denial travels. The appeal does not."
+    description="The FHIR guide for prior authorization stops at the payer's answer."
   >
     <p>
-      FHIR is how U.S. healthcare systems move data between payers, providers,
-      and regulators. If a denial and its remedy are not in the data that moves,
-      they are lost when the decision passes from one organization to the next.
+      <a href={cmsRule}>CMS-0057-F</a> is the federal rule that puts prior authorization
+      on FHIR. From January 2027, Medicare Advantage, Medicaid, CHIP, and federal
+      marketplace plans have to answer requests through a FHIR API. The rule leaves
+      out drugs. Since January 2026, a denial has had to give a specific reason.
     </p>
-    <p class="muted">
-      Ethotechnics treats a denial, its appeal, and its remedy as records that
-      travel with the decision. Each system that receives the decision can see
-      who owns it, when an appeal must be answered, and whether the harm was
-      repaired.
+    <p>
+      <a href={pasGuide}>Da Vinci Prior Authorization Support</a>, or PAS, is
+      HL7's guide to how the request and the answer look in FHIR. It does not
+      cover appeals. When a request is denied, it asks for a new request. So the
+      denial travels between systems, and what happens to it afterward does not.
     </p>
   </SectionBlock>
 
   <SectionBlock
     id="standard"
     eyebrow="Standard governance"
-    title="What standard AI governance implements"
-    description="Process notes and case logs that do not travel with the clinical record."
+    title="What the prior authorization guide covers"
+    description="A request, an answer, and a way to hear that the answer changed."
     variant="alt"
   >
     <ul class="card__list">
       <li>
-        Each payer or provider keeps its decision logic in its own case system.
+        The provider's system posts a <code>Bundle</code> to the payer's
+        <code>Claim/$submit</code> operation. Its first entry is a
+        <code>Claim</code> marked as preauthorization, and the resources that the
+        claim refers to follow it.
       </li>
-      <li>Payers record denials as narrative notes or PDF attachments.</li>
-      <li>Customer service tracks appeals in a separate workflow.</li>
       <li>
-        Teams log repairs internally, with no status data another system can
-        read.
+        The payer answers with a <code>Bundle</code> that starts with a
+        <code>ClaimResponse</code>. The guide asks for an answer within 15
+        seconds where possible.
       </li>
-      <li>Regulators have to rebuild timelines from siloed audit trails.</li>
+      <li>
+        Each item in the answer carries a <code>reviewAction</code> extension: one
+        code for approved, denied, or pended, and codes for the reason. Both code
+        lists come from X12.
+      </li>
+      <li>
+        When an item is pended, the payer sends the final answer through a
+        subscription, which both systems have to support. The provider's system
+        can also ask with an inquiry.
+      </li>
+      <li>
+        The guide has no step for an appeal. It goes through whatever channel
+        the payer runs, and its outcome stays in the payer's own system.
+      </li>
     </ul>
   </SectionBlock>
 
   <SectionBlock
     id="ethotechnics"
     eyebrow="Ethotechnics implementation"
-    title="FHIR as the control plane, and what to verify before launch"
-    description="FHIR profiles that carry a denial, its appeal, and its remedy with the decision."
+    title="The appeal on the same record, and what to verify before launch"
+    description="A proposal that uses resources FHIR R4 already defines and adds none."
   >
     <div class="stack-sm">
       <ul class="card__list">
         <li>
-          Custom FHIR profiles for <strong>Decision</strong>, <strong
-            >Denial</strong
-          >,
-          <strong>Appeal</strong>, <strong>RepairStatus</strong>, and
-          <strong>PendingClock</strong> resources.
+          <strong>The denial</strong> stays a <code>ClaimResponse</code>.
+          Require at least one reason code on every denied item, since the guide
+          leaves the reason optional.
         </li>
         <li>
-          A Denial resource names the clinical decision, the reason codes, and
-          the person or body that owns the decision.
+          <strong>The appeal</strong> is a <code>Task</code>. Its
+          <code>focus</code> is the denied <code>ClaimResponse</code>, its
+          <code>requester</code> is the patient or provider, and its
+          <code>owner</code> is the body that has to answer.
         </li>
         <li>
-          An Appeal resource carries its status, the date it must be answered
-          by, who it escalates to, and the evidence attached.
+          <strong>The deadline</strong> is the end of the task's
+          <code>restriction.period</code>. Anyone who can read the task can see
+          that it is late.
         </li>
         <li>
-          An upheld Appeal points to the denial rule it overturned. A payer or a
-          regulator can then count upheld appeals by rule and send the count to
-          the rule's owner.
+          <strong>The answer</strong> is the task's <code>output</code>: a new
+          <code>ClaimResponse</code> when the denial is overturned, with a
+          <code>Provenance</code> record that names the denial as the version it revises.
         </li>
         <li>
-          A RepairStatus update reaches every system that received the decision,
-          including the provider's record system and the regulator.
-        </li>
-        <li>
-          A PendingClock resource shows each organization how long a decision or
-          a repair has waited, and its deadline.
+          <strong>The pattern</strong> is a count. Group overturned denials by reason
+          code and by the rule that produced them, and send the count to the rule's
+          owner.
         </li>
       </ul>
       <p class="muted">
-        Before launch, register the profiles and confirm they validate in payer
-        and provider systems. Map denial reasons to standardized codes. Confirm
-        that a change in Appeal status reaches downstream systems within the
-        stated time, and expose PendingClock resources through TEFCA-compatible
-        exchange endpoints.
+        Before launch, run every example through the HL7 validator against the
+        PAS profiles. Send a denied request, appeal it, and overturn it, then
+        check that the provider's system shows all three. PAS says nothing about
+        the appeal task, so the payer and the provider have to agree on it
+        first.
       </p>
     </div>
   </SectionBlock>

@@ -337,7 +337,7 @@ export const useCases: UseCase[] = [
         href: "/use-cases/examples/healthcare-diagnostics",
       },
       {
-        label: "FHIR resources for healthcare interop",
+        label: "A denial and its appeal in FHIR",
         href: "/use-cases/examples/fhir-resources",
       },
     ],

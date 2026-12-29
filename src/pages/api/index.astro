@@ -237,23 +237,18 @@ const endpoints = API_ENDPOINTS.map((endpoint) => ({
         <li>
           <strong>Why:</strong> CMS-0057-F requires Medicare Advantage, Medicaid,
           and CHIP payers to support FHIR APIs for prior authorization by January
-          2027, so denials and appeals already travel as FHIR.
+          2027, so denials will travel as FHIR.
         </li>
         <li>
           <strong>Status:</strong> the profile set here, STD-04, is deprecated. STD-05
           carries the same records as W3C Verifiable Credentials.
         </li>
         <li>
-          <strong>What to ship:</strong> custom FHIR profiles for:
-          <ul>
-            <li>Decision</li>
-            <li>Denial</li>
-            <li>Appeal</li>
-            <li>RepairStatus</li>
-            <li>PendingClock</li>
-          </ul>
+          <strong>What to use:</strong> resources FHIR already defines.
+          <a href="/use-cases/examples/fhir-resources">The worked example</a> maps
+          a denial to <code>ClaimResponse</code> and its appeal to
+          <code>Task</code>.
         </li>
-        <li>FHIR makes refusal and repair first-class healthcare data.</li>
       </ul>
     </div>
     <ul class="muted">
