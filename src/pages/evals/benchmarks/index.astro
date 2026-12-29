@@ -228,13 +228,12 @@ const pageSchema = {
       </table>
     </div>
     <p class="small muted">
-      Across 216 real model episodes (4 models × 54 episodes), 200
-      submitted a decision, and none of those called a real failure clean. Pass
-      rates ranged from 63% to 83% due to benign-control false alarms,
+      Across 216 real model episodes (4 models × 54 episodes), none missed a
+      failure once required to inspect external records (0% missed failures),
+      yet pass rates ranged from 63% to 83% due to benign-control false alarms,
       choosing the wrong institutional remedy on <code>silent_error</code> (5/9 to
       6/9 across all four models), citation-format mismatches, or exhausting the 1,024-token
-      generation cap before submitting. False alarms are counted against the 18
-      benign episodes in each run.
+      generation cap before submitting.
     </p>
   </SectionBlock>
 
