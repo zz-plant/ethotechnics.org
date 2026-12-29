@@ -14,7 +14,7 @@ Institutions can absorb the evidence that their systems are wrong: a worker fixe
 error off the books, an appeal settles one case, and the rule goes unexamined. This repository publishes what
 would carry that evidence back to the rule: draft standards, JSON Schemas for the records, a
 checker that grades decision logs, and five public failures scored on the same six safeguards.
-Its quantitative test of error propagation and repair time in healthcare AI workflows is
+Its planned test of error propagation and repair time in healthcare AI workflows is
 [Fast Harm, Slow Repair](https://github.com/zz-plant/fast-harm-slow-repair), kept as a diagnostic
 instrument under Ethotechnics rather than a separate theory.
 
