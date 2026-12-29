@@ -12,15 +12,6 @@ standard versions, and cited revisions relate.
 
 ## [Unreleased]
 
-### Fixed
-
-- **The Epic sepsis case records that Michigan Medicine paused the alerts in April 2020.** The page
-  said no system on it had a halt on the record. The case now cites the study that reports the pause
-  and the February 2026 validation of version 2, and says that version 1 is the one scored. The 6,971
-  hospitalizations are described as reaching the alert score, because the study left out those
-  eligible for a real alert. No score changed.
-- **The healthcare use case and `llms-full.txt` count three healthcare cases**, not two.
-
 ## [1.23.1] - 2026-12-29
 
 ### Fixed
