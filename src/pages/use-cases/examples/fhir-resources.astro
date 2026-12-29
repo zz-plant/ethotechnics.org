@@ -80,13 +80,15 @@ const publication = {
   >
     <ul class="card__list">
       <li>
-        The provider's system posts a <code>Claim</code>, with its
-        <code>use</code> set to preauthorization, to the payer's
-        <code>Claim/$submit</code> operation.
+        The provider's system posts a <code>Bundle</code> to the payer's
+        <code>Claim/$submit</code> operation. Its first entry is a
+        <code>Claim</code> marked as preauthorization, and the resources that the
+        claim refers to follow it.
       </li>
       <li>
-        The payer answers with a <code>ClaimResponse</code>. The guide asks for
-        an answer within 15 seconds where possible.
+        The payer answers with a <code>Bundle</code> that starts with a
+        <code>ClaimResponse</code>. The guide asks for an answer within 15
+        seconds where possible.
       </li>
       <li>
         Each item in the answer carries a <code>reviewAction</code> extension: one
@@ -94,8 +96,9 @@ const publication = {
         lists come from X12.
       </li>
       <li>
-        When an item is pended, the provider's system subscribes to changes or
-        asks again with an inquiry.
+        When an item is pended, the payer sends the final answer through a
+        subscription, which both systems have to support. The provider's system
+        can also ask with an inquiry.
       </li>
       <li>
         The guide has no step for an appeal. It goes through whatever channel
