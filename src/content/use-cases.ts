@@ -324,7 +324,7 @@ export const useCases: UseCase[] = [
     },
     cases: [],
     noCaseNote:
-      "No health care case meets the main casebook's rule yet. Two that rest on peer-reviewed studies are scored as drafts on the healthcare casebook page. One composite scenario, an appeal accepted without a remedy, is drawn from this setting.",
+      "No health care case is scored in the main casebook. The healthcare casebook page scores three as drafts: two rest on peer-reviewed studies and one on a regulator's report. One composite scenario, an appeal accepted without a remedy, is drawn from this setting.",
     bind: ["STD-01", "STD-02", "STD-06"],
     runFirst: {
       slug: "latency-audit",
