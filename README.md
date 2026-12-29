@@ -125,6 +125,15 @@ These are drafts. Each one is versioned, and each clause can be cited.
   switches and appeal paths, a [glossary](https://ethotechnics.org/glossary), and a
   [JSON API](https://ethotechnics.org/api).
 
+## Related projects
+
+- **Ethotechnics** (this repository) drafts standards for the institution around an automated system,
+  including STD-01, STD-02, STD-07 and STD-08 above.
+- **[Ambit](https://github.com/zz-plant/ambit)** maps which tools an agent can reach and which it may
+  use without asking.
+- **[tear-health](https://github.com/zz-plant/tear-health)** tests what a clinical AI agent does when
+  the patient's chart changes partway through a task.
+
 ## Disagree with a clause
 
 Every clause links to an
