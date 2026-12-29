@@ -58,11 +58,10 @@ const publication = {
     description="The FHIR guide for prior authorization stops at the payer's answer."
   >
     <p>
-      <a href={cmsRule}>CMS-0057-F</a> is the federal rule that puts prior
-      authorization on FHIR. From January 2027, Medicare Advantage, Medicaid,
-      CHIP, and federal marketplace plans have to answer requests through a FHIR
-      API. The rule leaves out drugs. Since January 2026, a denial has had to
-      give a specific reason.
+      <a href={cmsRule}>CMS-0057-F</a> is the federal rule that puts prior authorization
+      on FHIR. From January 2027, Medicare Advantage, Medicaid, CHIP, and federal
+      marketplace plans have to answer requests through a FHIR API. The rule leaves
+      out drugs. Since January 2026, a denial has had to give a specific reason.
     </p>
     <p>
       <a href={pasGuide}>Da Vinci Prior Authorization Support</a>, or PAS, is
@@ -90,9 +89,9 @@ const publication = {
         an answer within 15 seconds where possible.
       </li>
       <li>
-        Each item in the answer carries a <code>reviewAction</code> extension:
-        one code for approved, denied, or pended, and codes for the reason. Both
-        code lists come from X12.
+        Each item in the answer carries a <code>reviewAction</code> extension: one
+        code for approved, denied, or pended, and codes for the reason. Both code
+        lists come from X12.
       </li>
       <li>
         When an item is pended, the provider's system subscribes to changes or
@@ -132,13 +131,12 @@ const publication = {
         <li>
           <strong>The answer</strong> is the task's <code>output</code>: a new
           <code>ClaimResponse</code> when the denial is overturned, with a
-          <code>Provenance</code> record that names the denial as the version it
-          revises.
+          <code>Provenance</code> record that names the denial as the version it revises.
         </li>
         <li>
-          <strong>The pattern</strong> is a count. Group overturned denials by
-          reason code and by the rule that produced them, and send the count to
-          the rule's owner.
+          <strong>The pattern</strong> is a count. Group overturned denials by reason
+          code and by the rule that produced them, and send the count to the rule's
+          owner.
         </li>
       </ul>
       <p class="muted">
