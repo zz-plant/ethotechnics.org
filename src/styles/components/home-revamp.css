@@ -282,6 +282,11 @@
   line-height: 1.4;
   color: var(--muted);
 }
+.home-opening__intro {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
 .home-opening__actions {
   display: grid;
   gap: var(--space-4);
