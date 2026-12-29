@@ -16,6 +16,9 @@ const pageDescription =
   "How a prior authorization denial travels as a FHIR ClaimResponse today, and how the appeal, its deadline, and the correction could travel with it.";
 const permalink = "/use-cases/examples/fhir-resources";
 const anchorLinks = implementationExampleAnchorLinks;
+const cmsRule =
+  "https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f";
+const pasGuide = "https://hl7.org/fhir/us/davinci-pas/";
 const firstPublication = createImplementationPublication(
   permalink,
   "Published the FHIR interoperability implementation comparison.",
@@ -55,21 +58,15 @@ const publication = {
     description="The FHIR guide for prior authorization stops at the payer's answer."
   >
     <p>
-      From January 2027, federal rule
-      <a
-        href="https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f"
-        >CMS-0057-F</a
-      >
-      has Medicare Advantage, Medicaid, CHIP, and federal marketplace plans
-      answer prior authorization requests over a FHIR API. It leaves out drugs.
-      Since January 2026, a denial has had to give a specific reason.
+      <a href={cmsRule}>CMS-0057-F</a> is the federal rule that puts prior
+      authorization on FHIR. From January 2027, Medicare Advantage, Medicaid,
+      CHIP, and federal marketplace plans have to answer requests through a FHIR
+      API. The rule leaves out drugs. Since January 2026, a denial has had to
+      give a specific reason.
     </p>
     <p>
-      HL7's
-      <a href="https://hl7.org/fhir/us/davinci-pas/"
-        >Da Vinci Prior Authorization Support guide</a
-      >
-      (PAS) says how the request and the answer look in FHIR. It does not cover
+      <a href={pasGuide}>Da Vinci Prior Authorization Support</a>, or PAS, is HL7's
+      guide to how the request and the answer look in FHIR. It does not cover
       appeals. When a request is denied, it asks for a new request. So the
       denial travels between systems, and what happens to it afterward does not.
     </p>
