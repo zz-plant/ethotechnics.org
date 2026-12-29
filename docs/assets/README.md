@@ -37,5 +37,5 @@ It does not check drift, so a stale kit passes.
 
 The script does not draw these two. Retake them when what they show changes.
 
-- `ethotechnics.org-casebook.png`: a screenshot of the Robodebt entry on `/casebook`.
+- `ethotechnics.org-casebook.png`: a screenshot of the scores table on `/casebook`.
 - `ethotechnics.org-github-preview.png`: a 1280×640 card with the home page's question.
