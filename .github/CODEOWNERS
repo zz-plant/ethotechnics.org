@@ -1,0 +1,48 @@
+# Which pull requests may merge without Kanav: layout and bug fixes.
+#
+# The check "guard" (.github/workflows/merge-guard.yml, which runs
+# scripts/merge-guard.mjs) fails on any file that has an owner here. Everything
+# has an owner unless it is listed below without a name, and the last matching
+# line wins. A new file always waits, unless it is a test. The check reads this file
+# from main, not from the pull request, so a pull request can't loosen the rule
+# for itself.
+#
+# A file without an owner still waits when its words change: the same check
+# compares what it says before and after.
+#
+# So these always wait: essays, standards, cases, scores and tools (src/content/,
+# src/data/, src/features/, public/), the API, sign-ups, dependencies, the build,
+# the release and its undo, workflows, documents, and this file. How it is
+# switched on and off: docs/merging-by-itself.md.
+
+* @zz-plant
+
+# Styles, except the palette and fonts every page uses. A change to those is a
+# redesign.
+/src/styles/
+/src/styles/theme.css @zz-plant
+/src/styles/fonts.css @zz-plant
+
+# Page layout. Any change of words in these waits, and so does any change to the
+# code above a page, which picks the facts it shows.
+/src/components/
+/src/components/AGENTS.md @zz-plant
+/src/components/NewsletterSignup.astro @zz-plant
+/src/pages/
+/src/pages/AGENTS.md @zz-plant
+/src/pages/*.ts @zz-plant
+/src/pages/.well-known/ @zz-plant
+/src/pages/agents/spec.json.ts @zz-plant
+/src/pages/api/ @zz-plant
+/src/pages/field-notes/rss.xml.ts @zz-plant
+/src/pages/glossary/*.ts @zz-plant
+/src/pages/readouts/*.ts @zz-plant
+/src/pages/sitemaps/ @zz-plant
+
+# What runs in the browser, except the two tools that work out a result.
+/src/client/
+/src/client/burden-budget-worksheet* @zz-plant
+/src/client/self-test* @zz-plant
+
+# Browser tests.
+/tests/e2e/

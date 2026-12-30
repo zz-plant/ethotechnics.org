@@ -12,6 +12,9 @@ checking when a clause changed. These rules are for that reader.
 - One pull request, one change. If the title needs "and", a semicolon, or two areas, open two.
 - Start each branch from the current `main`. A branch built on another PR's branch carries that
   PR's commits into its own squash: #1065 repeats all five of #1064's.
+- A layout or bug fix that changes no words may be marked to merge by itself. A failing `guard`
+  check means the pull request waits for Kanav, not that it is broken. See
+  [`../merging-by-itself.md`](../merging-by-itself.md).
 - Edit the title and description when the change moves during review. They are the record.
 
 ## Subject line
