@@ -76,7 +76,7 @@ describe("files with an owner", () => {
 
   it("names only files that exist", () => {
     const stale = owners.filter(
-      ({ pattern }) =>
+      ({ pattern }: { pattern: string }) =>
         pattern !== "*" &&
         ownedFiles(tracked, [
           { pattern: "*", owned: false },
