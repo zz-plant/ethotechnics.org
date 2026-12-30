@@ -1,29 +1,32 @@
 name: Merge guard
 
-# Fails when a pull request has to wait for Kanav, so that only layout and bug
-# fixes merge by themselves. docs/merging-by-itself.md says what that covers,
-# how it was switched on, and how to turn it off.
+# Puts a check named `guard` on each pull request. It fails when the pull
+# request has to wait for Kanav, so that only layout and bug fixes merge by
+# themselves. docs/merging-by-itself.md says what that covers, how it was
+# switched on, and how to turn it off.
 #
-# pull_request_target runs this file and the script as they are on main, so a
-# pull request can't loosen the guard for itself. Nothing from the pull request
-# is run or checked out: its commit is fetched, and git reads it.
+# It starts when "Site checks" does. workflow_run takes this file and the
+# script from main, so a pull request can't loosen the guard for itself. A pull
+# request that stops "Site checks" from starting gets no `guard`, and waits.
+# (pull_request_target would start it too, but GitHub blocks that event in
+# public repositories.) Nothing from the pull request is run or checked out:
+# its commit is fetched, and git reads it.
 #
 # It installs nothing. This repository is public, so its Actions minutes are
 # free.
 
 on:
-  pull_request_target:
-    branches: [main]
+  workflow_run:
+    workflows: [Site checks]
+    types: [requested]
 
 permissions:
   contents: read
-
-concurrency:
-  group: merge-guard-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+  checks: write
 
 jobs:
-  guard:
+  read-pull-request:
+    if: github.event.workflow_run.event == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -36,8 +39,22 @@ jobs:
 
       - name: Compare the pull request with main
         env:
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          NUMBER: ${{ github.event.pull_request.number }}
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
-          git fetch -q --filter=blob:none origin "refs/pull/$NUMBER/head"
-          node scripts/merge-guard.mjs "$HEAD_SHA"
+          conclusion=failure
+          title="This waits for Kanav"
+          if git fetch -q --filter=blob:none origin "$HEAD_SHA" > said.txt 2>&1 &&
+            node scripts/merge-guard.mjs "$HEAD_SHA" > said.txt 2>&1; then
+            conclusion=success
+            title="Layout and code only, so this may merge by itself"
+          fi
+          cat said.txt
+          { echo '```'; head -c 60000 said.txt; echo; echo '```'; } > summary.txt
+          gh api "repos/$GITHUB_REPOSITORY/check-runs" --silent \
+            -f name=guard \
+            -f head_sha="$HEAD_SHA" \
+            -f status=completed \
+            -f conclusion="$conclusion" \
+            -f "output[title]=$title" \
+            -F "output[summary]=@summary.txt"

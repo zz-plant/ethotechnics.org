@@ -31,8 +31,9 @@ someone presses **Revert** on the pull request and merges that.
 
 ## How it is switched on
 
-1. `.github/workflows/merge-guard.yml` runs `scripts/merge-guard.mjs` from `main` on each pull
-   request. The repository is public, so this uses no paid Actions minutes.
+1. `.github/workflows/merge-guard.yml` runs `scripts/merge-guard.mjs` from `main` when a pull request's
+   `Site checks` start, and puts the result on the pull request as `guard`. The repository is public, so
+   this uses no paid Actions minutes.
 2. The ruleset "Only layout and bug fixes merge by themselves" (Settings → Rules → Rulesets)
    requires the three checks on `main` and lets a repository admin merge past them.
 3. **Allow auto-merge** is ticked under Settings → General → Pull Requests.
