@@ -1,0 +1,43 @@
+name: Merge guard
+
+# Fails when a pull request has to wait for Kanav, so that only layout and bug
+# fixes merge by themselves. docs/merging-by-itself.md says what that covers,
+# how it was switched on, and how to turn it off.
+#
+# pull_request_target runs this file and the script as they are on main, so a
+# pull request can't loosen the guard for itself. Nothing from the pull request
+# is run or checked out: its commit is fetched, and git reads it.
+#
+# It installs nothing. This repository is public, so its Actions minutes are
+# free.
+
+on:
+  pull_request_target:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: merge-guard-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+
+      - name: Compare the pull request with main
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          git fetch -q --filter=blob:none origin "refs/pull/$NUMBER/head"
+          node scripts/merge-guard.mjs "$HEAD_SHA"

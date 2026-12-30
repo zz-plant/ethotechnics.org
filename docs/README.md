@@ -10,6 +10,8 @@ Use this map before adding or editing docs so guidance stays easy to find and ma
 - [`local-development.md`](local-development.md): setup, scripts, and troubleshooting.
 - [`manual-qa.md`](manual-qa.md): manual browser checks for visual and interaction changes.
 - [`deployment.md`](deployment.md): deploy flow and post-deploy verification.
+- [`merging-by-itself.md`](merging-by-itself.md): which fixes merge without Kanav, what waits, and
+  how to turn that off.
 - [`presence-automation.md`](presence-automation.md): the objection, record, watch, and release
   workflows, how to answer an objection, and the owner's one-time setup.
 - [`visitor-objections.md`](visitor-objections.md): objections visitors have raised about page
