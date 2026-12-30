@@ -12,8 +12,8 @@ Kanav's to decide. Nothing merges by itself unless it was marked.
 | Browser tests                                                 | Essays, standards, cases, scores, tools, `public/`, the API         |
 |                                                               | The palette and fonts, workflows, dependencies, the release, docs   |
 
-[`.github/CODEOWNERS`](../.github/CODEOWNERS) is the list. A new file waits until someone adds it
-there. A red `guard` on a pull request that waits is expected, not a broken build: it is finished on
+[`.github/CODEOWNERS`](../.github/CODEOWNERS) is the list. A new file waits too, unless it is
+a browser test. A red `guard` on a pull request that waits is expected, not a broken build: it is finished on
 the author's side. Don't move code or words around to get past it. To merge one, an admin ticks the
 box on its page that merges without waiting for requirements, once the other two checks are green.
 
@@ -21,8 +21,9 @@ To see the answer before pushing, commit and run `bun run guard`. It names the f
 
 ## What it can't see
 
-The guard sees which files and words changed. It can't tell a redesign from a fix, or see that a
-page looks wrong. Leave a redesign unmarked.
+The guard sees which files and words changed. It can't tell a redesign from a fix, see that a page
+looks wrong, or notice a script that now picks a different one of the words already there. Leave a
+redesign unmarked.
 
 When a bad change gets through, the [release check](deployment.md#release-check-and-undo) puts the
 version before back if one of nine addresses broke. A page that loads but looks wrong stays up until

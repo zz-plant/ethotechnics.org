@@ -156,6 +156,18 @@ describe("the words in a file", () => {
     ).toEqual(["const cases = 6;"]);
   });
 
+  it("count when a page's script shows them, or they stand alone", () => {
+    const changed: [string, string, string][] = [
+      ["a.ts", 'ok ? "yes" : "no"', 'ok ? "yes" : "nope"'],
+      ["a.astro", "<a data-case={x.title}>x</a>", '<a data-case={"A"}>x</a>'],
+      ["a.astro", "<A kicker={`On ${x}`} />", "<A kicker={`In ${x}`} />"],
+      ["a.astro", "<A {title} />", "<A {name} />"],
+    ];
+    for (const [file, before, after] of changed) {
+      expect(change(file, before, after).added).toHaveLength(1);
+    }
+  });
+
   it("count as changed when they can't be read", () => {
     expect(change("a.ts", "", 'b("never ends').unreadable).toEqual(["a.ts"]);
     expect(change("a.png", "", "x").unreadable).toEqual(["a.png"]);
@@ -224,6 +236,18 @@ describe("on a branch", () => {
     );
     expect(word.exitCode).toBe(1);
     expect(word.said).toContain("Who paid");
+  });
+
+  it("holds a new file, and not a new browser test", () => {
+    const file = run(() => write("src/styles/new.css", "a{color:blue}\n"));
+    expect(file.exitCode).toBe(1);
+    expect(file.said).toContain("These files are new:\n  src/styles/new.css");
+    expect(
+      run(() => {
+        write("src/styles/base.css", "a{color:blue}\n");
+        write("tests/e2e/blue.e2e.ts", 'test("is blue", () => {});\n');
+      }).exitCode,
+    ).toBe(0);
   });
 
   it("holds an owned file that is moved, deleted or linked to", () => {

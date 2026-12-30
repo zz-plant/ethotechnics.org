@@ -3,7 +3,7 @@
 # The check "guard" (.github/workflows/merge-guard.yml, which runs
 # scripts/merge-guard.mjs) fails on any file that has an owner here. Everything
 # has an owner unless it is listed below without a name, and the last matching
-# line wins. New files and folders start out owned. The check reads this file
+# line wins. A new file always waits, unless it is a test. The check reads this file
 # from main, not from the pull request, so a pull request can't loosen the rule
 # for itself.
 #

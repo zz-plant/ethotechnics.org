@@ -85,8 +85,8 @@ export function readStrings(source) {
     let depth = 0;
     // Recent code without comments or space, to tell a regex from a division.
     let before = "";
-    const push = (text, template) => {
-      found.push({ text, template, before });
+    const push = (text) => {
+      found.push({ text, before });
       before = `${before}""`.slice(-60);
     };
     while (at < source.length) {
@@ -115,7 +115,7 @@ export function readStrings(source) {
           }
         }
         at += 1;
-        push(text, false);
+        push(text);
       } else if (char === "`") {
         let text = "";
         at += 1;
@@ -133,7 +133,7 @@ export function readStrings(source) {
           }
         }
         at += 1;
-        push(text, true);
+        push(text);
       } else if (char === "/" && REGEX_BEFORE.test(before)) {
         let inClass = false;
         at += 1;
@@ -175,21 +175,49 @@ export function readStrings(source) {
 const LETTER = /\p{L}/u;
 const tidy = (text) => text.replace(/\s+/g, " ").trim();
 
-// Attributes a visitor reads or hears. In any other one, only a value that
-// reads like a phrase counts, and never in the ones a browser uses.
-const SPOKEN =
-  /^(alt|title|placeholder|content|summary|label|caption|heading|description|value|aria-(label|description|roledescription|valuetext|placeholder)|data-(label|title|text|caption|tooltip))$/i;
+// Attributes only a browser or a stylesheet uses. A change in any other one
+// counts, since a page or its script may show it.
 const MACHINE =
-  /^(class(name|:list)?|id|href|src|srcset|sizes|style|type|rel|target|for|role|media|d|points|transform|viewbox|fill|stroke.*|preserveaspectratio|allow|sandbox|autocomplete|http-equiv|property|on.*|aria-.*|data-.*|client:.*|set:.*|xmlns.*)$/i;
+  /^(class(name|:list)?|id|key|slot|href|src|srcset|sizes|style|type|rel|target|for|role|media|d|points|transform|viewbox|fill|stroke.*|preserveaspectratio|allow|sandbox|autocomplete|http-equiv|property|width|height|x|y|[cr][xy]?|[xy][12]|tabindex|loading|decoding|fetchpriority|variant|size|tone|align|layout|as|on.*|aria-(?!label$|description$|roledescription$|valuetext$|placeholder$|braille).*|client:.*|is:.*|define:.*|transition:.*|xmlns.*)$/i;
+
+/** The end of a value in braces that opens at `at`, past the last brace. */
+function closeBrace(text, at) {
+  let depth = 0;
+  for (let end = at; end < text.length; end += 1) {
+    if (text[end] === "{") depth += 1;
+    else if (text[end] === "}") {
+      depth -= 1;
+      if (depth === 0) return end + 1;
+    }
+  }
+  return text.length;
+}
 
 function readAttributes(tag, add) {
-  for (const [, name, double, single, code] of tag.matchAll(
-    /([\w:@.-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|\{([^{}]*)\})/g,
-  )) {
-    const value = double ?? single ?? code;
-    if (SPOKEN.test(name)) {
-      if (LETTER.test(value)) add(`${name}: ${tidy(value)}`);
-    } else if (!MACHINE.test(name) && isPhrase(value)) add(tidy(value));
+  const name = /([^\s"'<>=/{}]+)(\s*=\s*)?|\{/g;
+  name.lastIndex = tag.match(/^<\/?[\w:.-]*/)?.[0].length ?? 0;
+  for (let found = name.exec(tag); found; found = name.exec(tag)) {
+    let at = found.index;
+    if (found[0] === "{") {
+      // {title} or {...post}, which names what is shown.
+      const end = closeBrace(tag, at);
+      add(tidy(tag.slice(at, end)));
+      name.lastIndex = end;
+      continue;
+    }
+    if (!found[2]) continue;
+    at = name.lastIndex;
+    const open = tag[at];
+    let end = at;
+    if (open === "{") end = closeBrace(tag, at);
+    else if (open && "\"'`".includes(open)) {
+      end = tag.indexOf(open, at + 1) + 1 || tag.length;
+    } else while (end < tag.length && !/[\s>]/.test(tag[end])) end += 1;
+    name.lastIndex = end;
+    const value = tidy(tag.slice(at, end).replace(/^["'`]|["'`]$/g, ""));
+    if (!MACHINE.test(found[1]) && /[\p{L}\p{N}]/u.test(value)) {
+      add(`${found[1]}: ${value}`);
+    }
   }
 }
 
@@ -215,49 +243,33 @@ function readMarkup(markup, add) {
   }
 }
 
-function isPhrase(text) {
-  if (!LETTER.test(text)) return false;
-  // Selectors, media queries and addresses.
-  if (/^[.#@[][\w-]/.test(text)) return false;
-  if (/^\((min|max|prefers|hover|any|pointer|orientation)-?/.test(text)) {
-    return false;
-  }
-  // Class names, as in "chip chip--small".
-  if (
-    /^\s*[\w\uE000-]+(\s+[\w\uE000-]+)*\s*$/.test(text) &&
-    /--|__/.test(text)
-  ) {
-    return false;
-  }
-  if (/^(https?:|\/|\.\.?\/|data:|mailto:)\S*$/.test(text)) return false;
+/** Text that can only be a selector, an address or a list of class names. */
+function isMachine(text) {
   return (
-    /\S\s+\S/.test(text.trim()) || /^\s*\p{Lu}\p{Ll}+[.!?…:]?\s*$/u.test(text)
+    /^\s*[.#@[][\w-]/.test(text) ||
+    /^\((min|max|prefers|hover|any|pointer|orientation)-?/.test(text) ||
+    /^(https?:|\/|\.\.?\/|data:|mailto:)\S*$/.test(text) ||
+    /^-?[\d.\uE000]+(px|r?em|m?s|v[hw]|deg|fr)$/.test(text) ||
+    (/^\s*[\w\uE000-]+(\s+[\w\uE000-]+)*\s*$/.test(text) && /--|__/.test(text))
   );
 }
 
-const NAMES_WORDS =
-  /(label|title|text|alt|placeholder|heading|caption|summary|description|message|copy|note|textContent|innerText|ariaLabel)["']?\]?[=:(]$/i;
 const NAMES_CLASSES = /(class(Name)?|classList\.\w+\()["']?[=:(]*$/i;
 const NAMES_MODULE = /(\bfrom|\bimport\(?|require\()$/;
-const KEY_NAME = /^(Enter|Escape|Tab)$/;
+// Where a single word is a name in the code: compared with another value, or
+// handed to a function that takes names.
+const TAKES_NAMES =
+  /([=!]==?|\bcase|\btypeof\w*|\b(addEventListener|removeEventListener|querySelector(All)?|closest|matches|(get|set|has|remove|toggle)Attribute(NS)?|getElementById|getElementsBy\w+|createElement(NS)?|(get|set|remove)Item|(Custom)?Event|matchMedia|(get|set|remove)Property(Value)?|has|get|includes|startsWith|endsWith|indexOf|split)\()$/;
 
 function readScript(source, add) {
-  for (const { text, template, before } of readStrings(source)) {
+  for (const { text, before } of readStrings(source)) {
     if (NAMES_CLASSES.test(before) || NAMES_MODULE.test(before)) continue;
-    if (KEY_NAME.test(text)) continue;
     if (/^\s*([\w:.-]+="[^"]*"\s*)+$/.test(text)) {
       readAttributes(text, add);
-      continue;
-    }
-    if (/<\/?[a-z][^<>]*>|<[a-z][^<>]*$|^["'][^<>]*>/i.test(text)) {
+    } else if (/<\/?[a-z][^<>]*>|<[a-z][^<>]*$|^["'][^<>]*>/i.test(text)) {
       readMarkup(text, add);
-    } else if (
-      isPhrase(text) ||
-      (NAMES_WORDS.test(before) && LETTER.test(text)) ||
-      // " minutes" in `${count} minutes`
-      (template && /(^|\s)\p{L}+(\s|$)/u.test(text))
-    ) {
-      add(tidy(text));
+    } else if (LETTER.test(text) && !isMachine(text)) {
+      if (/\s/.test(text.trim()) || !TAKES_NAMES.test(before)) add(tidy(text));
     }
   }
 }
@@ -381,9 +393,18 @@ export function reasonsToWait({ base, commit, owners }) {
   if (owned.length > 0) {
     reasons.push(`These files have an owner:\n${list(owned)}`);
   }
+  // A folder without an owner frees the files in it now, not later ones. A new
+  // test may come with its fix.
+  const added = files.filter(
+    (file, index) =>
+      / A\d*$/.test(changes[index * 2]) &&
+      !owned.includes(file) &&
+      !TEST_FILE.test(file),
+  );
+  if (added.length > 0) reasons.push(`These files are new:\n${list(added)}`);
   if (links.length > 0) reasons.push(`These are links:\n${list(links)}`);
 
-  const { added, removed, unreadable } = changedWords(
+  const words = changedWords(
     files
       .filter((file) => !owned.includes(file) && !links.includes(file))
       .filter(hasWords)
@@ -393,12 +414,16 @@ export function reasonsToWait({ base, commit, owners }) {
         after: fileAt(commit, file),
       })),
   );
-  if (added.length > 0) reasons.push(`These words are new:\n${list(added)}`);
-  if (removed.length > 0) {
-    reasons.push(`These words are gone:\n${list(removed)}`);
+  if (words.added.length > 0) {
+    reasons.push(`These words are new:\n${list(words.added)}`);
   }
-  if (unreadable.length > 0) {
-    reasons.push(`The words in these can't be read:\n${list(unreadable)}`);
+  if (words.removed.length > 0) {
+    reasons.push(`These words are gone:\n${list(words.removed)}`);
+  }
+  if (words.unreadable.length > 0) {
+    reasons.push(
+      `The words in these can't be read:\n${list(words.unreadable)}`,
+    );
   }
   return reasons;
 }
